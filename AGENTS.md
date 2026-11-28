@@ -1,0 +1,127 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repository. Instructions from the user in a conversation take precedence over this file.
+
+## Project
+
+Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a client-side React single-page app built with Vite. There is no backend: content is TypeScript and JSON bundled at build time, and Firebase Hosting serves the static `dist/` folder behind Cloudflare.
+
+## Stack
+
+- React 19, TypeScript (strict), React Router 7, Vite 6
+- CSS Modules (`*.module.css`); global styles and design tokens in `src/index.css`
+- Jest with Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), run through babel-jest
+- pnpm 12, pinned by `packageManager` in `package.json`; Node 24 in CI
+- `yet-another-react-lightbox` for image zoom on project pages
+
+## Commands
+
+- `pnpm install --frozen-lockfile`: install exactly what the lockfile says
+- `pnpm dev`: dev server
+- `pnpm test`: Jest
+- `pnpm run lint`: ESLint, including the import-direction rule
+- `pnpm run build`: type check and production build; `pnpm run build --mode staging` builds staging, which sets `noindex` in the robots meta tag
+- `pnpm audit --audit-level high`: CI fails on high-severity advisories. Two moderate advisories in Jest's dependencies are known and have no fix.
+
+Before reporting a change as done, run lint, tests and the production build. Together they match the CI build job.
+
+## Architecture
+
+`ARCHITECTURE.md` describes the design and the reasons behind it. The rules:
+
+```text
+src/
+  app/          App shell: router, ErrorBoundary
+  pages/        One component per route; composes UI and calls feature hooks
+  features/
+    projects/
+      types.ts        Domain types
+      hooks/          React state for pages (useProjects, useProjectPage)
+      services/       Only where there is real logic (getProjectPage)
+      repositories/   ProjectRepository interface, implementation, index.ts
+      data/           Content
+      components/     Feature UI (ProjectCard)
+  shared/       Generic components, hooks and utils; knows nothing about features
+  assets/       Images imported by the bundle
+```
+
+- Imports point one way: app → pages → features → shared. ESLint enforces this with `no-restricted-imports`; when it fails, move the code or the import instead of disabling the rule.
+- Inside a feature, calls go hooks → services → repositories → data. Every layer may import `types.ts`.
+- Choose the repository implementation only in `repositories/index.ts`. Hooks import `projectRepository` from there, and services depend on the `ProjectRepository` type, never on a concrete implementation.
+- Hooks may call the repository directly. Add a service only when it holds a rule, such as validating, combining or sorting; a function that only forwards a call is not a service.
+- Pages and components render and keep UI state. Decisions about data live in services or in the types.
+- `Project` is a discriminated union on `kind`: `"internal"` with a `slug`, `"external"` with a `url`. Narrow on `kind`, and add fields to the variant that uses them instead of adding optional fields to both.
+- A new feature gets its own `features/<name>/` folder with the same shape, containing only the subfolders it needs.
+
+## Content
+
+- Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry.
+- Case studies live in JSON files such as `data/zeeguuProject.json` and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
+- Card images live in `src/assets/` and are referenced by file name through `getAssetUrl`. Case-study images live in `public/` and are referenced by path.
+
+## Code style
+
+- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The cast in `projectDetails.ts` and the disable comment in `useAsync.ts` are known exceptions.
+- Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
+- Style with a CSS Module next to the component. Use the colour, spacing and width variables in `src/index.css`; add a variable there before using a new colour.
+
+### Naming
+
+- Files: PascalCase for components (`ProjectCard.tsx`), camelCase for hooks, services, utils and data (`useProjects.ts`, `getProjectPage.ts`, `projects.ts`). Directories are lowercase.
+- Hooks are named `use<Thing>`. Services start with a verb (`getProjectPage`).
+- Repository types are named `<Entity>Repository`, and implementations `<source><Entity>Repository`, such as `staticProjectRepository` or a later `apiProjectRepository`.
+
+### Components
+
+- One component per file, as a function component with a default export. Hooks and services use named exports.
+- Name the props type `Props`. (`Heading` still uses `HeadingProps`.)
+- Inside a component, order code as: hooks, derived values, event handlers, then the returned JSX.
+- When the same markup appears twice, extract it into a component: into `features/<name>/components/` if it belongs to the feature, otherwise into `shared/components/`.
+- Split a component that grows past about 200 lines, and a hook past about 100 lines.
+
+### Comments
+
+- Before writing a comment, try a clearer name, an extracted function or a narrower type.
+- Comment only what the code cannot say: a library or browser quirk (with a link when possible), a constraint that looks wrong but is intentional, or an ordering requirement a refactor could break.
+- Explain why, not what. Do not restate the next line, a type or a prop name.
+- Leave history out of comments, such as "used to" or "changed because"; Git records it.
+- When you change code, update or delete the comments next to it in the same edit.
+
+## Accessibility
+
+- Use semantic elements: `button` for actions, `a` or `Link` for navigation, and headings in order.
+- Every interactive element is reachable by keyboard, has a visible focus style and has an accessible name.
+- Give images alt text that describes what they show; decorative images get `alt=""`.
+- Keep text contrast at 4.5:1 or more. Respect `prefers-reduced-motion` in new animations and smooth scrolling.
+
+## Tests
+
+- Test what the user sees: query by role, label or text, not by test ID or class name.
+- Tests never touch the network. Service tests pass an in-memory object that implements `ProjectRepository`; hook and page tests mock the `repositories` module or the hook, as the existing tests do.
+- Do not mock React Router or `useAsync`. Render routes inside `MemoryRouter`, and let `useAsync` run.
+- When the same test object appears in more than one test file, build it with a factory such as `makeProject(overrides)` instead of copying it, and change only the fields the test is about.
+- Hook, service and page tests go in a `__tests__/` folder next to the code. Shared component tests sit next to the component as `Name.test.tsx`.
+- A bug fix comes with a test that fails without the fix.
+
+## Dependencies and supply chain
+
+- `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`, `trustPolicy: no-downgrade` and an `allowBuilds` list. Keep them. If an install fails because of them, report it instead of loosening them or adding exceptions.
+- Use pnpm only. npm or yarn would create a second lockfile.
+- Commit `pnpm-lock.yaml` with every dependency change, because CI installs with `--frozen-lockfile`.
+- Dependabot opens weekly update pull requests against `development`.
+
+## Branches, CI and deploys
+
+- Branch from `development` and open pull requests into `development`. `development` deploys to staging and `main` to production; `development` reaches `main` through a pull request.
+- Name branches `type/short-description`, for example `fix/og-meta-tags` or `refactor/project-content`. Commit messages use the same types as prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `ci:`, `docs:`.
+- Push and pull_request events do not start this repository's workflows (an open GitHub issue). CI runs only when someone starts it manually, so do not wait for pull request checks; run the CI steps locally instead.
+- Deploys authenticate to Google Cloud with OIDC (Workload Identity Federation) through the `production` and `staging` GitHub Environments. Never add long-lived tokens or service account keys as secrets.
+- Pin every GitHub Action to a full commit SHA, with the version in a comment.
+
+## Ask first
+
+- Committing, pushing or merging, unless the user asked for it in this conversation
+- Starting a workflow or a deploy
+- Changing `.github/`, `firebase.json`, `.firebaserc`, `.env.*`, `pnpm-workspace.yaml` or the `packageManager` field
+- Adding, removing or major-upgrading a dependency
+- Adding a top-level folder, a new layer or a new state-management approach
