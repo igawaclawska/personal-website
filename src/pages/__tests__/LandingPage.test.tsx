@@ -32,8 +32,6 @@ jest.mock("../../shared/utils/getAssetUrl", () => ({
   getAssetUrl: () => "",
 }));
 
-jest.mock("../../assets/profile-photo-mini.png", () => "profile-photo.png");
-
 const renderLandingPage = () =>
   render(
     <MemoryRouter>

@@ -4,7 +4,11 @@ import Link from "./Link";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className={styles.footer}>
+    <footer id="contact" className={styles.footer}>
+      {/* The target of the header's Contact links, which move focus here. */}
+      <h2 className={styles.visuallyHidden} tabIndex={-1}>
+        Contact
+      </h2>
       <div className={styles.content}>
         <p className={styles.name}>Iga Waclawska {currentYear}</p>
         <ul className={styles.listOfLinks}>

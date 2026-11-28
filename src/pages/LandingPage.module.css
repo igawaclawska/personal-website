@@ -1,10 +1,10 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   grid-auto-rows: minmax(23rem, auto);
-  gap: 2rem;
+  gap: var(--space-5);
   align-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-5);
 }
 
 .grid > div {
@@ -12,55 +12,29 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2.5rem;
-  align-items: flex-start;
-  text-align: left;
+  gap: var(--space-6);
+  text-align: center;
   height: 100%;
 }
 
-.profileImg {
-  width: 100%;
-  max-width: 350px;
-  border-radius: 50%;
-  display: block;
-  margin: 0 auto;
-  margin-top: -2rem;
+.grid h1 {
+  font-size: var(--font-size-display);
 }
 
 .highlightedText {
-  color: var(--text-color);
-  font-weight: 900;
-  font-family: 20px;
-  border-radius: 0.2rem;
+  color: var(--color-text);
+  font-weight: var(--font-weight-black);
 }
 
 .subheadline {
-  font-size: 1.2rem;
-  color: var(--text-color);
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
   max-width: 768px;
 }
 
 @media (max-width: 992px) {
-  .profileImg {
-    width: 50%;
-    order: -1;
-    margin-top: -2rem;
-  }
-
-  .grid > div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem;
-    align-items: center;
-    text-align: center;
-    height: 100%;
-  }
-
   .grid {
-    grid-template-columns: 1fr;
     grid-auto-rows: minmax(auto, auto);
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-3);
   }
 }

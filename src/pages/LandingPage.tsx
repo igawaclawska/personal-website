@@ -1,6 +1,9 @@
-import { useRef } from "react";
+import { useEffect } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 import { useProjects } from "../features/projects/hooks/useProjects";
 import { getAssetUrl } from "../shared/utils/getAssetUrl";
+import { scrollToSection } from "../shared/utils/scrollToSection";
+import { isRestoringScroll } from "../shared/hooks/useScrollRestoration";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
@@ -10,28 +13,49 @@ import ProjectCard from "../features/projects/components/ProjectCard";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
 import styles from "./LandingPage.module.css";
-import profilePhoto from "../assets/profile-photo-mini.png";
+
+// A click counts too: choosing a nav link while the page is still loading must not be undone by a late re-scroll.
+const USER_SCROLL_EVENTS = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
 
 const LandingPage = () => {
   const projectsResult = useProjects();
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const { hash, key } = useLocation();
+  const navigationType = useNavigationType();
+
+  // Back/forward and reloads return to the saved position. Other arrivals at "/#id" scroll to the section here:
+  // links from other pages, and loading the page at that address.
+  const ownsScroll = Boolean(hash) && !isRestoringScroll(key, navigationType);
+  const projectsStatus = projectsResult.status;
+
+  useEffect(() => {
+    if (!ownsScroll) return;
+    let stopped = false;
+    const scroll = () => {
+      const element = document.getElementById(hash.slice(1));
+      if (!stopped && element) scrollToSection(element, { animate: false });
+    };
+    const stop = () => {
+      stopped = true;
+    };
+
+    // Scroll after the first paint, then again as fonts, projects and their images shift the layout,
+    // until the user scrolls, presses a key or clicks.
+    const frame = requestAnimationFrame(scroll);
+    document.fonts?.ready.then(scroll);
+    const pending = Array.from(document.images).filter((image) => !image.complete);
+    for (const image of pending) image.addEventListener("load", scroll, { once: true });
+    for (const type of USER_SCROLL_EVENTS) window.addEventListener(type, stop, { passive: true });
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+      for (const image of pending) image.removeEventListener("load", scroll);
+      for (const type of USER_SCROLL_EVENTS) window.removeEventListener(type, stop);
+    };
+  }, [hash, ownsScroll, projectsStatus]);
 
   const handleScrollToSection = () => {
-    if (sectionRef.current) {
-      const elementPosition =
-        sectionRef.current.getBoundingClientRect().top + window.scrollY;
-
-      window.scrollTo({
-        top: elementPosition - 120,
-        behavior: "smooth",
-      });
-
-      setTimeout(() => {
-        if (sectionRef.current) {
-          sectionRef.current.focus();
-        }
-      }, 500);
-    }
+    const work = document.getElementById("work");
+    if (work) scrollToSection(work);
   };
 
   return (
@@ -45,7 +69,7 @@ const LandingPage = () => {
           <div className={styles.grid}>
             <div>
               <div>
-                <h1>I develop user-first digital experiences</h1>
+                <h1 tabIndex={-1}>I develop user-first digital experiences</h1>
               </div>
               <p className={styles.subheadline}>
                 I'm a Copenhagen-based
@@ -63,11 +87,10 @@ const LandingPage = () => {
                 <Button onClick={handleScrollToSection}>See Projects</Button>
               </div>
             </div>
-            <img className={styles.profileImg} alt="" src={profilePhoto} />
           </div>
         </Section>
-        <Section>
-          <Heading level={2} isUnderlined={true} ref={sectionRef} tabIndex={-1}>
+        <Section id="work">
+          <Heading level={2} tabIndex={-1}>
             Selected Work
           </Heading>
           {projectsResult.status === "loading" && <p>Loading projects…</p>}

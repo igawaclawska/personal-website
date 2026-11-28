@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useProjectPage } from "../features/projects/hooks/useProjectPage";
 import Header from "../shared/components/Header";
@@ -18,10 +18,6 @@ const ProjectPage = () => {
   const pageResult = useProjectPage(slug);
 
   const [openSrc, setOpenSrc] = useState<string | null>(null);
-
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   if (pageResult.status === "loading") {
     return null;
@@ -70,7 +66,7 @@ const ProjectPage = () => {
 
         {detail.sections.map((section) => (
           <Section key={section.id}>
-            <Heading alignment="center" level={2} isUnderlined={true}>
+            <Heading alignment="center" level={2}>
               {section.title}
             </Heading>
             <div className={styles.gridContainer}>

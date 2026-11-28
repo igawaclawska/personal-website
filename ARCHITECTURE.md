@@ -35,8 +35,9 @@ src/
       components/     ProjectCard
   shared/
     components/   Button, Heading, Section, Navbar, Footer, Header, Main, Link, icons
-    hooks/        useAsync
-    utils/        getAssetUrl
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter)
+    styles/       tokens.css (design tokens)
+    utils/        getAssetUrl, scrollToSection
   assets/       Card images and the profile photo
 public/         Case-study images, robots.txt, favicon
 ```
@@ -107,6 +108,7 @@ The book calls automated checks of architectural properties **fitness functions*
 ## Decisions and rejected alternatives
 
 - **Strict Clean Architecture** (DTOs, mappers, use-case classes, a DI container, `Result` types, branded IDs): rejected. With one feature and static data they add files without adding safety. The repository interface keeps the one boundary that matters.
+- **Design tokens named by role:** colours, type, spacing, radii and shadows are CSS custom properties in `shared/styles/tokens.css`, named for what they do (`--color-surface`, `--space-5`) rather than their value. Each colour token has one job, noted in a comment: for example `--color-link` for link text and `--color-accent` only for decoration, large text and icons. A redesign changes values in that one file instead of in every CSS Module.
 - **Global state library** (Redux, Zustand): rejected. There is no client state shared between pages.
 - **Server-side rendering or static generation:** not now. If search ranking or link previews become a priority, prerender the routes as a separate decision.
 - **CMS or database:** not now. Content changes rarely and has one editor. The repository layer keeps this a one-file change later.

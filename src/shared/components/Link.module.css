@@ -1,5 +1,5 @@
 .li {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   margin: 0;
   padding: 0;
   display: inline-flex;
@@ -9,17 +9,17 @@
 }
 
 .link {
-  font-weight: 600;
-  color: var(--text-color);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
   text-decoration: inherit;
   white-space: nowrap;
   overflow-wrap: normal;
-  font-size: 1.1rem;
+  font-size: var(--font-size-md);
   display: inline-flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 
 .link:hover {
@@ -28,5 +28,5 @@
 }
 
 .link:visited {
-  color: var(--text-color);
+  color: var(--color-text);
 }

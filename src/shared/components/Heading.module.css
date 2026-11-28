@@ -2,12 +2,12 @@
   position: relative;
   display: block;
   text-align: center;
-  font-size: 32px;
+  font-size: var(--font-size-3xl);
   width: 100%;
 }
 
 .primaryColor {
-  color: var(--primary-color-dark);
+  color: var(--color-link);
 }
 
 /* .headingLevel3 {
@@ -15,11 +15,11 @@
 } */
 
 .headingLevel1 {
-  font-size: 2.5rem;
+  font-size: var(--font-size-4xl);
 }
 
 .headingLevel2 {
-  font-size: 2rem;
+  font-size: var(--font-size-3xl);
 }
 
 /* .headingLevel3 {
@@ -27,19 +27,19 @@
 } */
 
 .headingLevel3 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
 }
 
 .headingLevel4 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
 }
 
 .headingLevel5 {
-  font-size: 1.25rem;
+  font-size: var(--font-size-xl);
 }
 
 .headingLevel6 {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
 }
 
 .alignLeft {
@@ -62,19 +62,19 @@
   display: block;
   width: 100px;
   height: 4px;
-  background-color: var(--primary-color);
-  margin: 0.5rem auto 0;
-  border-radius: 2px;
+  background-color: var(--color-accent);
+  margin: var(--space-2) auto 0;
+  border-radius: var(--radius-xs);
 }
 
 .alignLeft.underline::after {
-  margin: 0.5rem 0 0 0;
+  margin: var(--space-2) 0 0 0;
 }
 
 .alignCenter.underline::after {
-  margin: 0.5rem auto 0;
+  margin: var(--space-2) auto 0;
 }
 
 .alignRight.underline::after {
-  margin: 0.5rem 0 0 auto;
+  margin: var(--space-2) 0 0 auto;
 }

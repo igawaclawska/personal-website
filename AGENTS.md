@@ -9,7 +9,7 @@ Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a cl
 ## Stack
 
 - React 19, TypeScript (strict), React Router 7, Vite 6
-- CSS Modules (`*.module.css`); global styles and design tokens in `src/index.css`
+- CSS Modules (`*.module.css`); design tokens in `src/shared/styles/tokens.css`; global styles in `src/index.css`
 - Jest with Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), run through babel-jest
 - pnpm 12, pinned by `packageManager` in `package.json`; Node 24 in CI
 - `yet-another-react-lightbox` for image zoom on project pages
@@ -63,7 +63,11 @@ src/
 
 - Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The cast in `projectDetails.ts` and the disable comment in `useAsync.ts` are known exceptions.
 - Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
-- Style with a CSS Module next to the component. Use the colour, spacing and width variables in `src/index.css`; add a variable there before using a new colour.
+- Style with a CSS Module next to the component. Use the tokens in `src/shared/styles/tokens.css` for colours, font sizes and weights, line heights, spacing, radii, shadows, border widths, durations, z-index and the content width, instead of raw values.
+- Pick a colour token by the job its comment in `tokens.css` names: `--color-link` for link text (it meets AA contrast), `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
+- Use the duration tokens for transitions; `tokens.css` sets them to 0 when the user prefers reduced motion.
+- When a design needs a value that has no token, add the token first. Name it by its role (`--color-surface-alt`), not by its value (`--grey-96`).
+- Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed at the top of `tokens.css`.
 
 ### Naming
 

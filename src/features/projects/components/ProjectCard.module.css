@@ -1,30 +1,30 @@
 .background {
-  background-color: white;
-  box-shadow: rgba(0, 0, 0, 0.09) 0px 3px 12px;
-  border-radius: 1rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-xl);
   display: grid;
   grid-template-columns: 7fr 9fr;
   grid-template-rows: auto;
-  gap: 2rem;
+  gap: var(--space-5);
   align-items: start;
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow var(--duration-base) ease;
   position: relative;
   min-height: 30rem;
 }
 
 .background:hover {
-  box-shadow: rgba(0, 0, 0, 0.12) 0px 8px 24px;
+  box-shadow: var(--shadow-md);
 }
 
 .projectDescriptionContainer {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 2rem;
+  gap: var(--space-5);
   align-items: flex-start;
   text-align: left;
   height: 100%;
-  padding: var(--padding-sm) 0 var(--padding-sm) var(--padding-sm);
+  padding: var(--space-5) 0 var(--space-5) var(--space-5);
 }
 
 .imageContainer {
@@ -32,10 +32,10 @@
   position: relative;
   display: inline-block;
   overflow: hidden;
-  border-radius: 0 1rem 1rem 0;
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
   width: 100%;
   height: 100%;
-  padding: var(--padding-md);
+  padding: var(--space-8);
 }
 
 .projectImage {
@@ -43,7 +43,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.4s ease-in-out;
+  transition: transform var(--duration-slow) ease-in-out;
 }
 
 .background:hover .projectImage {
@@ -51,34 +51,34 @@
 }
 
 .cardHeading {
-  font-size: 24px;
+  font-size: var(--font-size-2xl);
 }
 
 .goToLink {
-  font-size: 16px;
-  color: var(--primary-color-dark);
+  font-size: var(--font-size-base);
+  color: var(--color-link);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 0;
-  transition: color 0.3s ease;
+  transition: color var(--duration-base) ease;
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-raised);
   text-indent: -9999px;
 }
 
 .goToLink::after {
   content: "→";
   display: inline-block;
-  margin-left: 0.25rem;
-  transition: transform 0.3s ease;
+  margin-left: var(--space-1);
+  transition: transform var(--duration-base) ease;
 }
 
 .goToLink:hover {
-  color: var(--primary-color);
+  color: var(--color-link-hover);
 }
 
 .goToLink:hover::after {
@@ -89,19 +89,19 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: start;
-  gap: 1rem;
-  margin: 0 0 1rem 0;
-  background-color: white;
-  border-radius: 0.5rem;
-  padding: 0.5rem 1rem;
-  border: solid 1px hsl(0, 7%, 94%);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3) 0;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  border: solid var(--border-width) var(--color-border);
   justify-self: end;
 }
 
 .technology {
-  font-size: 1rem;
-  color: var(--text-color);
-  font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
 }
 
 @keyframes moveRightLeft {
@@ -126,9 +126,9 @@
 
   .imageContainer {
     order: -1;
-    border-radius: 1rem 1rem 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   }
   .projectDescriptionContainer {
-    padding: 0 var(--padding-sm) var(--padding-sm) var(--padding-sm);
+    padding: 0 var(--space-5) var(--space-5) var(--space-5);
   }
 }

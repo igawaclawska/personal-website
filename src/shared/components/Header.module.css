@@ -1,0 +1,131 @@
+.header {
+  position: sticky;
+  top: 12px;
+  z-index: var(--z-nav);
+  margin-top: 12px;
+  margin-inline: max(12px, calc((100% - 1160px) / 2));
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  /* Only colour, shadow and blur change between the states, so the capsule never moves or resizes.
+     The blur fades with the colour; switching it in one frame looks like a jump. */
+  transition:
+    background-color var(--duration-surface) var(--ease-standard),
+    box-shadow var(--duration-surface) var(--ease-standard),
+    -webkit-backdrop-filter var(--duration-surface) var(--ease-standard),
+    backdrop-filter var(--duration-surface) var(--ease-standard);
+}
+
+.header[data-scrolled="true"] {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-capsule);
+}
+
+/* Glass (opt in with SURFACE in Header.tsx). Only the capsule blurs: nested backdrop filters are slow
+   and render badly in Safari. */
+.header[data-surface="glass"][data-scrolled="true"] {
+  background-color: var(--color-surface-translucent);
+  -webkit-backdrop-filter: var(--backdrop-glass);
+  backdrop-filter: var(--backdrop-glass);
+}
+
+/* The rim highlight: a gradient masked down to a 1px ring. */
+.header[data-surface="glass"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--border-width);
+  border-radius: inherit;
+  background: var(--gradient-glass-rim);
+  -webkit-mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  -webkit-mask-composite: xor;
+  mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-surface) var(--ease-standard);
+}
+
+.header[data-surface="glass"][data-scrolled="true"]::before {
+  opacity: 1;
+}
+
+/* Guardrails: glass turns solid white wherever its text could lose contrast or the blur can't render. */
+.header[data-surface="glass"][data-scrolled="true"][data-over-dark="true"] {
+  background-color: var(--color-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header[data-surface="glass"][data-over-dark="true"]::before {
+  opacity: 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header[data-surface="glass"][data-scrolled="true"] {
+    background-color: var(--color-surface);
+  }
+
+  .header[data-surface="glass"]::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header[data-surface="glass"][data-scrolled="true"] {
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header[data-surface="glass"]::before {
+    display: none;
+  }
+}
+
+/* Shadows disappear in forced colours, so the scrolled capsule gets an outline. An outline rather than a
+   border, so the capsule keeps its size. */
+@media (forced-colors: active) {
+  .header[data-scrolled="true"],
+  .header[data-surface="glass"][data-scrolled="true"] {
+    background-color: Canvas;
+    color: CanvasText;
+    outline: var(--border-width) solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header::before {
+    display: none;
+  }
+}
+
+.skipLink {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: var(--z-skip-link);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.skipLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
