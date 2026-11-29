@@ -36,8 +36,8 @@ src/
       testing/        makeProject (test data factory)
     experience/
       types.ts
-      data/           experience.ts (the cards under the hero)
-      components/     ExperienceLogos, ExperienceCard
+      data/           experience.ts (the cards under the hero), timeline.ts (the Experience section)
+      components/     ExperienceLogos, ExperienceCard, ExperienceTimeline, TimelineFilters
   shared/
     components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, Link, icons
     hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap

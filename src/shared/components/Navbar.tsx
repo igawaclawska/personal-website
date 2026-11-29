@@ -15,9 +15,10 @@ import PillLabel from "./PillLabel";
 import SlidingCap from "./SlidingCap";
 import styles from "./Navbar.module.css";
 
-// Home page sections in page order. Add About, Writing and Experience once the page has them.
+// Home page sections in page order. Add About and Writing once the page has them.
 const SECTIONS = [
   { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ] as const;
 

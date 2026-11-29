@@ -6,12 +6,14 @@ type Props = {
   kicker: string;
   title: string;
   intro?: string;
+  /** For the section's own spacing, such as a smaller gap above filters. */
+  className?: string;
 };
 
 // The kicker is a paragraph, not a heading, so the outline stays h1 → section h2 → card h3.
 // tabIndex -1: the navbar focuses a section's h2 after scrolling to it.
-const SectionHeading = ({ id, kicker, title, intro }: Props) => (
-  <header className={styles.sectionHeading}>
+const SectionHeading = ({ id, kicker, title, intro, className = "" }: Props) => (
+  <header className={`${styles.sectionHeading} ${className}`}>
     <p className={styles.kicker}>{kicker}</p>
     <h2 id={id} className={styles.title} tabIndex={-1}>
       {title}

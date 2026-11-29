@@ -9,6 +9,7 @@ import Main from "../shared/components/Main";
 import Section from "../shared/components/Section";
 import SelectedWork from "../features/projects/components/SelectedWork";
 import ExperienceLogos from "../features/experience/components/ExperienceLogos";
+import ExperienceTimeline from "../features/experience/components/ExperienceTimeline";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
 import styles from "./LandingPage.module.css";
@@ -90,6 +91,7 @@ const LandingPage = () => {
         </Section>
         <ExperienceLogos />
         <SelectedWork projects={projectsResult} />
+        <ExperienceTimeline />
       </Main>
       <Footer />
     </>

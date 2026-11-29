@@ -56,6 +56,7 @@ src/
 ## Content
 
 - Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry. The home page shows `name`, `role · organisation`, the one-sentence `summary`, the first five `technologies` and, behind "Show details", the `details` bullets (leave `details` empty to hide the button). `description` and `title` belong to the case-study page. An optional `video` replaces the image with a muted demo clip.
+- The Experience timeline lives in `src/features/experience/data/timeline.ts`, newest first with current roles on top; the page shows it in that order. Mark a role Iga still holds with `current: true`.
 - Case studies live in JSON files such as `data/zeeguuProject.json` and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
 - Card images live in `src/assets/` and are referenced by file name through `getAssetUrl`. Case-study images live in `public/` and are referenced by path.
 

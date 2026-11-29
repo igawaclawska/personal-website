@@ -42,6 +42,8 @@
   --color-role: rgba(20, 20, 20, 0.62);         /* secondary card text, 5:1 on white */
   --color-surface-frosted: rgba(255, 255, 255, 0.74);  /* video bar glass over images; never lower */
   --color-media-control: rgba(20, 20, 20, 0.82);  /* round button over images */
+  --color-surface-capsule: rgba(255, 255, 255, 0.5);  /* filter capsule glass; its text sits on the white page */
+  --color-timeline-dot: #BDBAB5;    /* timeline dot outline; decorative */
 
   /* Dark glass: project text cards */
   --color-card-dark: rgba(24, 23, 22, 0.92);         /* desktop glass */
@@ -117,6 +119,7 @@
   --space-band: clamp(3.5rem, 6vw, 5rem);   /* above the band under the hero */
   --space-tile-gap: 0.75rem;                /* between small cards */
   --space-tile-padding: 1.125rem 1.25rem;   /* inside small cards */
+  --timeline-row-padding: clamp(20px, 2.2vw, 28px);
 
   /* Shape */
   --radius-xs: 2px;
@@ -169,6 +172,8 @@
   --duration-return: 900ms;       /* a dragged card springing home */
   --duration-toggle: 200ms;       /* chevrons and other small state flips */
   --duration-reveal: 500ms;       /* content fading up into view */
+  --duration-filter: 350ms;       /* filtered rows fading up */
+  --duration-press: 450ms;        /* a pressed button springing back */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -199,6 +204,7 @@
   --work-parallax-mobile: 24px; /* small, because the card overlaps the image by only 28-32px on phones */
   --section-heading-max-width: 40rem;              /* 640px */
   --section-heading-gap: clamp(40px, 6.5vw, 88px); /* section heading block to its content */
+  --sticky-top: 110px;          /* below the floating navbar */
   --header-offset: 88px;        /* sticky header height plus gaps; anchors scroll below it */
 }
 
@@ -217,6 +223,8 @@
     --duration-return: 0ms;
     --duration-toggle: 0ms;
     --duration-reveal: 0ms;
+    --duration-filter: 0ms;
+    --duration-press: 0ms;
   }
 }
 
@@ -226,6 +234,7 @@
     --color-surface-glass-subtle: var(--color-surface);
     --color-surface-translucent: var(--color-surface);
     --color-surface-frosted: var(--color-surface);
+    --color-surface-capsule: var(--color-surface);
     --color-card-dark: var(--color-card-dark-fallback);
     --color-card-dark-solid: var(--color-card-dark-fallback);
   }
