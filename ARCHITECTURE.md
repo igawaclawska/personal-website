@@ -38,6 +38,10 @@ src/
       types.ts
       data/           experience.ts (the cards under the hero), timeline.ts (the Experience section)
       components/     ExperienceLogos, ExperienceCard, ExperienceTimeline, TimelineFilters
+    skills/
+      types.ts
+      data/           skills.ts (tag groups)
+      components/     SkillsSection
   shared/
     components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, Link, icons
     hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap

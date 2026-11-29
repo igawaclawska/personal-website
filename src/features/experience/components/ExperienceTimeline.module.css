@@ -182,7 +182,7 @@
 @media (min-width: 1001px) {
   .section {
     display: grid;
-    grid-template-columns: 4fr 8fr;
+    grid-template-columns: var(--aside-width) minmax(0, 1fr);
     column-gap: var(--space-8);
     align-items: start;
   }

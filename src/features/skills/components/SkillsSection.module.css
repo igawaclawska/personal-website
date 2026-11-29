@@ -1,0 +1,120 @@
+/* Phones first: heading, then each group's name above its tags. */
+.section {
+  padding-block: var(--space-9) var(--space-8);
+  text-align: left;
+}
+
+/* Revealed once by useRevealOnce, like the other sections. */
+.section[data-reveal="pending"] {
+  opacity: 0;
+}
+
+.section[data-reveal="in"] {
+  animation: sectionReveal var(--duration-reveal) var(--ease-settle) backwards;
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.intro {
+  margin-bottom: clamp(36px, 5.5vw, 72px);
+}
+
+.intro .heading {
+  margin-bottom: 0;
+}
+
+.groups {
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.group {
+  display: grid;
+  gap: 12px var(--space-5);
+  padding: 22px 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.groupName {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tagsCell {
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A static label: a 1px outline, no hover or focus state. */
+.tag {
+  padding: 6px 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  white-space: nowrap;
+  cursor: default;
+}
+
+@media (min-width: 641px) {
+  .group {
+    grid-template-columns: 220px minmax(0, 1fr);
+    padding-block: clamp(22px, 2.4vw, 30px);
+  }
+
+  /* Lines the name up with the text inside the first row of tags. */
+  .groupName {
+    padding-top: 7px;
+  }
+}
+
+/* Desktop: the same columns as the Experience section, so both sections line up. */
+@media (min-width: 1001px) {
+  .section {
+    display: grid;
+    grid-template-columns: var(--aside-width) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .intro {
+    position: sticky;
+    top: var(--sticky-top);
+    margin-bottom: 0;
+  }
+
+  .group {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 700px) {
+  .intro {
+    position: static;
+  }
+}
+
+@media (forced-colors: active) {
+  .tag {
+    border-color: CanvasText;
+  }
+}
