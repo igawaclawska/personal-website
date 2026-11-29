@@ -39,8 +39,8 @@ src/
       data/           experience.ts (the cards under the hero)
       components/     ExperienceLogos, ExperienceCard
   shared/
-    components/   Button, Heading, SectionHeading, Section, Navbar, Footer, Header, Main, Link, icons
-    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo
+    components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, Link, icons
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection
   assets/       Card images and the profile photo

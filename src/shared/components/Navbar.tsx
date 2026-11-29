@@ -4,13 +4,15 @@ import {
   type Ref,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import profilePhoto from "../../assets/profile-photo-mini.png";
+import { useSlidingCap } from "../hooks/useSlidingCap";
 import { type ScrollEnd, cancelScroll, scrollPage, scrollToSection } from "../utils/scrollToSection";
+import PillLabel from "./PillLabel";
+import SlidingCap from "./SlidingCap";
 import styles from "./Navbar.module.css";
 
 // Home page sections in page order. Add About, Writing and Experience once the page has them.
@@ -164,58 +166,18 @@ const SectionLink = ({ id, isHome, className, ariaCurrent, onClick, ref, childre
     </RouterLink>
   );
 
-// An invisible semibold copy reserves the label's active width, so neighbouring links don't move when it turns semibold.
-const SectionLabel = ({ text }: { text: string }) => (
-  <span className={styles.label}>
-    <span>{text}</span>
-    <span className={styles.labelReserve} aria-hidden="true">
-      {text}
-    </span>
-  </span>
-);
-
 const Navbar = () => {
   const isHome = useLocation().pathname === "/";
   const { active, select } = useActiveSection(isHome);
+  const { capRef, itemRef } = useSlidingCap(active);
   const [menuOpen, setMenuOpen] = useState(false);
   // The panel leaves the accessibility tree only once its closing animation has finished.
   const [menuHidden, setMenuHidden] = useState(true);
   const hideMenuTimer = useRef(0);
 
   const navRef = useRef<HTMLElement>(null);
-  const capRef = useRef<HTMLSpanElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const linkRefs = useRef(new Map<SectionId, HTMLAnchorElement>());
-
-  useLayoutEffect(() => {
-    const cap = capRef.current;
-    if (!cap) return;
-
-    let cancelled = false;
-    const place = () => {
-      if (cancelled) return;
-      const link = active ? linkRefs.current.get(active) : undefined;
-      if (!link) {
-        cap.dataset.visible = "false";
-        return;
-      }
-      const wasHidden = cap.dataset.visible !== "true";
-      cap.style.width = `${link.offsetWidth}px`;
-      cap.style.transform = `translateX(${link.offsetLeft}px)`;
-      // Apply the position while hidden, so the cap fades in at its target instead of sliding there.
-      if (wasHidden) cap.getBoundingClientRect();
-      cap.dataset.visible = "true";
-    };
-
-    place();
-    window.addEventListener("resize", place);
-    document.fonts?.ready.then(place);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("resize", place);
-    };
-  }, [active]);
 
   const openMenu = () => {
     window.clearTimeout(hideMenuTimer.current);
@@ -290,7 +252,7 @@ const Navbar = () => {
       </RouterLink>
 
       <div className={styles.sections}>
-        <span ref={capRef} className={styles.cap} aria-hidden="true" />
+        <SlidingCap ref={capRef} />
         <ul className={styles.sectionList}>
           {SECTIONS.map(({ id, label }) => (
             <li key={id}>
@@ -300,12 +262,9 @@ const Navbar = () => {
                 className={styles.sectionLink}
                 ariaCurrent={active === id ? "true" : undefined}
                 onClick={(event) => goToSection(event, id)}
-                ref={(element) => {
-                  if (element) linkRefs.current.set(id, element);
-                  else linkRefs.current.delete(id);
-                }}
+                ref={itemRef(id)}
               >
-                <SectionLabel text={label} />
+                <PillLabel text={label} />
               </SectionLink>
             </li>
           ))}
