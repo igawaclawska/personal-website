@@ -10,6 +10,7 @@ import Main from "../shared/components/Main";
 import Section from "../shared/components/Section";
 import Heading from "../shared/components/Heading";
 import ProjectCard from "../features/projects/components/ProjectCard";
+import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
 import styles from "./LandingPage.module.css";
@@ -89,6 +90,7 @@ const LandingPage = () => {
             </div>
           </div>
         </Section>
+        <ExperienceLogos />
         <Section id="work">
           <Heading level={2} tabIndex={-1}>
             Selected Work

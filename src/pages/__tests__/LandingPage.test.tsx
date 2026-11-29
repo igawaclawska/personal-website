@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import LandingPage from "../LandingPage";
 
@@ -47,6 +47,19 @@ describe("LandingPage", () => {
         name: /I develop user-first digital experiences/i,
       })
     ).toBeInTheDocument();
+  });
+
+  it("lists where Iga worked, studied and spoke, each read as organisation then role", () => {
+    renderLandingPage();
+    const section = screen.getByRole("region", { name: "Worked, studied and spoke at" });
+    const items = within(within(section).getByRole("list")).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      "Awaze, Software Engineer",
+      "IT University of Copenhagen, MSc · Frontend Developer · TA",
+      "Opeepl, UX/UI Designer",
+      "CopenhagenJS, Speaker, 2 talks",
+      "ReDI School, Frontend teacher",
+    ]);
   });
 
   it("renders the Selected Work section heading", () => {

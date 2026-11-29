@@ -1,0 +1,144 @@
+/* Width and gutters come from the global .container; the glow spills past it. */
+.section {
+  position: relative;
+  z-index: var(--z-raised); /* above the next band, so the glow fades over its edge instead of being cut off */
+  isolation: isolate; /* keeps the glow behind the cards, not behind the page */
+  margin-block: var(--space-band) var(--space-8);
+  cursor: default;
+}
+
+/* Heading between two white lines that fade towards the sides. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.heading span {
+  white-space: nowrap;
+}
+
+.heading::before,
+.heading::after {
+  content: "";
+  flex: 1;
+  height: var(--rule-width);
+  border-radius: var(--radius-xs);
+}
+
+/* The lines are white, so they only show against the glow. Change their colour if the glow goes. */
+.heading::before {
+  background: linear-gradient(90deg, transparent, var(--color-card-rim));
+}
+
+.heading::after {
+  background: linear-gradient(90deg, var(--color-card-rim), transparent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  gap: var(--space-tile-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Glow: three soft blobs behind the cards, spilling past the section. */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow > span {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(70px);
+  translate: -50% -50%;
+}
+
+/* Centred on the left sixth and right sixth, so the outer cards sit on colour too. */
+.peach {
+  top: 60%;
+  left: 17%;
+  width: 420px;
+  height: 300px;
+  background-color: var(--color-glow-peach);
+  opacity: 0.55;
+}
+
+.mint {
+  top: 75%;
+  left: 83%;
+  width: 380px;
+  height: 280px;
+  background-color: var(--color-glow-mint);
+  opacity: 0.55;
+}
+
+.sun {
+  top: 100%;
+  left: 50%;
+  width: 320px;
+  height: 180px;
+  background-color: var(--color-glow-sun);
+  opacity: 0.45;
+}
+
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: one cheap gradient layer instead of three heavily blurred blobs. */
+@media (max-width: 768px) {
+  .glow {
+    inset: -8px -16px -24px;
+    filter: blur(18px);
+    background:
+      radial-gradient(70% 45% at 22% 30%, color-mix(in srgb, var(--color-glow-peach) 80%, transparent), transparent 72%),
+      radial-gradient(70% 45% at 80% 68%, color-mix(in srgb, var(--color-glow-mint) 80%, transparent), transparent 72%),
+      radial-gradient(60% 30% at 45% 100%, color-mix(in srgb, var(--color-glow-sun) 50%, transparent), transparent 72%);
+  }
+
+  .glow > span {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 399px) {
+  .heading span {
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .glow {
+    display: none;
+  }
+
+  .heading::before,
+  .heading::after {
+    height: var(--border-width);
+    background: CanvasText;
+  }
+}
