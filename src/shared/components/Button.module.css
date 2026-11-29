@@ -1,20 +1,218 @@
-.primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+/* Each variant sets the --button-* colours; the rules below apply them per state.
+   Outlines are inset shadows, not borders, so no state changes the layout.
+   usePressFeedback sets [data-pressed] for touch and keyboard (capped at 150ms). */
+.button {
+  --button-state-duration: var(--duration-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--btn-height);
+  padding: 0 var(--btn-pad-x);
+  border: none;
   border-radius: var(--radius-pill);
-  border: var(--border-width) solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  box-shadow: var(--button-shadow);
   font-family: inherit;
+  font-size: var(--btn-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--shadow-button);
-  transition: all var(--duration-fast) ease-in-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--button-scale-duration, var(--duration-spring)) var(--button-scale-ease, var(--ease-spring)),
+    background-color var(--button-state-duration) var(--ease-standard),
+    color var(--button-state-duration) var(--ease-standard),
+    box-shadow var(--button-state-duration) var(--ease-standard);
 }
 
-.primary:hover {
-  background-color: var(--color-primary-hover);
-  color: var(--color-on-primary);
-  transform: scale(1.03);
-  box-shadow: var(--shadow-button);
+.button:not(.text) {
+  scale: 1;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+/* Variants */
+
+.primary {
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-primary);
+  --button-shadow: var(--shadow-button);
+  --button-bg-pressed: var(--color-primary-pressed);
+  --button-shadow-pressed: var(--shadow-button-pressed);
+}
+
+.secondary,
+.navbar {
+  --button-bg: var(--color-surface-glass);
+  --button-fg: var(--color-heading);
+  --button-shadow: var(--ring);
+  --button-shadow-hover: var(--ring-hover);
+  --button-bg-pressed: var(--color-surface-alt);
+  --button-shadow-pressed: var(--ring-hover);
+}
+
+.navbar {
+  --button-state-duration: var(--duration-state);
+  min-height: var(--btn-height-sm);
+  padding: 0 var(--btn-pad-x-sm);
+  font-size: var(--btn-font-size-sm);
+}
+
+/* Header.tsx sets data-scrolled; the outlined button turns into a small primary without the drop shadow. */
+:global([data-scrolled="true"]) .navbar {
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-primary);
+  --button-shadow: none;
+  --button-shadow-hover: none;
+  --button-bg-pressed: var(--color-primary-pressed);
+  --button-shadow-pressed: none;
+}
+
+.primary.onDark {
+  --button-bg: var(--color-on-band);
+  --button-fg: var(--color-band);
+  --button-shadow: none;
+  --button-bg-hover: var(--color-band-button-hover);
+  --button-bg-pressed: var(--color-band-button-pressed);
+  --button-shadow-pressed: none;
+}
+
+.secondary.onDark {
+  --button-bg: transparent;
+  --button-fg: var(--color-on-band);
+  --button-shadow: inset 0 0 0 var(--ring-width) var(--color-band-ring);
+  --button-shadow-hover: inset 0 0 0 var(--ring-width) var(--color-band-ring-hover);
+  --button-bg-pressed: var(--color-band-ghost-pressed);
+  --button-shadow-pressed: var(--button-shadow-hover);
+}
+
+/* The page's dark focus colour would vanish on the band. */
+.onDark {
+  --button-focus: var(--color-on-band);
+}
+
+/* Text link: the underline is a line under the whole link, so it runs on under the arrow while the arrow nudges.
+   It sits at the bottom of the text's line box, about 4px under the baseline. */
+.text {
+  --button-bg: transparent;
+  --button-fg: var(--color-link);
+  --button-shadow: none;
+  --button-fg-pressed: var(--color-link-pressed);
+  position: relative;
+  gap: var(--space-1);
+  min-height: 0;
+  padding: var(--btn-text-pad-y) 0;
+  border-radius: var(--radius-xs);
+  font-size: inherit;
+}
+
+.text::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--btn-text-pad-y) + var(--line-height-control) * 1em - var(--underline-width));
+  left: 0;
+  right: 0;
+  border-top: var(--underline-width) solid currentColor;
+  transition: border-top-width var(--duration-hover) var(--ease-standard);
+}
+
+.text.onDark {
+  --button-fg: var(--color-link-on-dark);
+  --button-fg-pressed: var(--color-link-on-dark-pressed);
+  --button-focus: var(--color-link-on-dark);
+}
+
+/* Arrows nudge on hover and keyboard focus, and return on press. */
+.arrow {
+  display: inline-block;
+  transition: translate var(--duration-hover) var(--ease-standard);
+}
+
+.arrowRight {
+  --nudge: var(--nudge-arrow) 0;
+}
+
+.arrowDown {
+  --nudge: 0 var(--nudge-arrow);
+}
+
+.arrowUpRight {
+  --nudge: var(--nudge-arrow-diagonal) calc(-1 * var(--nudge-arrow-diagonal));
+}
+
+/* States. Hover only on devices that really hover, or a tap leaves it stuck on phones. */
+@media (hover: hover) {
+  /* The navbar variant's longer --duration-state is only for its scroll switch. */
+  .button:not([aria-disabled="true"]):hover {
+    --button-state-duration: var(--duration-hover);
+    background-color: var(--button-bg-hover, var(--button-bg));
+    box-shadow: var(--button-shadow-hover, var(--button-shadow));
+  }
+
+  .text:not([aria-disabled="true"]):hover::after {
+    border-top-width: var(--underline-width-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:focus-visible .arrow {
+    translate: var(--nudge);
+  }
+
+  /* Native keyboard :active can last beyond the 150ms cap; the marker owns keyboard feedback. */
+  .button:not(.text):not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+    --button-scale-duration: var(--duration-squish);
+    --button-scale-ease: var(--ease-squish);
+    scale: var(--scale-button-pressed);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:not([aria-disabled="true"]):hover .arrow {
+    translate: var(--nudge);
+  }
+}
+
+/* After hover, so a press wins. It comes in over --duration-press and fades out over --duration-hover. */
+.button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+  --button-state-duration: var(--duration-press);
+  background-color: var(--button-bg-pressed, var(--button-bg));
+  color: var(--button-fg-pressed, var(--button-fg));
+  box-shadow: var(--button-shadow-pressed, var(--button-shadow));
+}
+
+.button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) .arrow {
+  translate: none;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--button-focus, var(--color-focus));
+  outline-offset: var(--focus-ring-offset-button);
+}
+
+.button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.button[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* Shadows disappear in forced colours, so pill buttons get a real border there. */
+@media (forced-colors: active) {
+  .button:not(.text) {
+    border: var(--border-width) solid ButtonText;
+    background-color: ButtonFace;
+    color: ButtonText;
+  }
+
+  .button:focus-visible {
+    outline-color: Highlight;
+  }
 }

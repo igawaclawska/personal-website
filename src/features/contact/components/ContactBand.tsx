@@ -1,4 +1,5 @@
 import { useId } from "react";
+import Button from "../../../shared/components/Button";
 import { useCursorParallax } from "../../../shared/hooks/useCursorParallax";
 import { GITHUB_URL, LINKEDIN_URL } from "../../../shared/utils/profileLinks";
 import styles from "./ContactBand.module.css";
@@ -40,13 +41,12 @@ const ContactBand = () => {
             I'm open to software engineering roles. The quickest way to reach me is a message on LinkedIn.
           </p>
           <div className={styles.actions}>
-            <a className={styles.primary} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-              Let's connect <span className={styles.arrow} aria-hidden="true">→</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a className={styles.secondary} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            <Button variant="primary" onDark href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" arrow="→">
+              Let's connect<span className="sr-only"> (opens in a new tab)</span>
+            </Button>
+            <Button variant="secondary" onDark href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               GitHub<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </Button>
           </div>
         </div>
       </section>

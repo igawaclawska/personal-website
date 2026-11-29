@@ -12,11 +12,12 @@
 
 .nav a,
 .nav button {
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.nav a:focus-visible,
-.nav button:focus-visible {
+/* :where keeps this below Button's own focus ring. */
+:where(.nav a, .nav button):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
@@ -83,13 +84,27 @@
   transition: color var(--duration-color) var(--ease-standard);
 }
 
-.sectionLink:hover {
-  color: var(--color-heading);
+@media (hover: hover) {
+  .sectionLink:hover {
+    color: var(--color-heading);
+  }
 }
 
-/* No press effect: the sliding pill is the feedback. */
-.sectionLink:active {
-  transform: none;
+/* A tab press springs back on release; usePressFeedback covers keyboard and touch. */
+@media (prefers-reduced-motion: no-preference) {
+  .sectionLink {
+    backface-visibility: hidden;
+    transition:
+      color var(--duration-color) var(--ease-standard),
+      scale var(--duration-spring) var(--ease-spring);
+  }
+
+  .sectionLink:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+    scale: var(--scale-segment-pressed);
+    transition:
+      color var(--duration-color) var(--ease-standard),
+      scale var(--duration-squish) var(--ease-squish);
+  }
 }
 
 .sectionLink[aria-current="true"] {
@@ -124,37 +139,10 @@
   transition: background-color var(--duration-color) var(--ease-standard);
 }
 
-.github:hover {
-  background-color: var(--color-hover-tint);
-}
-
-/* Outlines are inset shadows, not borders, so the size never shifts between states. */
-.connect {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-glass);
-  color: var(--color-heading);
-  box-shadow: var(--ring);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-}
-
-.connect:hover {
-  box-shadow: var(--ring-hover);
-}
-
-[data-scrolled="true"] .connect {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: none;
+@media (hover: hover) {
+  .github:hover {
+    background-color: var(--color-hover-tint);
+  }
 }
 
 .menuButton {
@@ -170,15 +158,35 @@
   background-color: var(--color-surface-glass-subtle);
   color: var(--color-heading);
   cursor: pointer;
-  transition: background-color var(--duration-color) var(--ease-standard);
+  scale: 1;
+  transform-origin: center;
+  backface-visibility: hidden;
+  transition:
+    scale var(--duration-spring) var(--ease-spring),
+    background-color var(--duration-hover) var(--ease-standard);
 }
 
 [data-scrolled="true"] .menuButton {
   background-color: transparent;
 }
 
-.menuButton:hover {
-  background-color: var(--color-hover-tint);
+@media (hover: hover) {
+  .menuButton:hover {
+    background-color: var(--color-hover-tint);
+  }
+}
+
+.menuButton:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+  background-color: var(--color-press-tint);
+  transition:
+    scale var(--duration-squish) var(--ease-squish),
+    background-color var(--duration-press) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menuButton:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+    scale: var(--scale-button-pressed);
+  }
 }
 
 /* The three lines turn into an ✕: the outer two meet in the middle and rotate, the middle one fades. */
@@ -263,8 +271,10 @@
   text-decoration: none;
 }
 
-.menuLink:hover {
-  background-color: var(--color-hover-tint);
+@media (hover: hover) {
+  .menuLink:hover {
+    background-color: var(--color-hover-tint);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -287,7 +297,8 @@
 /* Small phones: the brand, "Let's connect" and the menu button don't fit in one row;
    Contact stays reachable from the menu. */
 @media (max-width: 479px) {
-  .connect {
+  /* .actions raises it above the Button's own display. */
+  .actions .connect {
     display: none;
   }
 }

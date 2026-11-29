@@ -1,17 +1,17 @@
-import { useEffect } from "react";
+import { type MouseEvent, useEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { useProjects } from "../features/projects/hooks/useProjects";
-import { scrollToSection } from "../shared/utils/scrollToSection";
+import { isPlainClick, scrollToSection } from "../shared/utils/scrollToSection";
 import { isRestoringScroll } from "../shared/hooks/useScrollRestoration";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
-import Section from "../shared/components/Section";
 import SelectedWork from "../features/projects/components/SelectedWork";
 import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import ExperienceTimeline from "../features/experience/components/ExperienceTimeline";
 import SkillsSection from "../features/skills/components/SkillsSection";
 import ContactBand from "../features/contact/components/ContactBand";
+import AvailabilityPill from "../shared/components/AvailabilityPill";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
 import styles from "./LandingPage.module.css";
@@ -55,9 +55,13 @@ const LandingPage = () => {
     };
   }, [hash, ownsScroll, projectsStatus]);
 
-  const handleScrollToSection = () => {
-    const work = document.getElementById("work");
-    if (work) scrollToSection(work);
+  // In-page links: a smooth scroll that focuses the section heading, and a replaced (not pushed) URL hash.
+  const goToSection = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const element = document.getElementById(id);
+    if (!element || !isPlainClick(event)) return;
+    event.preventDefault();
+    window.history.replaceState(window.history.state, "", `#${id}`);
+    scrollToSection(element);
   };
 
   return (
@@ -67,30 +71,35 @@ const LandingPage = () => {
         <Navbar />
       </Header>
       <Main>
-        <Section>
-          <div className={styles.grid}>
-            <div>
-              <div>
-                <h1 tabIndex={-1}>I develop user-first digital experiences</h1>
-              </div>
-              <p className={styles.subheadline}>
-                I'm a Copenhagen-based
-                <span className={styles.highlightedText}>
-                  &#32;software developer&#32;
-                </span>
-                with a&nbsp;background in&nbsp;UX/UI design. I'm dedicated to
-                building accessible, intuitive, and high-performing digital
-                solutions. I work across web and mobile platforms using modern
-                tech stacks such as JavaScript, TypeScript, React, React Native,
-                and more.
-              </p>
-
-              <div>
-                <Button onClick={handleScrollToSection}>See Projects</Button>
-              </div>
-            </div>
+        <section className={`container ${styles.hero}`}>
+          <AvailabilityPill
+            text="Open to software engineering roles · Greater Copenhagen"
+            shortText="Open to engineering roles · Copenhagen"
+          />
+          <h1 className={styles.title} tabIndex={-1}>
+            I develop <span className={styles.highlight}>user-first</span> digital
+            experiences
+          </h1>
+          <p className={styles.intro}>
+            I'm a Copenhagen-based
+            <span className={styles.highlightedText}>
+              &#32;software developer&#32;
+            </span>
+            with a&nbsp;background in&nbsp;UX/UI design. I'm dedicated to
+            building accessible, intuitive, and high-performing digital
+            solutions. I work across web and mobile platforms using modern
+            tech stacks such as JavaScript, TypeScript, React, React Native,
+            and more.
+          </p>
+          <div className={styles.actions}>
+            <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
+              Let's connect
+            </Button>
+            <Button variant="secondary" href="#work" arrow="↓" onClick={(event) => goToSection(event, "work")}>
+              See Projects
+            </Button>
           </div>
-        </Section>
+        </section>
         <ExperienceLogos />
         <SelectedWork projects={projectsResult} />
         <ExperienceTimeline />

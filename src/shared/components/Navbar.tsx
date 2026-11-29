@@ -11,7 +11,8 @@ import { Link as RouterLink, useLocation } from "react-router-dom";
 import profilePhoto from "../../assets/profile-photo-mini.png";
 import { useSlidingCap } from "../hooks/useSlidingCap";
 import { GITHUB_URL } from "../utils/profileLinks";
-import { type ScrollEnd, cancelScroll, scrollPage, scrollToSection } from "../utils/scrollToSection";
+import { type ScrollEnd, cancelScroll, isPlainClick, scrollPage, scrollToSection } from "../utils/scrollToSection";
+import Button from "./Button";
 import PillLabel from "./PillLabel";
 import SlidingCap from "./SlidingCap";
 import styles from "./Navbar.module.css";
@@ -29,9 +30,6 @@ type SectionId = (typeof SECTIONS)[number]["id"];
 const MENU_ID = "site-menu";
 // A section is active once its top has scrolled above this line, as a percentage of the viewport height.
 const SPY_LINE_PERCENT = 45;
-
-const isPlainClick = (event: MouseEvent) =>
-  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
 // The longest transition currently set on an element, in milliseconds; 0 with reduced motion.
 const longestTransitionMs = (element: Element) =>
@@ -277,14 +275,14 @@ const Navbar = () => {
         <a className={styles.github} href={GITHUB_URL}>
           GitHub
         </a>
-        <SectionLink
-          id="contact"
-          isHome={isHome}
+        <Button
+          variant="navbar"
+          {...(isHome ? { href: "#contact" } : { to: { pathname: "/", hash: "#contact" } })}
           className={styles.connect}
-          onClick={(event) => goToSection(event, "contact")}
+          onClick={(event: MouseEvent<HTMLAnchorElement>) => goToSection(event, "contact")}
         >
           Let's connect
-        </SectionLink>
+        </Button>
         <button
           ref={menuButtonRef}
           type="button"

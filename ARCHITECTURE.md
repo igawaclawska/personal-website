@@ -45,8 +45,8 @@ src/
     contact/
       components/     ContactBand (the band above the footer)
   shared/
-    components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
-    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap, useCursorParallax
+    components/   Button (every pill button and text link with an arrow), Heading, SectionHeading, AvailabilityPill, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), usePressFeedback (keyboard and touch press state), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap, useCursorParallax
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection, profileLinks (GitHub and LinkedIn URLs)
   assets/       Card images and the profile photo

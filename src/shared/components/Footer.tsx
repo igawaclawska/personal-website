@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { scrollPage } from "../utils/scrollToSection";
+import { isPlainClick, scrollPage } from "../utils/scrollToSection";
 import { GITHUB_URL, LINKEDIN_URL } from "../utils/profileLinks";
 import styles from "./Footer.module.css";
 
@@ -8,9 +8,8 @@ type Props = {
   underBand?: boolean;
 };
 
-// Modified clicks keep the default behaviour, such as opening in a new tab.
 const backToTop = (event: MouseEvent<HTMLAnchorElement>) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!isPlainClick(event)) return;
   event.preventDefault();
   window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
   scrollPage(() => 0);

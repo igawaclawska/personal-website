@@ -1,24 +1,38 @@
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-auto-rows: minmax(23rem, auto);
-  gap: var(--space-5);
-  align-items: center;
-  margin-bottom: var(--space-5);
-}
-
-.grid > div {
+/* Each gap is set once: padding above and below, a top margin on each element after the pill. */
+.hero {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: var(--space-6);
+  padding-block: var(--hero-top) var(--hero-actions-to-next);
   text-align: center;
-  height: 100%;
 }
 
-.grid h1 {
+.title {
+  margin: var(--hero-pill-to-title) 0 0;
+  color: var(--color-heading);
   font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+  text-wrap: balance;
+  hyphens: none;
+}
+
+/* inline-block keeps "user-first" from breaking after its hyphen. Not white-space: nowrap,
+   because Chrome stops balancing the headline around a nowrap span. */
+.highlight {
+  display: inline-block;
+  color: var(--color-link);
+  font-style: normal;
+}
+
+.intro {
+  max-width: var(--hero-intro-max-width);
+  margin: var(--hero-title-to-intro) auto 0;
+  color: var(--color-text);
+  font-size: var(--font-size-hero-intro);
+  line-height: var(--line-height-intro);
+  text-wrap: pretty;
 }
 
 .highlightedText {
@@ -26,15 +40,11 @@
   font-weight: var(--font-weight-black);
 }
 
-.subheadline {
-  font-size: var(--font-size-lg);
-  color: var(--color-text);
-  max-width: 768px;
-}
-
-@media (max-width: 992px) {
-  .grid {
-    grid-auto-rows: minmax(auto, auto);
-    margin-bottom: var(--space-3);
-  }
+/* Side by side from about 430px; on phones the secondary wraps under the primary, both at natural width. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hero-actions-gap);
+  margin-top: var(--hero-intro-to-actions);
 }

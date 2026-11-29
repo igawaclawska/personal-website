@@ -111,7 +111,27 @@
   background: none;
   color: var(--color-on-dark);
   font-weight: var(--font-weight-semibold);
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
   cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* [data-pressed]: usePressFeedback, for keyboard and touch. */
+.toggle:is(:active, [data-pressed]) {
+  opacity: var(--opacity-pressed);
+  transition-duration: var(--duration-press);
+}
+
+.toggle:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .chevron {
@@ -169,31 +189,14 @@
   line-height: var(--line-height-compact);
 }
 
-/* The arrow sits in the same text run, so the underline runs on under it. */
 .more {
-  display: inline-block;
   margin-top: var(--space-3);
-  padding: 12px 0;
-  color: var(--color-link-on-dark);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-control);
-  text-decoration: underline currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  white-space: nowrap;
 }
 
-@media (hover: hover) {
-  .more:hover {
-    text-decoration-thickness: 2px;
-  }
-}
-
-.toggle:focus-visible,
-.more:focus-visible {
+.toggle:focus-visible {
   /* The page's focus colour is too dark on the card. */
   outline: var(--focus-ring-width) solid var(--color-link-on-dark);
-  outline-offset: var(--focus-ring-offset);
+  outline-offset: var(--focus-ring-offset-button);
   border-radius: var(--radius-xs);
 }
 
@@ -315,10 +318,6 @@
   .toggle,
   .detailList {
     color: CanvasText;
-  }
-
-  .more {
-    color: LinkText;
   }
 
   .tags li {

@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import Button from "../../../shared/components/Button";
 import { useRevealOnce } from "../../../shared/hooks/useRevealOnce";
 import type { Project } from "../types";
 import ProjectMedia from "./ProjectMedia";
@@ -73,17 +73,21 @@ const ProjectRow = ({ project, flipped }: Props) => {
         </ul>
 
         {project.kind === "internal" ? (
-          <RouterLink className={styles.more} to={`/${project.slug}`}>
+          <Button variant="text" onDark to={`/${project.slug}`} arrow="→" className={styles.more}>
             Read the case study<span className="sr-only">: {project.name}</span>
-            {"\u00A0"}
-            <span aria-hidden="true">→</span>
-          </RouterLink>
+          </Button>
         ) : (
-          <a className={styles.more} href={project.url} target="_blank" rel="noopener noreferrer">
+          <Button
+            variant="text"
+            onDark
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            arrow="↗"
+            className={styles.more}
+          >
             View project<span className="sr-only">: {project.name} (opens in a new tab)</span>
-            {"\u00A0"}
-            <span aria-hidden="true">↗</span>
-          </a>
+          </Button>
         )}
       </div>
 

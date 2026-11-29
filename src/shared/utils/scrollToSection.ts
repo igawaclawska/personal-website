@@ -1,3 +1,7 @@
+/** A primary-button click without modifier keys; other clicks keep the browser's default, such as a new tab. */
+export const isPlainClick = (event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }) =>
+  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
 /** Called once when a page scroll ends: `interrupted` is true when the user took over before it arrived. */
 export type ScrollEnd = (interrupted: boolean) => void;
 

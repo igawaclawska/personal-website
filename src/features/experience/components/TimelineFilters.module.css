@@ -47,6 +47,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   /* Only colour animates: an animated weight would change the text width mid-transition. */
   transition: color var(--duration-color) var(--ease-standard);
@@ -70,13 +71,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .button {
+    backface-visibility: hidden;
     transition:
       color var(--duration-color) var(--ease-standard),
-      transform var(--duration-press) var(--ease-spring);
+      scale var(--duration-spring) var(--ease-spring);
   }
 
-  .button:active {
-    transform: scale(0.96);
+  /* [data-pressed]: usePressFeedback, for keyboard and touch. */
+  .button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+    scale: var(--scale-segment-pressed);
+    transition:
+      color var(--duration-color) var(--ease-standard),
+      scale var(--duration-squish) var(--ease-squish);
   }
 }
 
