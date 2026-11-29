@@ -3,7 +3,7 @@
   changes values here rather than in every module.
 
   Breakpoints can't be custom properties, because var() doesn't work in media
-  queries. The ones in use: 400px, 576px, 640px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
+  queries. The ones in use: 400px, 576px, 640px, 760px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
   Compact navbar (menu button) below 1024px. Mobile layout below 768px.
 */
 :root {
@@ -44,6 +44,20 @@
   --color-media-control: rgba(20, 20, 20, 0.82);  /* round button over images */
   --color-surface-capsule: rgba(255, 255, 255, 0.5);  /* filter capsule glass; its text sits on the white page */
   --color-timeline-dot: #BDBAB5;    /* timeline dot outline; decorative */
+
+  /* Contact band and footer */
+  --color-band: #141414;                    /* = --color-heading and --color-primary */
+  --color-on-band: #FFFFFF;
+  --color-band-text: #D9D7D3;               /* paragraph on the band */
+  --color-band-line: #2E2E2E;               /* decorative line art on the band */
+  --color-band-line-strong: #333333;        /* browser drawing on the band */
+  --color-band-edge: #262626;               /* 1px ring around the band */
+  --color-band-button-hover: #ECEAE6;       /* white button on the band, hovered */
+  --color-band-ring: rgba(255, 255, 255, 0.5);        /* outlined button on the band */
+  --color-band-ring-hover: rgba(255, 255, 255, 0.85);
+  --color-footer-bg: #0E0E0E;
+  --color-footer-text: #BDBAB5;
+  --color-footer-link: #F1EFEC;
 
   /* Dark glass: project text cards */
   --color-card-dark: rgba(24, 23, 22, 0.92);         /* desktop glass */
@@ -92,6 +106,8 @@
   --font-size-section-title: clamp(2rem, 4vw, 2.875rem);   /* 32px to 46px */
   --font-size-kicker: 1.0625rem;    /* label above a section title */
   --font-size-intro: 1.0625rem;     /* paragraph under a section title */
+  --font-size-band-title: clamp(2rem, 4.4vw, 3.25rem);   /* contact band heading, 32px to 52px */
+  --font-size-control: 1rem;       /* large buttons */
   --font-size-project-title: clamp(1.625rem, 2.6vw, 2.125rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.08;
@@ -119,6 +135,7 @@
   --space-band: clamp(3.5rem, 6vw, 5rem);   /* above the band under the hero */
   --space-tile-gap: 0.75rem;                /* between small cards */
   --space-tile-padding: 1.125rem 1.25rem;   /* inside small cards */
+  --space-before-contact: clamp(112px, 13vw, 176px);   /* the section above to the contact band */
   --timeline-row-padding: clamp(20px, 2.2vw, 28px);
 
   /* Shape */
@@ -131,6 +148,7 @@
   --radius-media: 20px;    /* project images */
   --radius-card: 24px;     /* project text cards */
   --radius-card-compact: 20px;  /* project text cards on phones */
+  --radius-band: 28px;     /* contact band */
   --radius-pill: 999px;    /* buttons, tabs, tags */
   --radius-full: 50%;      /* circles only */
 

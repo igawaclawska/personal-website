@@ -97,4 +97,32 @@ describe("LandingPage", () => {
     expect(panel).not.toHaveAttribute("inert");
     expect(panel).toHaveTextContent("Designed intuitive onboarding flows.");
   });
+
+  it("ends with a contact band whose links open LinkedIn and GitHub in a new tab", () => {
+    renderLandingPage();
+    const band = screen.getByRole("region", { name: "Let's build something people can actually use" });
+    const connect = within(band).getByRole("link", { name: /Let's connect\s*\(opens in a new tab\)/ });
+    expect(connect).toHaveAttribute("href", "https://www.linkedin.com/in/iga-waclawska/");
+    expect(connect).toHaveAttribute("target", "_blank");
+    expect(connect).toHaveAttribute("rel", "noopener noreferrer");
+    expect(within(band).getByRole("link", { name: "GitHub (opens in a new tab)" })).toHaveAttribute(
+      "href",
+      "https://github.com/igawaclawska"
+    );
+  });
+
+  it("the footer's Back to top link scrolls up and moves focus to the page heading", async () => {
+    const user = userEvent.setup();
+    window.scrollTo = jest.fn();
+    renderLandingPage();
+    const footerNav = screen.getByRole("navigation", { name: "Footer" });
+    expect(within(footerNav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "LinkedIn (opens in a new tab)",
+      "GitHub (opens in a new tab)",
+      "Back to top",
+    ]);
+
+    await user.click(within(footerNav).getByRole("link", { name: "Back to top" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+  });
 });

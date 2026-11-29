@@ -11,6 +11,7 @@ import SelectedWork from "../features/projects/components/SelectedWork";
 import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import ExperienceTimeline from "../features/experience/components/ExperienceTimeline";
 import SkillsSection from "../features/skills/components/SkillsSection";
+import ContactBand from "../features/contact/components/ContactBand";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
 import styles from "./LandingPage.module.css";
@@ -94,8 +95,9 @@ const LandingPage = () => {
         <SelectedWork projects={projectsResult} />
         <ExperienceTimeline />
         <SkillsSection />
+        <ContactBand />
       </Main>
-      <Footer />
+      <Footer underBand />
     </>
   );
 };

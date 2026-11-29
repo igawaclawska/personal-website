@@ -42,11 +42,13 @@ src/
       types.ts
       data/           skills.ts (tag groups)
       components/     SkillsSection
+    contact/
+      components/     ContactBand (the band above the footer)
   shared/
-    components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, Link, icons
-    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap
+    components/   Button, Heading, SectionHeading, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo, useSlidingCap, useCursorParallax
     styles/       tokens.css (design tokens)
-    utils/        getAssetUrl, scrollToSection
+    utils/        getAssetUrl, scrollToSection, profileLinks (GitHub and LinkedIn URLs)
   assets/       Card images and the profile photo
 public/         Case-study images, robots.txt, favicon
 ```

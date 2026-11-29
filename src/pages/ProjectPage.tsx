@@ -50,7 +50,7 @@ const ProjectPage = () => {
       <Main>
         <Section>
           <div className={styles.coverContainer}>
-            <h1>{project.title}</h1>
+            <h1 tabIndex={-1}>{project.title}</h1>
             <p className={styles.subheadline}>{project.description}</p>
             {project.technologies.length > 0 && (
               <div className={styles.technologies}>

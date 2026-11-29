@@ -1,6 +1,8 @@
-/* Phones first: heading, then each group's name above its tags. */
+/* Phones first: heading, then each group's name above its tags.
+   No bottom spacing: the contact band's margin is the whole gap below the last row. */
 .section {
-  padding-block: var(--space-9) var(--space-8);
+  margin-bottom: 0;
+  padding-block: var(--space-9) 0;
   text-align: left;
 }
 

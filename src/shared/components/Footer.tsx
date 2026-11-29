@@ -1,34 +1,49 @@
+import type { MouseEvent } from "react";
+import { scrollPage } from "../utils/scrollToSection";
+import { GITHUB_URL, LINKEDIN_URL } from "../utils/profileLinks";
 import styles from "./Footer.module.css";
-import Link from "./Link";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+type Props = {
+  /** The home page's contact band floats over the top of the footer's dark background. */
+  underBand?: boolean;
+};
+
+// Modified clicks keep the default behaviour, such as opening in a new tab.
+const backToTop = (event: MouseEvent<HTMLAnchorElement>) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  scrollPage(() => 0);
+  document.querySelector<HTMLElement>("#main h1")?.focus({ preventScroll: true });
+};
+
+const Footer = ({ underBand = false }: Props) => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer id="contact" className={styles.footer}>
-      {/* The target of the header's Contact links, which move focus here. */}
-      <h2 className="sr-only" tabIndex={-1}>
-        Contact
-      </h2>
+    <footer className={`${styles.footer} ${underBand ? styles.underBand : ""}`}>
       <div className={`container ${styles.content}`}>
-        <p className={styles.name}>Iga Waclawska {currentYear}</p>
-        <ul className={styles.listOfLinks}>
-          <Link
-            isExternal={true}
-            target="_blank"
-            rel="noopener noreferrer"
-            to="https://github.com/igawaclawska"
-          >
-            GitHub
-          </Link>
-          <Link
-            isExternal={true}
-            target="_blank"
-            rel="noopener noreferrer"
-            to="https://www.linkedin.com/in/iga-waclawska/"
-          >
-            LinkedIn
-          </Link>
-        </ul>
+        <p className={styles.copyright}>© {year} Iga Waclawska</p>
+        <nav aria-label="Footer">
+          {/* role="list": Safari drops list semantics from a list without bullets. */}
+          <ul className={styles.links} role="list">
+            <li>
+              <a className={styles.link} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a className={styles.link} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a className={styles.link} href="#top" onClick={backToTop}>
+                Back to top
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );

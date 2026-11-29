@@ -10,6 +10,7 @@ import {
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import profilePhoto from "../../assets/profile-photo-mini.png";
 import { useSlidingCap } from "../hooks/useSlidingCap";
+import { GITHUB_URL } from "../utils/profileLinks";
 import { type ScrollEnd, cancelScroll, scrollPage, scrollToSection } from "../utils/scrollToSection";
 import PillLabel from "./PillLabel";
 import SlidingCap from "./SlidingCap";
@@ -24,7 +25,6 @@ const SECTIONS = [
 
 type SectionId = (typeof SECTIONS)[number]["id"];
 
-const GITHUB_URL = "https://github.com/igawaclawska";
 const MENU_ID = "site-menu";
 // A section is active once its top has scrolled above this line, as a percentage of the viewport height.
 const SPY_LINE_PERCENT = 45;
