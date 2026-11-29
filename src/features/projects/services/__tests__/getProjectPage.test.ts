@@ -1,18 +1,11 @@
 import { getProjectPage } from "../getProjectPage";
+import { makeProject } from "../../testing/makeProject";
 import type { ProjectRepository } from "../../repositories/types";
-import type { Project, ProjectDetail } from "../../types";
+import type { ProjectDetail } from "../../types";
 
-const zeeguu: Project = {
-  id: 2,
-  kind: "internal",
-  slug: "zeeguu",
-  title: "ITU - Zeeguu",
-  description: "A language learning platform",
-  technologies: ["React", "JavaScript"],
-  imageSrc: "zeeguu-mockup.png",
-};
+const zeeguu = makeProject();
 
-const noDetail: Project = { ...zeeguu, id: 3, slug: "no-detail" };
+const noDetail = makeProject({ id: 3, slug: "no-detail" });
 
 const zeeguuDetail: ProjectDetail = { slug: "zeeguu", sections: [] };
 

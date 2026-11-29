@@ -1,36 +1,29 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import userEvent from "@testing-library/user-event";
 import LandingPage from "../LandingPage";
+import { makeExternalProject, makeProject } from "../../features/projects/testing/makeProject";
+import type { Project } from "../../features/projects/types";
+
+const mockUseProjects = jest.fn();
 
 jest.mock("../../features/projects/hooks/useProjects", () => ({
-  useProjects: () => ({
-    status: "success",
-    data: [
-      {
-        id: 2,
-        kind: "internal",
-        slug: "zeeguu",
-        title: "ITU - Zeeguu",
-        description: "A language learning platform",
-        technologies: ["React", "JavaScript"],
-        imageSrc: "zeeguu-mockup.png",
-      },
-      {
-        id: 3,
-        kind: "external",
-        url: "https://www.opeepl.com/",
-        title: "Opeepl - Website Design",
-        description: "A website redesign",
-        technologies: ["Figma"],
-        imageSrc: "opeepl-mockup.png",
-      },
-    ],
-  }),
+  useProjects: () => mockUseProjects(),
 }));
 
 jest.mock("../../shared/utils/getAssetUrl", () => ({
-  getAssetUrl: () => "",
+  getAssetUrl: (fileName: string) => fileName,
 }));
+
+const zeeguu = makeProject({
+  details: ["Designed intuitive onboarding flows."],
+  technologies: ["React", "JavaScript", "CSS", "Styled Components", "HTML", "Figma", "Jest"],
+});
+const opeepl = makeExternalProject();
+
+const withProjects = (data: Project[]) => mockUseProjects.mockReturnValue({ status: "success", data });
+
+beforeEach(() => withProjects([zeeguu, opeepl]));
 
 const renderLandingPage = () =>
   render(
@@ -62,35 +55,46 @@ describe("LandingPage", () => {
     ]);
   });
 
-  it("renders the Selected Work section heading", () => {
+  it("renders the Selected work section with an article per project", () => {
     renderLandingPage();
-    expect(
-      screen.getByRole("heading", { name: /Selected Work/i })
-    ).toBeInTheDocument();
+    const section = screen.getByRole("region", { name: "From first sketch to shipped code" });
+    expect(within(section).getByRole("article", { name: "Zeeguu" })).toBeInTheDocument();
+    expect(within(section).getByRole("article", { name: "Opeepl.com redesign" })).toBeInTheDocument();
   });
 
-  it("renders a project card for each project", async () => {
+  it("shows at most five technologies, as plain list items", () => {
     renderLandingPage();
-    await waitFor(() => {
-      expect(screen.getByText("ITU - Zeeguu")).toBeInTheDocument();
-    });
+    const article = screen.getByRole("article", { name: "Zeeguu" });
+    const tags = within(within(article).getByRole("list", { name: "Technologies" })).getAllByRole("listitem");
+    expect(tags.map((tag) => tag.textContent)).toEqual(["React", "JavaScript", "CSS", "Styled Components", "HTML"]);
   });
 
-  it("renders project technologies", async () => {
+  it("links the case study internally and other projects to their site in a new tab", () => {
     renderLandingPage();
-    await waitFor(() => {
-      expect(screen.getByText("React")).toBeInTheDocument();
-    });
-  });
-
-  it("links internal projects to their page and external ones to their site", () => {
-    renderLandingPage();
-    const [internal, external] = screen.getAllByRole("link", {
-      name: /Learn more about this project/i,
-    });
-    expect(internal).toHaveAttribute("href", "/zeeguu");
-    expect(internal).not.toHaveAttribute("target");
+    const caseStudy = screen.getByRole("link", { name: /Read the case study\s?: Zeeguu/ });
+    expect(caseStudy).toHaveAttribute("href", "/zeeguu");
+    expect(caseStudy).not.toHaveAttribute("target");
+    const external = screen.getByRole("link", { name: /View project\s?: Opeepl.com redesign \(opens in a new tab\)/ });
     expect(external).toHaveAttribute("href", "https://www.opeepl.com/");
     expect(external).toHaveAttribute("target", "_blank");
+    expect(external).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("toggles a project's details, and has no toggle for a project without details", async () => {
+    const user = userEvent.setup();
+    renderLandingPage();
+    const opeeplArticle = screen.getByRole("article", { name: "Opeepl.com redesign" });
+    expect(within(opeeplArticle).queryByRole("button", { name: /details/ })).not.toBeInTheDocument();
+
+    const toggle = within(screen.getByRole("article", { name: "Zeeguu" })).getByRole("button", { name: "Show details" });
+    const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(panel).toHaveAttribute("inert");
+
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveTextContent("Hide details");
+    expect(panel).not.toHaveAttribute("inert");
+    expect(panel).toHaveTextContent("Designed intuitive onboarding flows.");
   });
 });

@@ -1,0 +1,35 @@
+.sectionHeading {
+  max-width: var(--section-heading-max-width);
+  margin-bottom: var(--section-heading-gap);
+  text-align: left;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-kicker);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-kicker);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-section-title);
+  letter-spacing: var(--letter-spacing-section-title);
+  text-wrap: balance;
+  hyphens: none;
+}
+
+.intro {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-intro);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}

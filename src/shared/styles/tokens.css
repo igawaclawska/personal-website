@@ -3,7 +3,7 @@
   changes values here rather than in every module.
 
   Breakpoints can't be custom properties, because var() doesn't work in media
-  queries. The ones in use: 400px, 576px, 768px, 992px, 1024px, 1200px.
+  queries. The ones in use: 400px, 576px, 640px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
   Compact navbar (menu button) below 1024px. Mobile layout below 768px.
 */
 :root {
@@ -40,6 +40,20 @@
   --color-glow-sun: #F6DFA8;
   --color-card-rim: rgba(255, 255, 255, 0.95);  /* white card border and heading lines; visible only on a glow */
   --color-role: rgba(20, 20, 20, 0.62);         /* secondary card text, 5:1 on white */
+  --color-surface-frosted: rgba(255, 255, 255, 0.74);  /* video bar glass over images; never lower */
+  --color-media-control: rgba(20, 20, 20, 0.82);  /* round button over images */
+
+  /* Dark glass: project text cards */
+  --color-card-dark: rgba(24, 23, 22, 0.92);         /* desktop glass */
+  --color-card-dark-solid: rgba(24, 23, 22, 0.97);   /* 1000px and below */
+  --color-card-dark-fallback: #2A2A29;               /* no blur or reduced transparency: the glass's colour over white */
+  --color-on-dark: #FFFFFF;                          /* title, details button */
+  --color-on-dark-body: rgba(255, 255, 255, 0.86);   /* summary and details text */
+  --color-on-dark-muted: rgba(255, 255, 255, 0.70);  /* meta line */
+  --color-on-dark-tag-bg: rgba(255, 255, 255, 0.12);
+  --color-on-dark-tag-text: rgba(255, 255, 255, 0.90);
+  --color-link-on-dark: #F8B79B;                     /* peach link and focus ring on dark */
+  --color-selection-on-dark: rgba(248, 183, 155, 0.35);
 
   /* Outlines */
   --border-width: 1px;              /* static containers: cards, labels */
@@ -60,6 +74,7 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-black: 800;
+  --font-size-2xs: 0.8125rem;      /* badges, small labels */
   --font-size-xs: 0.875rem;
   --font-size-sm: 0.9375rem;
   --font-size-base: 1.0625rem;
@@ -72,12 +87,22 @@
   --font-size-5xl: 3.2rem;
   --font-size-display: clamp(2.5rem, 6vw, 4.5rem);  /* hero headline */
   --font-size-card-title: 1.1875rem;
+  --font-size-section-title: clamp(2rem, 4vw, 2.875rem);   /* 32px to 46px */
+  --font-size-kicker: 1.0625rem;    /* label above a section title */
+  --font-size-intro: 1.0625rem;     /* paragraph under a section title */
+  --font-size-project-title: clamp(1.625rem, 2.6vw, 2.125rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.08;
+  --line-height-section-title: 1.1;
+  --line-height-kicker: 1.55;
+  --line-height-subtitle: 1.15;     /* card titles */
   --line-height-snug: 1.2;          /* short titles that may wrap */
+  --line-height-control: 1.25;      /* links and buttons */
   --line-height-compact: 1.5;       /* small secondary text */
   --letter-spacing-heading: -0.02em;
   --letter-spacing-tight: -0.01em;
+  --letter-spacing-section-title: -0.03em;
+  --letter-spacing-subtitle: -0.025em;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -100,6 +125,9 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;       /* cards */
   --radius-2xl: 1.625rem;  /* menu panel */
+  --radius-media: 20px;    /* project images */
+  --radius-card: 24px;     /* project text cards */
+  --radius-card-compact: 20px;  /* project text cards on phones */
   --radius-pill: 999px;    /* buttons, tabs, tags */
   --radius-full: 50%;      /* circles only */
 
@@ -114,12 +142,17 @@
   --shadow-button: rgba(255, 255, 255, 0.22) 0 1px 0 inset, rgba(20, 20, 20, 0.6) 0 8px 20px -12px;
   --shadow-capsule: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(20, 20, 20, 0.06), var(--shadow-md);
   --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 28px -18px rgba(20, 20, 20, 0.22);
+  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(20, 20, 20, 0.04), 0 10px 28px -14px rgba(20, 20, 20, 0.28);
+  --shadow-card-dark: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 20px 44px -24px rgba(20, 20, 20, 0.4);
+  --shadow-media-hover: 0 24px 50px -30px rgba(20, 20, 20, 0.35);
   --shadow-card-drag: 0 24px 50px -20px rgba(20, 20, 20, 0.45);
   --shadow-pill-active: 0 6px 16px -10px rgba(210, 86, 31, 0.55);
 
   /* Glass (the navbar's opt-in data-surface="glass") */
   --backdrop-glass: blur(24px) saturate(185%);
   --gradient-glass-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 32%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.7) 100%);
+  --glass-blur-dark: blur(24px) saturate(160%);
+  --glass-rim-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.22) 100%);
   --mask-opaque: linear-gradient(#000 0 0);   /* mask layer that keeps everything; its colour is never shown */
 
   /* Motion */
@@ -134,10 +167,13 @@
   --duration-pill-fade: 250ms;    /* highlight pill opacity */
   --duration-lift: 200ms;         /* card hover lift */
   --duration-return: 900ms;       /* a dragged card springing home */
+  --duration-toggle: 200ms;       /* chevrons and other small state flips */
+  --duration-reveal: 500ms;       /* content fading up into view */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-pill: cubic-bezier(0.28, 1.35, 0.45, 1);   /* soft overshoot */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);    /* quick start, long gentle stop */
   --ease-return: cubic-bezier(0.34, 1.4, 0.64, 1);  /* overshooting spring home */
   --ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);    /* in-out page scroll; scrollToSection.ts evaluates it in JS */
 
@@ -156,6 +192,13 @@
   --nav-max-width: calc(var(--content-width) + 2.5rem);   /* 1160px: 20px past the content on each side */
   --nav-inset: max(12px, calc((100% - var(--content-width)) / 2 - 1.25rem));  /* navbar side margin */
   --stage-max-width: 90rem;     /* 1440px: hero decorations */
+  --work-bleed-max: 160px;      /* how far project images may reach past the content edge */
+  --work-card-overlap: 110px;   /* how far a project card covers its image */
+  --work-parallax: 64px;        /* how far project images drift while scrolling, each way */
+  --work-parallax-tablet: 40px;
+  --work-parallax-mobile: 24px; /* small, because the card overlaps the image by only 28-32px on phones */
+  --section-heading-max-width: 40rem;              /* 640px */
+  --section-heading-gap: clamp(40px, 6.5vw, 88px); /* section heading block to its content */
   --header-offset: 88px;        /* sticky header height plus gaps; anchors scroll below it */
 }
 
@@ -172,6 +215,8 @@
     --duration-pill-fade: 0ms;
     --duration-lift: 0ms;
     --duration-return: 0ms;
+    --duration-toggle: 0ms;
+    --duration-reveal: 0ms;
   }
 }
 
@@ -180,5 +225,8 @@
     --color-surface-glass: var(--color-surface);
     --color-surface-glass-subtle: var(--color-surface);
     --color-surface-translucent: var(--color-surface);
+    --color-surface-frosted: var(--color-surface);
+    --color-card-dark: var(--color-card-dark-fallback);
+    --color-card-dark-solid: var(--color-card-dark-fallback);
   }
 }

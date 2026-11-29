@@ -1,0 +1,172 @@
+.media {
+  position: relative;
+  isolation: isolate; /* keeps the badge and bar below the text card that overlaps this */
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-media);
+  background-color: var(--color-surface-alt);
+  transition: box-shadow var(--duration-surface) var(--ease-standard);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Logos must not be cropped. */
+.media[data-fit="contain"] {
+  background-color: var(--color-surface);
+}
+
+.media[data-fit="contain"] .image {
+  object-fit: contain;
+  padding: 12%;
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+}
+
+/* Video bar: its own light frosted glass. */
+.videoBar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-1) 14px var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-frosted);
+  -webkit-backdrop-filter: var(--backdrop-glass);
+  backdrop-filter: var(--backdrop-glass);
+  box-shadow: var(--shadow-glass);
+  color: var(--color-heading);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.playButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-media-control);
+  color: var(--color-on-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-toggle) var(--ease-standard),
+    transform var(--duration-toggle) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .playButton:hover {
+    background-color: var(--color-primary);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .playButton:hover {
+    transform: scale(1.06);
+  }
+}
+
+.playButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.duration {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll parallax: the image drifts against the page while its card stays put, which reads as depth. */
+@keyframes workMediaParallax {
+  from {
+    translate: 0 var(--parallax-distance);
+  }
+
+  to {
+    translate: 0 calc(-1 * var(--parallax-distance));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .media {
+      --parallax-distance: var(--work-parallax);
+      animation: workMediaParallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1000px) {
+    .media {
+      --parallax-distance: var(--work-parallax-tablet);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+    .media {
+      --parallax-distance: var(--work-parallax-mobile);
+    }
+  }
+}
+
+/* When the image sits on the right of its card, the badge and the video bar move to its outer edge. */
+@media (min-width: 861px) {
+  .media[data-flipped] .badge {
+    right: 14px;
+    left: auto;
+  }
+
+  .media[data-flipped] .videoBar {
+    right: 12px;
+    left: auto;
+  }
+}
+
+/* Phones: lift the video bar clear of the text card, which covers the image's bottom edge. */
+@media (max-width: 860px) {
+  .badge {
+    top: 12px;
+    left: 12px;
+  }
+
+  .videoBar {
+    bottom: 44px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .videoBar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .videoBar {
+    background-color: var(--color-surface);
+  }
+}

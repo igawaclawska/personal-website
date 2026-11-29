@@ -1,17 +1,10 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import ProjectPage from "../ProjectPage";
-import type { Project, ProjectDetail } from "../../features/projects/types";
+import { makeProject } from "../../features/projects/testing/makeProject";
+import type { ProjectDetail } from "../../features/projects/types";
 
-const mockProject: Project = {
-  id: 2,
-  kind: "internal",
-  slug: "zeeguu",
-  title: "ITU - Zeeguu",
-  description: "A language learning platform",
-  technologies: ["React"],
-  imageSrc: "zeeguu-mockup.png",
-};
+const mockProject = makeProject();
 
 const mockDetail: ProjectDetail = {
   slug: "zeeguu",

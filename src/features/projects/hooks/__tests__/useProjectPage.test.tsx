@@ -1,16 +1,9 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { useProjectPage } from "../useProjectPage";
-import type { Project, ProjectDetail } from "../../types";
+import { makeProject } from "../../testing/makeProject";
+import type { ProjectDetail } from "../../types";
 
-const mockProject: Project = {
-  id: 2,
-  kind: "internal",
-  slug: "zeeguu",
-  title: "ITU - Zeeguu",
-  description: "A language learning platform",
-  technologies: ["React"],
-  imageSrc: "zeeguu-mockup.png",
-};
+const mockProject = makeProject();
 
 const mockDetail: ProjectDetail = { slug: "zeeguu", sections: [] };
 

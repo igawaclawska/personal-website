@@ -1,15 +1,13 @@
 import { useEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { useProjects } from "../features/projects/hooks/useProjects";
-import { getAssetUrl } from "../shared/utils/getAssetUrl";
 import { scrollToSection } from "../shared/utils/scrollToSection";
 import { isRestoringScroll } from "../shared/hooks/useScrollRestoration";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
 import Section from "../shared/components/Section";
-import Heading from "../shared/components/Heading";
-import ProjectCard from "../features/projects/components/ProjectCard";
+import SelectedWork from "../features/projects/components/SelectedWork";
 import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
@@ -91,27 +89,7 @@ const LandingPage = () => {
           </div>
         </Section>
         <ExperienceLogos />
-        <Section id="work">
-          <Heading level={2} tabIndex={-1}>
-            Selected Work
-          </Heading>
-          {projectsResult.status === "loading" && <p>Loading projects…</p>}
-          {projectsResult.status === "error" && <p>Could not load projects.</p>}
-          {projectsResult.status === "success" &&
-            projectsResult.data.map((project) => (
-              <ProjectCard
-                key={project.id}
-                to={
-                  project.kind === "internal" ? `/${project.slug}` : project.url
-                }
-                title={project.title}
-                description={project.description}
-                technologies={project.technologies}
-                imageSrc={getAssetUrl(project.imageSrc)}
-                isExternal={project.kind === "external"}
-              />
-            ))}
-        </Section>
+        <SelectedWork projects={projectsResult} />
       </Main>
       <Footer />
     </>

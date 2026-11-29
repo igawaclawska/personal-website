@@ -40,7 +40,7 @@ src/
       services/       Only where there is real logic (getProjectPage)
       repositories/   ProjectRepository interface, implementation, index.ts
       data/           Content
-      components/     Feature UI (ProjectCard)
+      components/     Feature UI (SelectedWork, ProjectRow)
   shared/       Generic components, hooks and utils; knows nothing about features
   assets/       Images imported by the bundle
 ```
@@ -55,7 +55,7 @@ src/
 
 ## Content
 
-- Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry.
+- Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry. The home page shows `name`, `role · organisation`, the one-sentence `summary`, the first five `technologies` and, behind "Show details", the `details` bullets (leave `details` empty to hide the button). `description` and `title` belong to the case-study page. An optional `video` replaces the image with a muted demo clip.
 - Case studies live in JSON files such as `data/zeeguuProject.json` and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
 - Card images live in `src/assets/` and are referenced by file name through `getAssetUrl`. Case-study images live in `public/` and are referenced by path.
 
@@ -72,7 +72,7 @@ src/
 
 ### Naming
 
-- Files: PascalCase for components (`ProjectCard.tsx`), camelCase for hooks, services, utils and data (`useProjects.ts`, `getProjectPage.ts`, `projects.ts`). Directories are lowercase.
+- Files: PascalCase for components (`ProjectRow.tsx`), camelCase for hooks, services, utils and data (`useProjects.ts`, `getProjectPage.ts`, `projects.ts`). Directories are lowercase.
 - Hooks are named `use<Thing>`. Services start with a verb (`getProjectPage`).
 - Repository types are named `<Entity>Repository`, and implementations `<source><Entity>Repository`, such as `staticProjectRepository` or a later `apiProjectRepository`.
 

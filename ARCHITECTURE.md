@@ -32,14 +32,15 @@ src/
       services/       getProjectPage
       repositories/   types.ts (interface), staticProjectRepository.ts, index.ts
       data/           projects.ts, projectDetails.ts, zeeguuProject.json
-      components/     ProjectCard
+      components/     SelectedWork, ProjectRow, ProjectMedia
+      testing/        makeProject (test data factory)
     experience/
       types.ts
       data/           experience.ts (the cards under the hero)
       components/     ExperienceLogos, ExperienceCard
   shared/
-    components/   Button, Heading, Section, Navbar, Footer, Header, Main, Link, icons
-    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag
+    components/   Button, Heading, SectionHeading, Section, Navbar, Footer, Header, Main, Link, icons
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), useFlingDrag, useRevealOnce, useDemoVideo
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection
   assets/       Card images and the profile photo

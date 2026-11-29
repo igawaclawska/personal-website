@@ -1,0 +1,32 @@
+/* A size container, so the bleed below measures the section without the scrollbar, unlike 100vw.
+   overflow-x: clip, not hidden, so the images can reach past the edge without breaking sticky elements. */
+.section {
+  container-type: inline-size;
+  overflow-x: clip;
+  padding-top: clamp(96px, 13vw, 192px);
+  padding-bottom: var(--space-8);
+  text-align: left;
+  /* How far images reach past the content edge: at most --work-bleed-max, and never closer than 24px to the
+     edge of the page. 0 until the page is wider than the content. */
+  --work-bleed: clamp(0px, calc((100cqi - var(--content-width)) / 2 - 24px), var(--work-bleed-max));
+}
+
+/* Each row's box already spans its visible image and card (offsets are margins inside the row, and the
+   parallax translate is left out on purpose), so a plain gap gives even visible spacing. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+@media (min-width: 641px) {
+  .rows {
+    gap: 96px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .rows {
+    gap: clamp(120px, calc(120px + (100cqi - 1200px) * 0.1), 152px);
+  }
+}

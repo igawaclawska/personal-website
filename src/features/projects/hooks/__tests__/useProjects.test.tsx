@@ -1,16 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { useProjects } from "../useProjects";
-import type { Project } from "../../types";
+import { makeProject } from "../../testing/makeProject";
 
-const mockProject: Project = {
-  id: 1,
-  kind: "internal",
-  slug: "test-project",
-  title: "Test Project",
-  description: "A test project",
-  technologies: ["React"],
-  imageSrc: "test.png",
-};
+const mockProject = makeProject({ id: 1, slug: "test-project", title: "Test Project" });
 
 const mockGetAll = jest.fn().mockResolvedValue([mockProject]);
 
