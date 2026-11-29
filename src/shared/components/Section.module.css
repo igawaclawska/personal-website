@@ -2,21 +2,20 @@
   background-color: var(--color-background);
   display: flex;
   flex-direction: column;
-  padding: var(--space-8) var(--space-5);
+  padding-block: var(--space-8);
 }
 
-.section:nth-child(odd) {
+/* Count only Sections, so other bands between them don't flip the alternation. */
+.section:nth-child(odd of .section) {
   background-color: var(--color-background);
 }
 
-.section:nth-child(even) {
+.section:nth-child(even of .section) {
   background-color: var(--color-surface-alt);
 }
 
+/* Width and gutters come from the global .container. */
 .content {
-  max-width: var(--content-max-width);
-  width: 100%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -26,6 +25,6 @@
 
 @media (max-width: 992px) {
   .section {
-    padding: var(--space-7) var(--space-3);
+    padding-block: var(--space-7);
   }
 }

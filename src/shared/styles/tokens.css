@@ -130,7 +130,11 @@
   --z-skip-link: 80;
 
   /* Layout */
-  --content-max-width: 75rem;   /* text column */
+  --content-width: 70rem;       /* 1120px: the widest content box (text, cards, grids) */
+  --page-gutter: clamp(16px, 4vw, 40px);
+  --content-max-width: 75rem;   /* 1200px: the .container, content plus its gutters */
+  --nav-max-width: calc(var(--content-width) + 2.5rem);   /* 1160px: 20px past the content on each side */
+  --nav-inset: max(12px, calc((100% - var(--content-width)) / 2 - 1.25rem));  /* navbar side margin */
   --stage-max-width: 90rem;     /* 1440px: hero decorations */
   --header-offset: 88px;        /* sticky header height plus gaps; anchors scroll below it */
 }

@@ -37,6 +37,26 @@ h6 {
   scroll-margin-top: var(--header-offset);
 }
 
+/* Hidden visually, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The one page width. Every section's content sits in it; backgrounds and glows may go full bleed.
+   border-box makes the 1200px include the gutters, so content is at most 1120px. */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
 /* In-page links move focus to these headings; only keyboard users need to see where it went. */
 :is(h1, h2)[tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;

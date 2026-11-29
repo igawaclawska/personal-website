@@ -67,6 +67,7 @@ src/
 - Pick a colour token by the job its comment in `tokens.css` names: `--color-link` for link text (it meets AA contrast), `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
 - Use the duration tokens for transitions; `tokens.css` sets them to 0 when the user prefers reduced motion.
 - When a design needs a value that has no token, add the token first. Name it by its role (`--color-surface-alt`), not by its value (`--grey-96`).
+- Put every section's content in the global `.container` class from `src/index.css` (max 1200px including the `--page-gutter` padding, so content is at most 1120px). Don't give sections their own max-width or side padding; backgrounds and glows may go full bleed. The navbar capsule (`--nav-max-width`, `--nav-inset`) sits 20px outside that content edge.
 - Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed at the top of `tokens.css`.
 
 ### Naming

@@ -9,7 +9,7 @@ type Props = {
 const Section = ({ id, children }: Props) => {
   return (
     <section id={id} className={styles.section}>
-      <div className={styles.content}>{children}</div>
+      <div className={`container ${styles.content}`}>{children}</div>
     </section>
   );
 };
