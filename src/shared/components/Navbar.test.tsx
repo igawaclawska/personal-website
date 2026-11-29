@@ -21,17 +21,17 @@ const sectionLinks = () =>
   within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("list")[0];
 
 describe("Navbar", () => {
-  it("marks Work as current on a case-study page and links sections back to the home page", () => {
+  it("marks Projects as current on a case-study page and links sections back to the home page", () => {
     renderAt("/zeeguu");
     const links = within(sectionLinks());
-    expect(links.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "true");
+    expect(links.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "true");
     expect(links.getByRole("link", { name: "Contact" })).not.toHaveAttribute("aria-current");
     expect(links.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
   });
 
   it("uses plain hash links on the home page", () => {
     renderAt("/");
-    expect(within(sectionLinks()).getByRole("link", { name: "Work" })).toHaveAttribute("href", "#work");
+    expect(within(sectionLinks()).getByRole("link", { name: "Projects" })).toHaveAttribute("href", "#work");
   });
 
   it("on the home page, a section link marks itself current, replaces the URL hash and focuses the section heading", async () => {
@@ -47,7 +47,7 @@ describe("Navbar", () => {
       </MemoryRouter>
     );
     const historyLength = window.history.length;
-    const work = within(sectionLinks()).getByRole("link", { name: "Work" });
+    const work = within(sectionLinks()).getByRole("link", { name: "Projects" });
     expect(work).not.toHaveAttribute("aria-current");
 
     await user.click(work);
@@ -68,7 +68,7 @@ describe("Navbar", () => {
     await user.click(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
     expect(menu).toBeVisible();
-    expect(within(menu).getByRole("link", { name: "Work" })).toHaveFocus();
+    expect(within(menu).getByRole("link", { name: "Projects" })).toHaveFocus();
 
     await user.keyboard("{Escape}");
     expect(button).toHaveAttribute("aria-expanded", "false");
@@ -87,7 +87,7 @@ describe("Navbar", () => {
     expect(menu).not.toBeVisible();
 
     await user.click(button);
-    await user.click(within(menu).getByRole("link", { name: "Work" }));
+    await user.click(within(menu).getByRole("link", { name: "Projects" }));
     expect(menu).not.toBeVisible();
   });
 });

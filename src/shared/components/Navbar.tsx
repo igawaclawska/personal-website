@@ -18,8 +18,9 @@ import styles from "./Navbar.module.css";
 
 // Home page sections in page order. Add About and Writing once the page has them.
 const SECTIONS = [
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -59,7 +60,7 @@ function sectionInView(): SectionId | null {
 /**
  * The section the header marks as current. On the home page a scroll-spy follows manual scrolling,
  * and `select` marks a clicked target straight away and pauses the spy until that scroll ends.
- * Every other route is a case study, so Work is current there.
+ * Every other route is a case study, so Projects (the work section) is current there.
  */
 function useActiveSection(isHome: boolean) {
   const [active, setActive] = useState<SectionId | null>(null);
