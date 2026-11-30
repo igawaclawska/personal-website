@@ -81,14 +81,8 @@ const LandingPage = () => {
             experiences
           </h1>
           <p className={styles.intro}>
-            I'm a Copenhagen-based
-            <span className={styles.highlightedText}>
-              &#32;software developer&#32;
-            </span>
-            with a&nbsp;background in&nbsp;UX/UI design. I'm dedicated to
-            building accessible, intuitive, and high-performing digital
-            solutions. I work across web and mobile platforms using modern
-            tech stacks such as JavaScript, TypeScript, React, React Native,
+            <span className={styles.highlightedText}>Software developer</span> with a&nbsp;UX/UI design
+            background. I build accessible, intuitive web and mobile apps with TypeScript, React, React Native
             and more.
           </p>
           <div className={styles.actions}>
