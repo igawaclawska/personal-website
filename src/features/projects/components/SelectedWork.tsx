@@ -15,7 +15,7 @@ const SelectedWork = ({ projects }: Props) => {
   return (
     <section id="work" className={styles.section} aria-labelledby={headingId}>
       <div className="container">
-        <SectionHeading id={headingId} kicker="Selected work" title="From first sketch to shipped code" />
+        <SectionHeading id={headingId} kicker="Selected work" title="What I've worked on lately" />
         {projects.status === "loading" && <p>Loading projects…</p>}
         {projects.status === "error" && <p>Could not load projects.</p>}
         {projects.status === "success" && (

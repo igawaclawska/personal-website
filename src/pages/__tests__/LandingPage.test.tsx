@@ -58,7 +58,7 @@ describe("LandingPage", () => {
 
   it("renders the Selected work section with an article per project", () => {
     renderLandingPage();
-    const section = screen.getByRole("region", { name: "From first sketch to shipped code" });
+    const section = screen.getByRole("region", { name: "What I've worked on lately" });
     expect(within(section).getByRole("article", { name: "Zeeguu" })).toBeInTheDocument();
     expect(within(section).getByRole("article", { name: "Opeepl.com redesign" })).toBeInTheDocument();
   });

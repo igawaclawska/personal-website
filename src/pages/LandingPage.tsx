@@ -82,7 +82,7 @@ const LandingPage = () => {
           </h1>
           <p className={styles.intro}>
             <span className={styles.highlightedText}>Software developer</span> with a&nbsp;UX/UI design
-            background. I build accessible, intuitive web and mobile apps with TypeScript, React, React Native
+            background. I build user-friendly, intuitive web and mobile apps with TypeScript, React, React Native
             and more.
           </p>
           <div className={styles.actions}>
