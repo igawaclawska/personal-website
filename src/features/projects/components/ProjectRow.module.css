@@ -50,13 +50,6 @@
   color: var(--color-on-dark);
 }
 
-/* Lift while the row is hovered with a mouse. */
-@media (hover: hover) {
-  .row:hover .media {
-    box-shadow: var(--shadow-media-hover);
-  }
-}
-
 /* Card text */
 
 .meta {

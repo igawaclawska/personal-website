@@ -6,7 +6,6 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-media);
   background-color: var(--color-surface-alt);
-  transition: box-shadow var(--duration-surface) var(--ease-standard);
 }
 
 .image {
