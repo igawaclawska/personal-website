@@ -10,24 +10,25 @@ export const projects: readonly Project[] = [
     role: "Software Engineer",
     organisation: "Awaze",
     description:
-      "As a member of the Owner team, I contributed to developing and maintaining the Awaze Owner App, a cross-platform application for rental property owners. My work included implementing responsive client-side features aligned with design specifications, creating reusable components, shaping the frontend architecture (Clean Architecture), integrating Node.js APIs, and using Firebase Remote Config for feature updates. I also worked on performance improvements and helped identify and handle edge cases to keep the user experience reliable and consistent.",
+      "As a member of the Owner team, I contributed to the Awaze Owner App, a Flutter app for holiday rental property owners on iOS, Android and the web, with a supporting Next.js micro\u2011frontend. I built features across the data, domain, state and UI layers following Clean Architecture, helped take the app from mobile to the web with reusable responsive components, and integrated REST APIs behind a facilitator in front of two backends, catching mismatches between them before they reached production.",
     summary:
-      "A cross-platform app for rental property owners, where I built responsive features and reusable components as a member of the Owner team.",
+      "A Flutter app for holiday rental owners on iOS, Android and the web, where I built features across all frontend layers as a member of the Owner team.",
     details: [
-      "Implemented responsive client-side features aligned with the design specifications.",
-      "Helped shape the frontend architecture (Clean Architecture) and integrated Node.js APIs.",
-      "Used Firebase Remote Config to roll out feature updates.",
-      "Worked on performance, and identified and handled edge cases to keep the experience reliable and consistent.",
+      "Contributed to taking the mobile\u2011first app to the web, with responsive components, grids and a reusable layout wrapper that the team adopted.",
+      "Built features across the data, domain, state and UI layers, following Clean Architecture and Domain Driven Design patterns.",
+      "Integrated REST APIs through a facilitator in front of two backends, and traced mismatches between them to their root cause before they reached production.",
+      "Wrote unit and widget tests with Flutter Test and Mocktail; one caught a country calling code format mismatch before release.",
+      "Built features behind Firebase Remote Config feature flags, and implemented GA4 event tracking in the Next.js micro\u2011frontend.",
     ],
     technologies: [
       "Flutter",
+      "Dart",
       "TypeScript",
       "Next.js",
-      "Node.js",
-      "Firebase",
       "Clean Architecture",
-      "JavaScript",
-      "Dart",
+      "Firebase Remote Config",
+      "Mocktail",
+      "GA4",
     ],
     imageSrc: "awaze-owner-app.webp",
     imageAlt:
@@ -44,20 +45,22 @@ export const projects: readonly Project[] = [
     role: "Frontend Developer",
     organisation: "ITU",
     description:
-      "Contributed to\u00A0the front\u2011end development of\u00A0the\u00A0Zeeguu language learning platform, with a\u00A0focus on\u00A0accessibility enhancements, responsive UI components, intuitive onboarding flows, and overall user interface improvements. Optimized front\u2011end performance while refining a\u00A0mobile\u2011first, component\u2011based architecture to\u00A0enhance scalability, visual consistency, and user\u00A0experience.",
+      "As Frontend Developer at the IT University of Copenhagen, I worked on Zeeguu, a language learning platform built as a React single\u2011page application. I redesigned the landing page and onboarding to help new users discover features and personalise their learning, and ran qualitative user testing with 12 participants in total before and after the redesign. I also refactored the front end with reusable components, custom hooks and Context API state, which made the settings page load noticeably faster.",
     summary:
-      "A language learning platform, where I worked on the front end with a focus on accessibility, onboarding and responsive UI components.",
+      "A language learning platform, where I redesigned the onboarding, tested it with users and refactored the React front end.",
     details: [
-      "Designed intuitive onboarding flows and improved the overall user interface.",
-      "Refined a mobile\u2011first, component\u2011based architecture for scalability, visual consistency and user experience.",
-      "Optimized front\u2011end performance.",
+      "Redesigned the landing page and onboarding for feature discovery and personalisation, and tested it with 12 participants in total across rounds before and after. New users then understood what the app did and how to start.",
+      "Refactored the front end with reusable components, custom hooks and global state in the Context API; the settings page loaded noticeably faster.",
+      "Redesigned and built responsive UI components for selected flows, prototyping them in Figma first.",
     ],
     technologies: [
       "React",
       "JavaScript",
-      "CSS",
+      "React Router",
       "Styled Components",
+      "Figma",
       "HTML",
+      "CSS",
     ],
     imageSrc: "zeeguu-mockup.png",
     imageAlt:
@@ -74,10 +77,10 @@ export const projects: readonly Project[] = [
     description:
       "Contributed to the full redesign of the Opeepl.com website with its subpages, focusing on\u00A0creating a clean, mobile\u2011friendly\u00A0UI layout aligned with the brand's visual style guide. Designed and delivered modular Figma mockups optimized for\u00A0seamless integration with the Squarespace templates, allowing faster content updates and easier maintenance. Created static and animated visual assets, including illustrations and animations, to\u00A0improve visual storytelling and strengthen brand\u00A0presence.",
     summary:
-      "A full redesign of the Opeepl.com website and its subpages, with a clean, mobile\u2011friendly layout aligned with the brand's style guide.",
+      "A redesign of the Opeepl.com website and its subpages, with a clean, mobile\u2011friendly layout aligned with the brand's style guide.",
     details: [
       "Designed modular Figma mockups that fit the Squarespace templates, for faster content updates and easier maintenance.",
-      "Created static and animated visual assets, including illustrations and animations, to improve visual storytelling and strengthen the brand's presence.",
+      "Created static and animated visual assets, including illustrations and animations, to strengthen the brand's visual storytelling.",
     ],
     technologies: [
       "Figma",
