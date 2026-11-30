@@ -29,14 +29,16 @@ export const projects: readonly Project[] = [
       "JavaScript",
       "Dart",
     ],
-    imageSrc: "awaze-logo.jpg",
-    imageAlt: "The Awaze logo: a ring of light green leaves next to the word awaze in dark green.",
+    imageSrc: "awaze-owner-app.webp",
+    imageAlt:
+      "Four Awaze Owner App screens showing guest booking details, a yearly booking overview, an owner booking calendar and upcoming bookings on green backgrounds.",
     imageFit: "contain",
   },
   {
     id: 2,
     kind: "internal",
     slug: "zeeguu",
+    liveUrl: "https://zeeguu.org/",
     title: "ITU - Zeeguu",
     name: "Zeeguu",
     role: "Frontend Developer",

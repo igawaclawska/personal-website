@@ -16,6 +16,7 @@ jest.mock("../../shared/utils/getAssetUrl", () => ({
 }));
 
 const zeeguu = makeProject({
+  liveUrl: "https://zeeguu.org/",
   details: ["Designed intuitive onboarding flows."],
   technologies: ["React", "JavaScript", "CSS", "Styled Components", "HTML", "Figma", "Jest"],
 });
@@ -69,11 +70,15 @@ describe("LandingPage", () => {
     expect(tags.map((tag) => tag.textContent)).toEqual(["React", "JavaScript", "CSS", "Styled Components", "HTML"]);
   });
 
-  it("links the case study internally and other projects to their site in a new tab", () => {
+  it("links the case study internally and live sites in a new tab", () => {
     renderLandingPage();
     const caseStudy = screen.getByRole("link", { name: /Read the case study\s?: Zeeguu/ });
     expect(caseStudy).toHaveAttribute("href", "/zeeguu");
     expect(caseStudy).not.toHaveAttribute("target");
+    const live = screen.getByRole("link", { name: /View live\s?: Zeeguu \(opens in a new tab\)/ });
+    expect(live).toHaveAttribute("href", "https://zeeguu.org/");
+    expect(live).toHaveAttribute("target", "_blank");
+    expect(live).toHaveAttribute("rel", "noopener noreferrer");
     const external = screen.getByRole("link", { name: /View project\s?: Opeepl.com redesign \(opens in a new tab\)/ });
     expect(external).toHaveAttribute("href", "https://www.opeepl.com/");
     expect(external).toHaveAttribute("target", "_blank");

@@ -16,21 +16,41 @@
   object-fit: cover;
 }
 
-/* Logos must not be cropped. */
+/* Contained artwork must remain visible in full. */
 .media[data-fit="contain"] {
   background-color: var(--color-surface);
 }
 
 .media[data-fit="contain"] .image {
   object-fit: contain;
-  padding: 12%;
+  padding: var(--work-media-inset);
 }
 
-.badge {
+.media[data-project-id="1"] {
+  background-color: var(--color-project-media-awaze);
+}
+
+.media[data-project-id="2"] {
+  background-color: var(--color-project-media-zeeguu);
+}
+
+.media[data-project-id="3"] {
+  background-color: var(--color-project-media-opeepl);
+}
+
+.badges {
   position: absolute;
   top: 14px;
   left: 14px;
   z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: var(--space-1) 10px;
   border-radius: var(--radius-pill);
   background-color: var(--color-surface);
@@ -38,6 +58,14 @@
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-compact);
+}
+
+/* The same green as the hero's availability dot. */
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
 }
 
 /* Video bar: its own light frosted glass. */
@@ -153,7 +181,7 @@
 
 /* When the image sits on the right of its card, the badge and the video bar move to its outer edge. */
 @media (min-width: 861px) {
-  .media[data-flipped] .badge {
+  .media[data-flipped] .badges {
     right: 14px;
     left: auto;
   }
@@ -166,7 +194,7 @@
 
 /* Phones: lift the video bar clear of the text card, which covers the image's bottom edge. */
 @media (max-width: 860px) {
-  .badge {
+  .badges {
     top: 12px;
     left: 12px;
   }

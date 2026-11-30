@@ -173,7 +173,11 @@
   line-height: var(--line-height-compact);
 }
 
-.more {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) 24px;
   margin-top: var(--space-3);
 }
 
@@ -226,7 +230,7 @@
 }
 
 /* Desktop: the image reaches past the content edge on its outer side, and the glass card overlaps it
-   on the inner side, lower on the page, for a zig-zag. Only the image leaves the content box. */
+   on the inner side, centred on it. Only the image leaves the content box. */
 @media (min-width: 1001px) {
   .row {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
@@ -247,25 +251,20 @@
   }
 
   .card {
-    margin-top: clamp(64px, 6.4vw, 104px);
+    align-self: center;
+    margin-block: 0;
     /* Across the gap, then 110px over the image. */
     margin-left: calc(-1 * (var(--work-card-overlap) + var(--column-gap)));
     padding: 36px 36px var(--space-5);
     background-color: var(--color-card-dark);
   }
 
-  /* A logo is shown whole, so it keeps clear of the part of the image the card covers. */
+  /* Reduce the desktop inset without changing the artwork's centred alignment. */
   .row .media[data-fit="contain"] > img {
-    padding-right: calc(var(--work-card-overlap) + 4%);
-  }
-
-  .row[data-flipped] .media[data-fit="contain"] > img {
-    padding-right: 12%;
-    padding-left: calc(var(--work-card-overlap) + 4%);
+    --work-media-inset: var(--space-8);
   }
 
   .row[data-flipped] .card {
-    margin-top: clamp(44px, 4.4vw, 72px);
     margin-right: calc(-1 * (var(--work-card-overlap) + var(--column-gap)));
     margin-left: 0;
   }

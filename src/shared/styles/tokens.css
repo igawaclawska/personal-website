@@ -49,6 +49,11 @@
   --color-surface-capsule: rgba(255, 255, 255, 0.5);  /* filter capsule glass; its text sits on the white page */
   --color-timeline-dot: #BDBAB5;    /* timeline dot outline; decorative */
 
+  /* Project image backdrops */
+  --color-project-media-awaze: #E5EDD9;
+  --color-project-media-zeeguu: #F8E7D6;
+  --color-project-media-opeepl: #E3EEEE;
+
   /* Contact band and footer */
   --color-band: #141414;                    /* = --color-heading and --color-primary */
   --color-on-band: #FFFFFF;
@@ -262,6 +267,7 @@
   --stage-max-width: 90rem;     /* 1440px: hero decorations */
   --work-bleed-max: 160px;      /* how far project images may reach past the content edge */
   --work-card-overlap: 110px;   /* how far a project card covers its image */
+  --work-media-inset: 12%;     /* space around artwork shown in full */
   --work-parallax: 64px;        /* how far project images drift while scrolling, each way */
   --work-parallax-tablet: 40px;
   --work-parallax-mobile: 24px; /* small, because the card overlaps the image by only 28-32px on phones */
@@ -270,6 +276,12 @@
   --sticky-top: 110px;          /* below the floating navbar */
   --aside-width: 25.5rem;       /* 408px: the sticky heading column of Experience and Skills; fits the filters on one line */
   --header-offset: 88px;        /* sticky header height plus gaps; anchors scroll below it */
+}
+
+@media (max-width: 860px) {
+  :root {
+    --work-media-inset: 8%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

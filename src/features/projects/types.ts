@@ -23,14 +23,14 @@ type ProjectBase = {
   readonly imageSrc: string;
   /** Describes what the image shows, such as the product's screen. */
   readonly imageAlt: string;
-  /** "contain" for logos, which must not be cropped; screenshots fill the frame. */
+  /** "contain" shows artwork whole; defaults to "cover" to fill the frame. */
   readonly imageFit?: "cover" | "contain";
   readonly video?: ProjectVideo;
 };
 
-/** Internal projects have a case-study page at /:slug; external ones link out. */
+/** Internal projects have a case-study page at /:slug, and may also be live; external ones link out. */
 export type Project =
-  | (ProjectBase & { readonly kind: "internal"; readonly slug: string })
+  | (ProjectBase & { readonly kind: "internal"; readonly slug: string; readonly liveUrl?: string })
   | (ProjectBase & { readonly kind: "external"; readonly url: string });
 
 export type ProjectContentItem = {

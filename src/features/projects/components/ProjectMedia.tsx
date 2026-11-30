@@ -18,17 +18,27 @@ const ProjectMedia = ({ project, flipped, className = "" }: Props) => {
   const { videoRef, playing, play, pause, hoverStart, hoverEnd } = useDemoVideo(video?.src);
 
   const imageUrl = getAssetUrl(project.imageSrc);
-  const badge = project.kind === "internal" ? "Case study" : "Live";
+  const caseStudy = project.kind === "internal";
+  const live = project.kind === "external" || project.liveUrl !== undefined;
 
   return (
     <div
       className={`${styles.media} ${className}`}
+      data-project-id={project.id}
       data-fit={project.imageFit}
       data-flipped={flipped || undefined}
       onPointerEnter={(event) => event.pointerType !== "touch" && hoverStart()}
       onPointerLeave={hoverEnd}
     >
-      <span className={styles.badge}>{badge}</span>
+      <div className={styles.badges}>
+        {caseStudy && <span className={styles.badge}>Case study</span>}
+        {live && (
+          <span className={styles.badge}>
+            <span className={styles.liveDot} aria-hidden="true" />
+            Live
+          </span>
+        )}
+      </div>
       {video ? (
         <>
           <video

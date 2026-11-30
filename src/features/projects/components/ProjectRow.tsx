@@ -72,23 +72,24 @@ const ProjectRow = ({ project, flipped }: Props) => {
           ))}
         </ul>
 
-        {project.kind === "internal" ? (
-          <Button variant="text" onDark to={`/${project.slug}`} arrow="→" className={styles.more}>
-            Read the case study<span className="sr-only">: {project.name}</span>
-          </Button>
-        ) : (
-          <Button
-            variant="text"
-            onDark
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            arrow="↗"
-            className={styles.more}
-          >
-            View project<span className="sr-only">: {project.name} (opens in a new tab)</span>
-          </Button>
-        )}
+        <div className={styles.actions}>
+          {project.kind === "internal" ? (
+            <>
+              <Button variant="text" onDark to={`/${project.slug}`} arrow="→">
+                Read the case study<span className="sr-only">: {project.name}</span>
+              </Button>
+              {project.liveUrl && (
+                <Button variant="text" onDark href={project.liveUrl} target="_blank" rel="noopener noreferrer" arrow="↗">
+                  View live<span className="sr-only">: {project.name} (opens in a new tab)</span>
+                </Button>
+              )}
+            </>
+          ) : (
+            <Button variant="text" onDark href={project.url} target="_blank" rel="noopener noreferrer" arrow="↗">
+              View project<span className="sr-only">: {project.name} (opens in a new tab)</span>
+            </Button>
+          )}
+        </div>
       </div>
 
       <ProjectMedia project={project} flipped={flipped} className={styles.media} />
