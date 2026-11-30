@@ -2,12 +2,12 @@
    No bottom spacing: the contact band's margin is the whole gap below the last row. */
 .section {
   margin-bottom: 0;
-  padding-block: var(--space-9) 0;
+  padding-block: var(--space-section) 0;
   text-align: left;
 }
 
 .intro {
-  margin-bottom: clamp(36px, 5.5vw, 72px);
+  margin-bottom: var(--section-heading-gap);
 }
 
 .intro .heading {
@@ -103,4 +103,9 @@
   .tag {
     border-color: CanvasText;
   }
+}
+
+/* The section's own top padding is the gap above it; a navbar jump should land on the heading, not that gap. */
+.section {
+  scroll-margin-top: calc(var(--header-offset) - var(--space-section));
 }

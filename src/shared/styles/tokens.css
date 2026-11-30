@@ -161,7 +161,9 @@
   --hero-actions-gap: 12px;                          /* between the hero buttons, both directions */
   --space-tile-gap: 0.75rem;                /* between small cards */
   --space-tile-padding: 1.125rem 1.25rem;   /* inside small cards */
-  --space-before-contact: clamp(112px, 13vw, 176px);   /* the section above to the contact band */
+  /* Vertical rhythm. Each section owns only the space above it, so gaps never add up. */
+  --space-section: clamp(112px, 11vw, 160px);   /* between major sections, including before the contact band */
+  --space-group: clamp(72px, 8vw, 112px);       /* between items of one section, such as project rows */
   --timeline-row-padding: clamp(20px, 2.2vw, 28px);
 
   /* Shape */

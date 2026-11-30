@@ -1,6 +1,6 @@
 /* Phones first: heading, filters, then the timeline with the dot on the left and the text stacked. */
 .section {
-  padding-block: var(--space-9) var(--space-8);
+  padding-block: var(--space-section) 0;
   text-align: left;
 }
 
@@ -9,7 +9,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-4);
-  margin-bottom: clamp(36px, 5.5vw, 72px);
+  margin-bottom: var(--section-heading-gap);
 }
 
 /* The filters sit close under the heading, not a full section gap away. */
@@ -193,4 +193,9 @@
   .kind {
     border: var(--border-width) solid CanvasText;
   }
+}
+
+/* The section's own top padding is the gap above it; a navbar jump should land on the heading, not that gap. */
+.section {
+  scroll-margin-top: calc(var(--header-offset) - var(--space-section));
 }

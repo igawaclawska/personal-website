@@ -3,8 +3,7 @@
 .section {
   container-type: inline-size;
   overflow-x: clip;
-  padding-top: clamp(96px, 13vw, 192px);
-  padding-bottom: var(--space-8);
+  padding-top: var(--space-section);
   text-align: left;
   /* How far images reach past the content edge: at most --work-bleed-max, and never closer than 24px to the
      edge of the page. 0 until the page is wider than the content. */
@@ -16,17 +15,10 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: var(--space-group);
 }
 
-@media (min-width: 641px) {
-  .rows {
-    gap: 96px;
-  }
-}
-
-@media (min-width: 1001px) {
-  .rows {
-    gap: clamp(120px, calc(120px + (100cqi - 1200px) * 0.1), 152px);
-  }
+/* The section's own top padding is the gap above it; a navbar jump should land on the heading, not that gap. */
+.section {
+  scroll-margin-top: calc(var(--header-offset) - var(--space-section));
 }

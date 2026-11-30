@@ -11,7 +11,7 @@
   /* clip, not hidden: hidden makes a scroll container, and the decoration's view() timeline would track that. */
   overflow: clip;
   isolation: isolate;
-  margin-top: var(--space-before-contact);
+  margin-top: var(--space-section);
   padding: clamp(56px, 8vw, 96px) clamp(24px, 5vw, 64px);
   border-radius: var(--radius-band);
   background-color: var(--color-band);

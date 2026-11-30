@@ -3,7 +3,7 @@
   position: relative;
   z-index: var(--z-raised); /* above the next band, so the glow fades over its edge instead of being cut off */
   isolation: isolate; /* keeps the glow behind the cards, not behind the page */
-  margin-block: 0 var(--space-8); /* the hero's bottom padding is the whole gap above */
+  margin-block: 0; /* the hero's bottom padding is the gap above, the next section's padding the gap below */
   cursor: default;
 }
 
