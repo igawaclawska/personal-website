@@ -4,22 +4,6 @@
   text-align: left;
 }
 
-/* Revealed once by useRevealOnce. backwards, not both: a transform left on the section would break the filters' blur. */
-.section[data-reveal="pending"] {
-  opacity: 0;
-}
-
-.section[data-reveal="in"] {
-  animation: sectionReveal var(--duration-reveal) var(--ease-settle) backwards;
-}
-
-@keyframes sectionReveal {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
 .intro {
   display: flex;
   flex-direction: column;
@@ -120,17 +104,17 @@
   white-space: nowrap;
 }
 
-/* After a filter change the remaining rows fade up together, without a stagger. */
+/* After a filter change the remaining rows fade up together, without a stagger. Not on scroll. */
 @media (prefers-reduced-motion: no-preference) {
   .timeline[data-animate] .entry {
-    animation: entryIn var(--duration-filter) ease backwards;
+    animation: entryIn var(--reveal-swap-duration) var(--reveal-ease) backwards;
   }
 }
 
 @keyframes entryIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    translate: 0 var(--reveal-swap-distance);
   }
 }
 

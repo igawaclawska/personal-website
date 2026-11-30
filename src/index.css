@@ -145,3 +145,42 @@ h6 {
   outline-offset: var(--focus-ring-offset);
   border-radius: var(--radius-sm);
 }
+
+/* Fade-in on scroll (useReveal). Content is hidden only while html has .reveal-on, which useReveal adds once
+   JavaScript runs, motion is allowed and something below the fold is waiting. Opacity and translate only, so
+   nothing shifts and screen readers, selection and find in page still reach it. The transition sits on "in",
+   not under .reveal-on, so the last element still fades after the class is removed. */
+html.reveal-on [data-reveal="waiting"] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+}
+
+html.reveal-on [data-reveal="waiting"][data-reveal-variant="row"] {
+  translate: 0 var(--reveal-row-distance);
+}
+
+[data-reveal="in"]:not([data-reveal-variant]) {
+  transition:
+    opacity var(--reveal-duration) ease,
+    translate var(--reveal-duration) var(--reveal-ease);
+}
+
+/* backwards, not both: a transform left on the row after the animation would break the card's backdrop blur. */
+[data-reveal="in"][data-reveal-variant="row"] {
+  animation: revealRow var(--reveal-row-duration) var(--reveal-ease) backwards;
+}
+
+@keyframes revealRow {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-row-distance);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}

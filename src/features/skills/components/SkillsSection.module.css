@@ -6,22 +6,6 @@
   text-align: left;
 }
 
-/* Revealed once by useRevealOnce, like the other sections. */
-.section[data-reveal="pending"] {
-  opacity: 0;
-}
-
-.section[data-reveal="in"] {
-  animation: sectionReveal var(--duration-reveal) var(--ease-settle) backwards;
-}
-
-@keyframes sectionReveal {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
 .intro {
   margin-bottom: clamp(36px, 5.5vw, 72px);
 }

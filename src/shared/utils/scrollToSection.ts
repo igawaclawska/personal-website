@@ -1,3 +1,5 @@
+import { revealAboveFold } from "../hooks/useReveal";
+
 /** A primary-button click without modifier keys; other clicks keep the browser's default, such as a new tab. */
 export const isPlainClick = (event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -43,6 +45,7 @@ export function scrollPage(
 
   if (!animate || prefersReducedMotion() || distance < 1) {
     window.scrollTo({ top: target(), behavior: "instant" });
+    revealAboveFold();
     onEnd?.(false);
     return;
   }
@@ -81,6 +84,7 @@ export function scrollPage(
       return;
     }
     stop();
+    revealAboveFold();
     onEnd?.(false);
   }
 

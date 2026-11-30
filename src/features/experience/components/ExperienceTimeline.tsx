@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import SectionHeading from "../../../shared/components/SectionHeading";
-import { useRevealOnce } from "../../../shared/hooks/useRevealOnce";
 import { timeline } from "../data/timeline";
 import type { TimelineKind } from "../types";
 import TimelineFilters from "./TimelineFilters";
@@ -28,7 +27,6 @@ type Props = {
 
 // The header's Experience link scrolls here and focuses the heading.
 const ExperienceTimeline = ({ showFilters = true }: Props) => {
-  const sectionRef = useRevealOnce<HTMLElement>();
   const headingId = useId();
   const [filter, setFilter] = useState<FilterId>("all");
   // Each filter change remounts the rows, so they fade up again; none fade on the first render.
@@ -45,7 +43,7 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
   };
 
   return (
-    <section id="experience" ref={sectionRef} className={`container ${styles.section}`} aria-labelledby={headingId}>
+    <section id="experience" className={`container ${styles.section}`} aria-labelledby={headingId}>
       <div className={styles.intro}>
         <SectionHeading id={headingId} kicker="Experience" title="Where I've worked" className={styles.heading} />
         {showFilters && (

@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import Button from "../../../shared/components/Button";
-import { useRevealOnce } from "../../../shared/hooks/useRevealOnce";
+import { useReveal } from "../../../shared/hooks/useReveal";
 import type { Project } from "../types";
 import ProjectMedia from "./ProjectMedia";
 import styles from "./ProjectRow.module.css";
@@ -17,7 +17,7 @@ type Props = {
 // The card comes before the image in the markup, so keyboard users reach the details and the link before the
 // video button. The grid still shows the image first on phones.
 const ProjectRow = ({ project, flipped }: Props) => {
-  const rowRef = useRevealOnce<HTMLElement>();
+  const rowRef = useReveal<HTMLElement>("row");
   const [detailsOpen, setDetailsOpen] = useState(false);
   const id = useId();
   const headingId = `${id}-heading`;

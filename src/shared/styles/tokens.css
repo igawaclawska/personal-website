@@ -225,8 +225,6 @@
   --duration-pill-fade: 250ms;    /* highlight pill opacity */
   --duration-lift: 200ms;         /* card hover lift */
   --duration-toggle: 200ms;       /* chevrons and other small state flips */
-  --duration-reveal: 500ms;       /* content fading up into view */
-  --duration-filter: 350ms;       /* filtered rows fading up */
   --duration-press: 100ms;        /* press tone change in; it fades out over --duration-hover */
   --duration-squish: 90ms;        /* press shape change in */
   --duration-hover: 150ms;        /* hover colour, ring, underline and arrow nudge */
@@ -237,7 +235,15 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-pill: cubic-bezier(0.28, 1.35, 0.45, 1);   /* soft overshoot */
-  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);    /* quick start, long gentle stop */
+
+  /* Fade-in on scroll (useReveal) and after a timeline filter change */
+  --reveal-distance: 12px;
+  --reveal-duration: 700ms;
+  --reveal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);   /* fast start, soft landing */
+  --reveal-row-distance: 16px;                     /* Selected work rows */
+  --reveal-row-duration: 800ms;
+  --reveal-swap-distance: 10px;                    /* timeline rows after a filter change */
+  --reveal-swap-duration: 500ms;
   --ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);    /* in-out page scroll; scrollToSection.ts evaluates it in JS */
 
   /* Layering */
@@ -279,8 +285,9 @@
     --duration-pill-fade: 0ms;
     --duration-lift: 0ms;
     --duration-toggle: 0ms;
-    --duration-reveal: 0ms;
-    --duration-filter: 0ms;
+    --reveal-duration: 0ms;
+    --reveal-row-duration: 0ms;
+    --reveal-swap-duration: 0ms;
     --duration-press: 0ms;
     --duration-squish: 0ms;
     --duration-hover: 0ms;
