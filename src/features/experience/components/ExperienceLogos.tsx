@@ -3,12 +3,7 @@ import { experience } from "../data/experience";
 import ExperienceCard from "./ExperienceCard";
 import styles from "./ExperienceLogos.module.css";
 
-type Props = {
-  /** Lets a mouse drag and fling the cards. */
-  playful?: boolean;
-};
-
-const ExperienceLogos = ({ playful = true }: Props) => {
+const ExperienceLogos = () => {
   const headingId = useId();
 
   return (
@@ -24,7 +19,7 @@ const ExperienceLogos = ({ playful = true }: Props) => {
       {/* role="list": Safari drops list semantics from a list without bullets. */}
       <ul className={styles.grid} role="list">
         {experience.map(({ organisation, role }) => (
-          <ExperienceCard key={organisation} organisation={organisation} role={role} playful={playful} />
+          <ExperienceCard key={organisation} organisation={organisation} role={role} />
         ))}
       </ul>
     </section>

@@ -10,8 +10,6 @@
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
   font-family: var(--font-family-base);
-  /* Vertical swipes still scroll the page on touch; dragging is mouse and pen only. */
-  touch-action: pan-y;
   transition:
     transform var(--duration-lift) var(--ease-out),
     border-color var(--duration-lift) var(--ease-out),
@@ -23,21 +21,6 @@
     transform: translateY(-2px);
     border-color: var(--color-surface);
   }
-}
-
-/* Held or gliding: follows the pointer with no transition lag. */
-.card[data-drag] {
-  z-index: var(--z-dragged);
-  box-shadow: var(--shadow-card-drag);
-  -webkit-user-select: none;
-  user-select: none;
-  transition: none;
-}
-
-.card[data-drag="returning"] {
-  transition:
-    translate var(--duration-return) var(--ease-return),
-    rotate var(--duration-return) var(--ease-return);
 }
 
 .organisation {
