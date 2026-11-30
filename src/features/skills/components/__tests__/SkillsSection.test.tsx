@@ -9,6 +9,7 @@ describe("SkillsSection", () => {
     const groups = within(section).getAllByRole("term");
     expect(groups.map((term) => term.textContent)).toEqual([
       "Frontend",
+      "Mobile",
       "Backend and data",
       "AI-assisted development",
       "Tooling",
@@ -19,11 +20,16 @@ describe("SkillsSection", () => {
     const frontend = within(within(section).getAllByRole("definition")[0]).getAllByRole("listitem");
     expect(frontend.map((tag) => tag.textContent)).toEqual([
       "React",
-      "Next.js",
       "TypeScript",
       "JavaScript",
+      "Next.js",
+      "React Router",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
       "Semantic HTML",
       "CSS",
+      "Styled Components",
       "Responsive UI",
       "WCAG",
     ]);
