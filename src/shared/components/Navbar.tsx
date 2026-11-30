@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import profilePhoto from "../../assets/profile-photo-mini.png";
+import profilePhoto from "../../assets/profile-photo-navbar.webp";
 import { useSlidingCap } from "../hooks/useSlidingCap";
 import { GITHUB_URL } from "../utils/profileLinks";
 import { type ScrollEnd, cancelScroll, isPlainClick, scrollPage, scrollToSection } from "../utils/scrollToSection";
