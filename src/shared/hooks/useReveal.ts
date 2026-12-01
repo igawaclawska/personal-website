@@ -44,7 +44,8 @@ function start() {
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const element = entry.target as HTMLElement;
+        const element = entry.target;
+        if (!(element instanceof HTMLElement)) continue;
         if (entry.isIntersecting) reveal(element, false);
         // An instant scroll can carry an element past the viewport without it ever intersecting.
         else if (entry.boundingClientRect.bottom <= 0) reveal(element, true);
