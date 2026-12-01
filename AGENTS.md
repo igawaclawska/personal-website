@@ -117,6 +117,7 @@ src/
 - Push and pull_request events do not start this repository's workflows (an open GitHub issue). CI runs only when someone starts it manually, so do not wait for pull request checks; run the CI steps locally instead.
 - Deploys authenticate to Google Cloud with OIDC (Workload Identity Federation) through the `production` and `staging` GitHub Environments. Never add long-lived tokens or service account keys as secrets.
 - Pin every GitHub Action to a full commit SHA, with the version in a comment.
+- `firebase.json` sends security headers on every path (`nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`). Keep them, and check a header change on staging before it reaches `main`.
 
 ## Ask first
 
