@@ -1,4 +1,5 @@
-import type { Project } from "../types";
+import { zeeguuCaseStudy } from "../data/zeeguuCaseStudy";
+import type { Project, ProjectDetail } from "../types";
 
 type InternalProject = Extract<Project, { kind: "internal" }>;
 type ExternalProject = Extract<Project, { kind: "external" }>;
@@ -37,5 +38,12 @@ export const makeExternalProject = (overrides: Partial<ExternalProject> = {}): E
   organisation: "Opeepl",
   imageSrc: "opeepl-mockup.png",
   imageAlt: "The Opeepl home page",
+  ...overrides,
+});
+
+/** The Zeeguu case study under a slug, for tests; pass only the fields the test is about. */
+export const makeProjectDetail = (overrides: Partial<ProjectDetail> = {}): ProjectDetail => ({
+  slug: "zeeguu",
+  ...zeeguuCaseStudy,
   ...overrides,
 });

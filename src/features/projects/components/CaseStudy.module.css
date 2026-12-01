@@ -1,0 +1,229 @@
+/* Each section owns only the space above it, as on the home page. */
+.section {
+  padding-top: var(--space-section);
+  text-align: left;
+}
+
+/* SectionHeading at the case study sizes: a gap under the kicker and a smaller, narrower title. */
+.heading > p:first-child {
+  margin-bottom: var(--kicker-gap);
+}
+
+.heading h2 {
+  max-width: 22ch;
+  font-size: var(--font-size-case-title);
+  line-height: var(--line-height-case-title);
+  letter-spacing: var(--letter-spacing-subtitle);
+}
+
+.card {
+  padding: var(--case-card-padding);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-case-card);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-case-card);
+}
+
+.number {
+  margin: 0 0 14px;
+  color: var(--color-link);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-number);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-card-title);
+  letter-spacing: var(--letter-spacing-card-title);
+}
+
+.cardText {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+/* At a glance */
+.glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.glance .card[data-highlighted] {
+  background-color: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 var(--ring-width) var(--color-accent-strong), var(--shadow-case-card);
+}
+
+.card[data-highlighted] .number,
+.card[data-highlighted] .cardTitle {
+  color: var(--color-on-accent-soft);
+}
+
+/* The starting point: heading left, text right */
+.split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--case-split-gap);
+  align-items: start;
+}
+
+.split > .splitHeading {
+  margin-bottom: 0;
+}
+
+.prose p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+}
+
+.prose p + p {
+  margin-top: var(--space-3);
+}
+
+/* What I did */
+.steps {
+  display: grid;
+  gap: var(--space-group);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The redesign */
+.chapters {
+  display: grid;
+  gap: var(--space-group);
+}
+
+/* User testing */
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.results .card {
+  padding: var(--case-result-padding);
+}
+
+.results .card[data-tone="after"] {
+  box-shadow: inset 0 0 0 var(--ring-width) var(--color-success), var(--shadow-case-card);
+}
+
+.resultTag {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.resultTag[data-tone="before"] {
+  background-color: var(--color-tag-before);
+  color: var(--color-text-muted);
+}
+
+.resultTag[data-tone="after"] {
+  background-color: var(--color-tag-after);
+  color: var(--color-on-tag-after);
+}
+
+.resultTitle {
+  margin: 0;
+  font-size: var(--font-size-result-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.card[data-tone="before"] .resultTitle {
+  color: var(--color-text-muted);
+}
+
+.card[data-tone="after"] .resultTitle {
+  color: var(--color-on-tag-after);
+}
+
+/* More work */
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--case-next-padding);
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: translate var(--duration-lift) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .more:hover {
+    translate: 0 -2px;
+  }
+}
+
+.more > span:first-child {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.moreKicker {
+  color: var(--color-text);
+  font-size: var(--font-size-kicker);
+  font-weight: var(--font-weight-semibold);
+}
+
+.moreTitle {
+  font-size: var(--font-size-next-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.moreSubline {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.moreArrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 860px) {
+  .glance {
+    grid-template-columns: 1fr;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--section-heading-gap);
+  }
+}
+
+@media (max-width: 640px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+}

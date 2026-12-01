@@ -3,7 +3,7 @@
   changes values here rather than in every module.
 
   Breakpoints can't be custom properties, because var() doesn't work in media
-  queries. The ones in use: 400px, 520px, 576px, 640px, 760px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
+  queries. The ones in use: 400px, 480px, 520px, 576px, 640px, 760px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
   Compact navbar (menu button) below 1024px. Mobile layout below 768px.
 */
 :root {
@@ -53,6 +53,17 @@
   --color-project-media-awaze: #E5EDD9;
   --color-project-media-zeeguu: #F8E7D6;
   --color-project-media-opeepl: #E3EEEE;
+
+  /* Case study */
+  --color-tag-before: #F1EFEC;      /* "Before" pill; its text is --color-text-muted */
+  --color-tag-after: #E6F4EC;       /* "After" pill and the ✓ icon */
+  --color-on-tag-after: #1F6B47;
+  --color-problem: #FDE4E1;         /* ✕ icon and the slow step */
+  --color-on-problem: #B3301A;      /* ✕ icon */
+  --color-slow-step: #8E2A18;       /* slow step text */
+  --color-desktop-only: #EEF2FB;    /* "desktop only" chip */
+  --color-on-desktop-only: #2F4C8F; /* chip text and the dashed outline */
+  --color-surface-card: rgba(255, 255, 255, 0.9);
 
   /* Contact band and footer */
   --color-band: #141414;                    /* = --color-heading and --color-primary */
@@ -106,6 +117,7 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-black: 800;
+  --font-size-3xs: 0.75rem;        /* chips */
   --font-size-2xs: 0.8125rem;      /* badges, small labels */
   --font-size-xs: 0.875rem;
   --font-size-sm: 0.9375rem;
@@ -125,11 +137,19 @@
   --font-size-intro: 1.0625rem;     /* paragraph under a section title */
   --font-size-band-title: clamp(2rem, 4.4vw, 3.25rem);   /* contact band heading, 32px to 52px */
   --font-size-project-title: clamp(1.625rem, 2.6vw, 2.125rem);
+  --font-size-case-display: clamp(2.25rem, 5.6vw, 4.25rem);   /* case study headline, 36px to 68px */
+  --font-size-case-lede: clamp(1.0625rem, 1.6vw, 1.25rem);    /* 17px to 20px */
+  --font-size-case-title: clamp(1.75rem, 3.4vw, 2.625rem);    /* case study section title, 28px to 42px */
+  --font-size-chapter-title: clamp(1.375rem, 2.4vw, 1.75rem);
+  --font-size-result-title: clamp(1.5rem, 2.6vw, 2rem);
+  --font-size-next-title: clamp(1.375rem, 2.6vw, 2rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.08;
   --line-height-display: 1.04;      /* hero headline */
   --line-height-intro: 1.55;        /* hero paragraph */
   --line-height-section-title: 1.1;
+  --line-height-case-title: 1.12;
+  --line-height-card-title: 1.3;    /* small card headings */
   --line-height-kicker: 1.55;
   --line-height-subtitle: 1.15;     /* card titles */
   --line-height-snug: 1.2;          /* short titles that may wrap */
@@ -141,6 +161,9 @@
   --letter-spacing-tight: -0.01em;
   --letter-spacing-section-title: -0.03em;
   --letter-spacing-subtitle: -0.025em;
+  --letter-spacing-card-title: -0.015em;
+  --letter-spacing-label: 0.04em;   /* small uppercase labels */
+  --letter-spacing-number: 0.06em;  /* step numbers such as 01 */
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -165,6 +188,18 @@
   --space-section: clamp(112px, 11vw, 160px);   /* between major sections, including before the contact band */
   --space-group: clamp(72px, 8vw, 112px);       /* between items of one section, such as project rows */
   --timeline-row-padding: clamp(20px, 2.2vw, 28px);
+  --case-title-to-lede: clamp(20px, 2.4vw, 28px);
+  --case-lede-to-facts: clamp(32px, 4vw, 44px);
+  --case-hero-to-image: clamp(48px, 6vw, 72px);
+  --case-card-padding: clamp(24px, 2.6vw, 32px);
+  --case-step-gap: clamp(28px, 5vw, 72px);     /* text to visual in a step */
+  --case-facts-gap: clamp(28px, 4vw, 56px);    /* between the hero facts */
+  --case-split-gap: clamp(28px, 6vw, 96px);    /* heading column to text column */
+  --case-chapter-padding: clamp(32px, 4vw, 48px);   /* chapter rule to its heading */
+  --case-pair-gap: clamp(12px, 2vw, 24px);     /* before image, arrow, after image */
+  --case-result-padding: clamp(24px, 3vw, 36px);
+  --case-next-padding: clamp(24px, 3.4vw, 40px);
+  --kicker-gap: 12px;                          /* case study kicker to its title */
 
   /* Shape */
   --radius-xs: 2px;
@@ -177,6 +212,9 @@
   --radius-card: 24px;     /* project text cards */
   --radius-card-compact: 20px;  /* project text cards on phones */
   --radius-band: 28px;     /* contact band */
+  --radius-case-card: 22px;  /* case study cards */
+  --radius-thumb: 8px;      /* step thumbnails */
+  --radius-strip: 18px;      /* "All steps" box */
   --radius-pill: 999px;    /* buttons, tabs, tags */
   --radius-full: 50%;      /* circles only */
 
@@ -194,6 +232,9 @@
   --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 28px -18px rgba(20, 20, 20, 0.22);
   --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(20, 20, 20, 0.04), 0 10px 28px -14px rgba(20, 20, 20, 0.28);
   --shadow-card-dark: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 20px 44px -24px rgba(20, 20, 20, 0.4);
+  --shadow-case-card: 0 1px 2px rgba(20, 20, 20, 0.03), 0 18px 40px -28px rgba(20, 20, 20, 0.3);
+  --shadow-case-hero: 0 40px 80px -48px rgba(20, 20, 20, 0.45);
+  --shadow-case-after: 0 30px 60px -40px rgba(20, 20, 20, 0.45);   /* the "after" screenshot */
   --shadow-pill-active: 0 6px 16px -10px rgba(210, 86, 31, 0.55);
 
   /* Glass (the navbar's opt-in data-surface="glass") */
@@ -265,6 +306,7 @@
   --content-max-width: 75rem;   /* 1200px: the .container, content plus its gutters */
   --nav-max-width: calc(var(--content-width) + 2.5rem);   /* 1160px: 20px past the content on each side */
   --nav-inset: max(12px, calc((100% - var(--content-width)) / 2 - 1.25rem));  /* navbar side margin */
+  --case-wide-max-width: 85rem;  /* 1360px: the case study hero image, wider than the content */
   --stage-max-width: 90rem;     /* 1440px: hero decorations */
   --work-bleed-max: 160px;      /* how far project images may reach past the content edge */
   --work-card-overlap: 110px;   /* how far a project card covers its image */

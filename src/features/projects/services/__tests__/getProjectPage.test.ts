@@ -1,13 +1,12 @@
 import { getProjectPage } from "../getProjectPage";
-import { makeProject } from "../../testing/makeProject";
+import { makeProject, makeProjectDetail } from "../../testing/makeProject";
 import type { ProjectRepository } from "../../repositories/types";
-import type { ProjectDetail } from "../../types";
 
 const zeeguu = makeProject();
 
 const noDetail = makeProject({ id: 3, slug: "no-detail" });
 
-const zeeguuDetail: ProjectDetail = { slug: "zeeguu", sections: [] };
+const zeeguuDetail = makeProjectDetail();
 
 const projects = [zeeguu, noDetail];
 

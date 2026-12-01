@@ -31,7 +31,7 @@ src/
       hooks/          useProjects, useProjectPage
       services/       getProjectPage
       repositories/   types.ts (interface), staticProjectRepository.ts, index.ts
-      data/           projects.ts, projectDetails.ts, zeeguuProject.json
+      data/           projects.ts, projectDetails.ts, zeeguuCaseStudy.ts
       components/     SelectedWork, ProjectRow, ProjectMedia
       testing/        makeProject (test data factory)
     experience/
@@ -83,7 +83,7 @@ Moving content to an API or a CMS means writing a new implementation and changin
 1. The router in `app/App.tsx` matches `/:slug` and renders `ProjectPage`.
 2. `ProjectPage` calls `useProjectPage("zeeguu")`, which runs the request through `useAsync`.
 3. `getProjectPage` rejects an empty slug, then asks the repository for the project and its case study in parallel. It returns `null` when either is missing.
-4. `staticProjectRepository` finds the internal project with that slug in `data/projects.ts` and its sections in `data/projectDetails.ts`.
+4. `staticProjectRepository` finds the internal project with that slug in `data/projects.ts` and its case study in `data/projectDetails.ts`.
 5. `ProjectPage` renders nothing while loading, "Project not found" for not-found or error, and the case study on success.
 
 ## Data model
@@ -127,6 +127,6 @@ The book calls automated checks of architectural properties **fitness functions*
 
 ## Known gaps and planned work
 
-- **Content structure:** project data and case studies live in different files joined by slug, and the case-study JSON is cast instead of type-checked. Planned: one file per project, with the case study part of the internal variant (`refactor/project-content`).
+- **Content structure:** project data and case studies live in different files joined by slug. Planned: one file per project, with the case study part of the internal variant (`refactor/project-content`).
 - **Images:** images are the bulk of every page load (about 1.8 MB on the landing page and up to 3.7 MB on a case study). Planned: import images instead of naming them in strings, convert them to modern formats at display size, and lazy-load them (`perf/images`).
 - **CI triggers:** push and pull request events do not start the workflows in this repository, so CI is started manually until GitHub fixes it.

@@ -1,23 +1,16 @@
-import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useProjectPage } from "../features/projects/hooks/useProjectPage";
+import CaseStudy from "../features/projects/components/CaseStudy";
+import ContactBand from "../features/contact/components/ContactBand";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
-import Heading from "../shared/components/Heading";
 import Section from "../shared/components/Section";
 import Footer from "../shared/components/Footer";
-import styles from "./ProjectPage.module.css";
-import Lightbox from "yet-another-react-lightbox";
-import ZoomPlugin from "yet-another-react-lightbox/plugins/zoom";
-import ZoomInIcon from "../shared/components/icons/ZoomInIcon";
-import "yet-another-react-lightbox/styles.css";
 
 const ProjectPage = () => {
   const { slug = "" } = useParams<{ slug: string }>();
   const pageResult = useProjectPage(slug);
-
-  const [openSrc, setOpenSrc] = useState<string | null>(null);
 
   if (pageResult.status === "loading") {
     return null;
@@ -39,99 +32,20 @@ const ProjectPage = () => {
     );
   }
 
-  const { project, detail } = pageResult.data;
+  const { detail } = pageResult.data;
 
   return (
     <>
-      <title>{project.title}</title>
+      <title>{detail.pageTitle}</title>
+      <meta name="description" content={detail.hero.lede} />
       <Header>
         <Navbar />
       </Header>
       <Main>
-        <Section>
-          <div className={styles.coverContainer}>
-            <h1 tabIndex={-1}>{project.title}</h1>
-            <p className={styles.subheadline}>{project.description}</p>
-            {project.technologies.length > 0 && (
-              <div className={styles.technologies}>
-                {project.technologies.map((tech, index) => (
-                  <span key={index} className={styles.technology}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </Section>
-
-        {detail.sections.map((section) => (
-          <Section key={section.id}>
-            <Heading alignment="center" level={2}>
-              {section.title}
-            </Heading>
-            <div className={styles.gridContainer}>
-              <div className={styles.exampleContainer}>
-                <Heading level={3}>{section.before.title}</Heading>
-                <div className={styles.imagesColumn}>
-                  {section.before.content.map((content) => (
-                    <figure key={content.id}>
-                      <img
-                        className={styles.exampleImage}
-                        src={content.imgSrc}
-                        alt={content.alt}
-                        onClick={() => setOpenSrc(content.imgSrc)}
-                      />
-                      <button
-                        className={styles.zoomButton}
-                        onClick={() => setOpenSrc(content.imgSrc)}
-                        aria-label={`View larger: ${content.alt}`}
-                      >
-                        <ZoomInIcon />
-                      </button>
-                      <figcaption>{content.description}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.exampleContainer}>
-                <Heading level={3}>{section.after.title}</Heading>
-                <div className={styles.imagesColumn}>
-                  {section.after.content.map((content) => (
-                    <figure key={content.id}>
-                      <img
-                        className={styles.exampleImage}
-                        src={content.imgSrc}
-                        alt={content.alt}
-                        onClick={() => setOpenSrc(content.imgSrc)}
-                      />
-                      <button
-                        className={styles.zoomButton}
-                        onClick={() => setOpenSrc(content.imgSrc)}
-                        aria-label={`View larger: ${content.alt}`}
-                      >
-                        <ZoomInIcon />
-                      </button>
-                      <figcaption>{content.description}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Section>
-        ))}
+        <CaseStudy caseStudy={detail} />
+        <ContactBand />
       </Main>
-      <Footer />
-      <Lightbox
-        open={openSrc !== null}
-        close={() => setOpenSrc(null)}
-        controller={{ closeOnBackdropClick: true }}
-        slides={openSrc ? [{ src: openSrc }] : []}
-        plugins={[ZoomPlugin]}
-        carousel={{ finite: true }}
-        render={{ buttonPrev: () => null, buttonNext: () => null }}
-        animation={{ fade: 400 }}
-        zoom={{ zoomInMultiplier: 1.25, scrollToZoom: true }}
-      />
+      <Footer underBand />
     </>
   );
 };
