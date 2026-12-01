@@ -7,11 +7,17 @@ const USER_SCROLL_EVENTS = ["wheel", "touchmove", "keydown"] as const;
 // at first, so a restore is re-applied for this long, unless the user scrolls.
 const RESTORE_WINDOW_MS = 1000;
 
-const readPositions = (): Record<string, number> => {
+// Anything other than an object of numbers is ignored: the stored value is outside the app's control,
+// and a bad one must not break every page load in the tab.
+const readPositions = (): Map<string, number> => {
   try {
-    return JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}");
+    const stored: unknown = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}");
+    if (typeof stored !== "object" || stored === null || Array.isArray(stored)) return new Map();
+    return new Map(
+      Object.entries(stored).filter((entry): entry is [string, number] => Number.isFinite(entry[1]))
+    );
   } catch {
-    return {};
+    return new Map();
   }
 };
 
@@ -35,7 +41,7 @@ const documentWasRestored = () =>
  */
 export function isRestoringScroll(key: string, navigationType: NavigationType): boolean {
   if (navigationType !== "POP") return false;
-  return hasTraversedHistory || (key in positions && documentWasRestored());
+  return hasTraversedHistory || (positions.has(key) && documentWasRestored());
 }
 
 /**
@@ -51,9 +57,15 @@ export function useScrollRestoration() {
   useEffect(() => {
     window.history.scrollRestoration = "manual";
     const save = () => {
-      positions[keyRef.current] = Math.round(window.scrollY);
+      positions.set(keyRef.current, Math.round(window.scrollY));
     };
-    const persist = () => sessionStorage.setItem(STORAGE_KEY, JSON.stringify(positions));
+    const persist = () => {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(positions)));
+      } catch {
+        // Storage full or blocked: the next visit starts at the top, as without restoration.
+      }
+    };
     window.addEventListener("scroll", save, { passive: true });
     window.addEventListener("pagehide", persist);
     return () => {
@@ -69,7 +81,7 @@ export function useScrollRestoration() {
       return;
     }
 
-    const target = positions[key] ?? 0;
+    const target = positions.get(key) ?? 0;
     const started = performance.now();
     let frame = 0;
     const stop = () => {
