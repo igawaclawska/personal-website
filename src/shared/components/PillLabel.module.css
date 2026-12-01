@@ -1,0 +1,14 @@
+/* Both copies share one grid cell, so the label is always as wide as its semibold copy. */
+.label {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.label > * {
+  grid-area: 1 / 1;
+}
+
+.reserve {
+  visibility: hidden;
+  font-weight: var(--font-weight-semibold);
+}

@@ -1,0 +1,30 @@
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(70px);
+}
+
+.peach {
+  background-color: var(--color-glow-peach);
+}
+
+.mint {
+  background-color: var(--color-glow-mint);
+}
+
+.sun {
+  background-color: var(--color-glow-sun);
+}
+
+@media (forced-colors: active) {
+  .glow {
+    display: none;
+  }
+}

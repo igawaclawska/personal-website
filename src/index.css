@@ -1,23 +1,12 @@
 :root {
-  --primary-color-bright: hsl(14, 87%, 89%);
-  --primary-color: hsl(15, 85%, 61%);
-  --primary-color-dark: hsl(18, 85%, 51%);
-  --background-color: hsl(0, 0%, 98%);
-  --text-color: hsl(0, 0%, 15%);
-  --max-width: 75rem;
-  --padding-md: 4rem;
-  --padding-sm: 2rem;
-}
-
-:root {
-  font-family: "Lato", system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-regular);
   width: 100%;
 
   /* color-scheme: light dark; */
-  color: var(--text-color);
-  background-color: var(--background-color);
+  color: var(--color-text);
+  background-color: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -27,15 +16,55 @@
 
 body {
   margin: 0;
+  font-size: var(--font-size-base);
   display: flex;
   place-items: flex-start;
   min-width: 320px;
   min-height: 100vh;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Hidden visually, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The one page width. Every section's content sits in it; backgrounds and glows may go full bleed.
+   border-box makes the 1200px include the gutters, so content is at most 1120px. */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* In-page links move focus to these headings; only keyboard users need to see where it went. */
+:is(h1, h2)[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: var(--font-size-5xl);
+  line-height: var(--line-height-heading);
 }
 
 /*
@@ -56,7 +85,7 @@ h1 {
 
 body {
   /* 3. Add accessible line-height */
-  line-height: 1.5;
+  line-height: var(--line-height-body);
   /* 4. Improve text rendering */
   -webkit-font-smoothing: antialiased;
 }
@@ -112,7 +141,46 @@ h6 {
 }
 
 .yarl__button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: var(--focus-ring-width) solid var(--color-on-overlay);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Fade-in on scroll (useReveal). Content is hidden only while html has .reveal-on, which useReveal adds once
+   JavaScript runs, motion is allowed and something below the fold is waiting. Opacity and translate only, so
+   nothing shifts and screen readers, selection and find in page still reach it. The transition sits on "in",
+   not under .reveal-on, so the last element still fades after the class is removed. */
+html.reveal-on [data-reveal="waiting"] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+}
+
+html.reveal-on [data-reveal="waiting"][data-reveal-variant="row"] {
+  translate: 0 var(--reveal-row-distance);
+}
+
+[data-reveal="in"]:not([data-reveal-variant]) {
+  transition:
+    opacity var(--reveal-duration) ease,
+    translate var(--reveal-duration) var(--reveal-ease);
+}
+
+/* backwards, not both: a transform left on the row after the animation would break the card's backdrop blur. */
+[data-reveal="in"][data-reveal-variant="row"] {
+  animation: revealRow var(--reveal-row-duration) var(--reveal-ease) backwards;
+}
+
+@keyframes revealRow {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-row-distance);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
 }

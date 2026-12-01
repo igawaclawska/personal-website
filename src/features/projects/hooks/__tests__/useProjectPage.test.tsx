@@ -1,18 +1,10 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { useProjectPage } from "../useProjectPage";
-import type { Project, ProjectDetail } from "../../types";
+import { makeProject, makeProjectDetail } from "../../testing/makeProject";
 
-const mockProject: Project = {
-  id: 2,
-  kind: "internal",
-  slug: "zeeguu",
-  title: "ITU - Zeeguu",
-  description: "A language learning platform",
-  technologies: ["React"],
-  imageSrc: "zeeguu-mockup.png",
-};
+const mockProject = makeProject();
 
-const mockDetail: ProjectDetail = { slug: "zeeguu", sections: [] };
+const mockDetail = makeProjectDetail();
 
 const mockGetBySlug = jest.fn((slug: string) =>
   Promise.resolve(slug === "zeeguu" ? mockProject : null)

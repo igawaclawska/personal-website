@@ -1,0 +1,369 @@
+/*
+  Design tokens. Components use these instead of raw values, so a redesign
+  changes values here rather than in every module.
+
+  Breakpoints can't be custom properties, because var() doesn't work in media
+  queries. The ones in use: 400px, 480px, 520px, 576px, 640px, 760px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
+  Compact navbar (menu button) below 1024px. Mobile layout below 768px.
+*/
+:root {
+  /* Colour */
+  --color-text: #3B3B3B;
+  --color-heading: #141414;
+  --color-text-muted: #5F5E5C;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F6F5F4;
+  --color-surface-translucent: rgba(255, 255, 255, 0.86);  /* glass navbar; never lower, text sits on it */
+  --color-border: #E9E7E4;
+  --color-border-translucent: rgba(255, 255, 255, 0.4);
+  --color-accent: #E8622E;          /* decoration, large text, icons only */
+  --color-accent-strong: #D2561F;   /* active pill outline */
+  --color-accent-soft: #FDE7DD;     /* active pill fill */
+  --color-on-accent-soft: #9A3A12;  /* text on the active pill */
+  --color-on-accent: #141414;
+  --color-link: #B0441A;            /* link text, AA on white */
+  --color-text-accent: var(--color-link);  /* accent text that isn't a link: step numbers, highlighted words; AA on white */
+  --color-link-hover: var(--color-link);
+  --color-link-pressed: color-mix(in srgb, var(--color-link) 80%, black);  /* one step darker */
+  --color-primary: #141414;         /* main button */
+  --color-primary-hover: var(--color-primary);
+  --color-on-primary: #FFFFFF;
+  --color-primary-pressed: #000000;  /* main button, pressed */
+  --color-success: #1F8A5B;         /* "open to work" dot, >_ */
+  --color-success-ring: rgba(31, 138, 91, 0.15);  /* soft ring around the "open to work" dot */
+  --color-focus: #B0441A;
+  --color-surface-glass: rgba(255, 255, 255, 0.85);         /* quiet button over the hero */
+  --color-surface-glass-subtle: rgba(255, 255, 255, 0.7);   /* menu button over the hero */
+  --color-hover-tint: rgba(20, 20, 20, 0.05);
+  --color-press-tint: rgba(20, 20, 20, 0.1);   /* quiet controls, pressed */
+  --color-divider: rgba(20, 20, 20, 0.07);
+  --color-overlay: rgba(0, 0, 0, 0.55);
+  --color-on-overlay: #FFFFFF;
+  --color-glow-peach: #F8B79B;      /* soft glow behind the experience cards */
+  --color-glow-mint: #A8DDC4;
+  --color-glow-sun: #F6DFA8;
+  --color-card-rim: rgba(255, 255, 255, 0.95);  /* white card border and heading lines; visible only on a glow */
+  --color-role: rgba(20, 20, 20, 0.62);         /* secondary card text, 5:1 on white */
+  --color-surface-frosted: rgba(255, 255, 255, 0.74);  /* video bar glass over images; never lower */
+  --color-media-control: rgba(20, 20, 20, 0.82);  /* round button over images */
+  --color-surface-capsule: rgba(255, 255, 255, 0.5);  /* filter capsule glass; its text sits on the white page */
+  --color-timeline-dot: #BDBAB5;    /* timeline dot outline; decorative */
+
+  /* Project image backdrops */
+  --color-project-media-awaze: #E5EDD9;
+  --color-project-media-zeeguu: #F8E7D6;
+  --color-project-media-opeepl: #E3EEEE;
+
+  /* Case study */
+  --color-tag-before: #F1EFEC;      /* "Before" pill; its text is --color-text-muted */
+  --color-tag-after: #E6F4EC;       /* "After" pill and the ✓ icon */
+  --color-on-tag-after: #1F6B47;
+  --color-problem: #FDE4E1;         /* ✕ icon and the slow step */
+  --color-on-problem: #B3301A;      /* ✕ icon */
+  --color-slow-step: #8E2A18;       /* slow step text */
+  --color-desktop-only: #EEF2FB;    /* "desktop only" chip */
+  --color-on-desktop-only: #2F4C8F; /* chip text and the dashed outline */
+  --color-surface-card: rgba(255, 255, 255, 0.9);
+
+  /* Contact band and footer */
+  --color-band: #141414;                    /* = --color-heading and --color-primary */
+  --color-on-band: #FFFFFF;
+  --color-band-text: #D9D7D3;               /* paragraph on the band */
+  --color-band-line: #2E2E2E;               /* decorative line art on the band */
+  --color-band-line-strong: #333333;        /* browser drawing on the band */
+  --color-band-edge: #262626;               /* 1px ring around the band */
+  --color-band-button-hover: #ECEAE6;       /* white button on the band, hovered */
+  --color-band-ring: rgba(255, 255, 255, 0.5);        /* outlined button on the band */
+  --color-band-ring-hover: rgba(255, 255, 255, 0.85);
+  --color-band-button-pressed: #DEDAD4;     /* white button on the band, pressed */
+  --color-band-ghost-pressed: rgba(255, 255, 255, 0.1);  /* outlined button on the band, pressed */
+  --color-footer-bg: #0E0E0E;
+  --color-footer-text: #BDBAB5;
+  --color-footer-link: #F1EFEC;
+
+  /* Dark glass: project text cards */
+  --color-card-dark: rgba(24, 23, 22, 0.92);         /* desktop glass */
+  --color-card-dark-solid: rgba(24, 23, 22, 0.97);   /* 1000px and below */
+  --color-card-dark-fallback: #2A2A29;               /* no blur or reduced transparency: the glass's colour over white */
+  --color-on-dark: #FFFFFF;                          /* title, details button */
+  --color-on-dark-body: rgba(255, 255, 255, 0.86);   /* summary and details text */
+  --color-on-dark-muted: rgba(255, 255, 255, 0.70);  /* meta line */
+  --color-on-dark-tag-bg: rgba(255, 255, 255, 0.12);
+  --color-on-dark-tag-text: rgba(255, 255, 255, 0.90);
+  --color-link-on-dark: #F8B79B;                     /* peach link and focus ring on dark */
+  --color-link-on-dark-pressed: color-mix(in srgb, var(--color-link-on-dark) 80%, black);
+  --color-selection-on-dark: rgba(248, 183, 155, 0.35);
+
+  /* Outlines */
+  --border-width: 1px;              /* static containers: cards, labels */
+  --ring-width: 1.5px;              /* interactive: buttons, tabs, chips */
+  --color-ring: rgba(20, 20, 20, 0.32);
+  --color-ring-hover: rgba(20, 20, 20, 0.6);
+  --ring: inset 0 0 0 var(--ring-width) var(--color-ring);
+  --ring-hover: inset 0 0 0 var(--ring-width) var(--color-ring-hover);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-button: 3px;  /* pill buttons */
+  --underline-width: 1px;           /* text links */
+  --underline-width-hover: 2px;
+  --underline-offset: 4px;
+  --rule-width: 2px;                /* decorative heading lines */
+
+  /* Typography */
+  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+  --font-size-3xs: 0.75rem;        /* chips */
+  --font-size-2xs: 0.8125rem;      /* badges, small labels */
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-base: 1.0625rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3.2rem;
+  --font-size-display: clamp(2.5rem, 6.2vw, 4.5rem);  /* hero headline, 40px to 72px */
+  --font-size-hero-intro: clamp(1.0625rem, 1.6vw, 1.1875rem);  /* 17px to 19px */
+  --font-size-card-title: 1.1875rem;
+  --font-size-section-title: clamp(2rem, 4vw, 2.875rem);   /* 32px to 46px */
+  --font-size-kicker: 1.0625rem;    /* label above a section title */
+  --font-size-intro: 1.0625rem;     /* paragraph under a section title */
+  --font-size-band-title: clamp(2rem, 4.4vw, 3.25rem);   /* contact band heading, 32px to 52px */
+  --font-size-project-title: clamp(1.625rem, 2.6vw, 2.125rem);
+  --font-size-case-display: clamp(2.25rem, 5.6vw, 4.25rem);   /* case study headline, 36px to 68px */
+  --font-size-case-lede: clamp(1.0625rem, 1.6vw, 1.25rem);    /* 17px to 20px */
+  --font-size-case-title: clamp(1.75rem, 3.4vw, 2.625rem);    /* case study section title, 28px to 42px */
+  --font-size-chapter-title: clamp(1.375rem, 2.4vw, 1.75rem);
+  --font-size-result-title: clamp(1.5rem, 2.6vw, 2rem);
+  --font-size-next-title: clamp(1.375rem, 2.6vw, 2rem);
+  --line-height-body: 1.6;
+  --line-height-heading: 1.08;
+  --line-height-display: 1.04;      /* hero headline */
+  --line-height-intro: 1.55;        /* hero paragraph */
+  --line-height-section-title: 1.1;
+  --line-height-case-title: 1.12;
+  --line-height-card-title: 1.3;    /* small card headings */
+  --line-height-kicker: 1.55;
+  --line-height-subtitle: 1.15;     /* card titles */
+  --line-height-snug: 1.2;          /* short titles that may wrap */
+  --line-height-control: 1.25;      /* links and buttons */
+  --line-height-compact: 1.5;       /* small secondary text */
+  --line-height-pill: 1.55;         /* status pill */
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-section-title: -0.03em;
+  --letter-spacing-subtitle: -0.025em;
+  --letter-spacing-card-title: -0.015em;
+  --letter-spacing-label: 0.04em;   /* small uppercase labels */
+  --letter-spacing-number: 0.06em;  /* step numbers such as 01 */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 2.5rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 5rem;
+  --hero-top: clamp(56px, 9vw, 112px);              /* navbar capsule bottom to the availability pill */
+  --hero-pill-to-title: 24px;
+  --hero-title-to-intro: clamp(20px, 2.4vw, 32px);
+  --hero-intro-max-width: 36rem;                    /* 576px, narrower than the headline */
+  --hero-intro-to-actions: clamp(32px, 3.6vw, 48px);
+  --hero-actions-to-next: clamp(56px, 7.5vw, 96px);  /* button row to the block after the hero */
+  --hero-actions-gap: 12px;                          /* between the hero buttons, both directions */
+  --space-tag-padding: 3px 10px;          /* small status tags: Before, After, Old version */
+  --space-tile-gap: 0.75rem;                /* between small cards */
+  --space-tile-padding: 1.125rem 1.25rem;   /* inside small cards */
+  /* Vertical rhythm. Each section owns only the space above it, so gaps never add up. */
+  --space-section: clamp(112px, 11vw, 160px);   /* between major sections, including before the contact band */
+  --space-group: clamp(72px, 8vw, 112px);       /* between items of one section, such as project rows */
+  --timeline-row-padding: clamp(20px, 2.2vw, 28px);
+  --case-title-to-lede: clamp(20px, 2.4vw, 28px);
+  --case-lede-to-facts: clamp(32px, 4vw, 44px);
+  --case-hero-to-image: clamp(48px, 6vw, 72px);
+  --case-card-padding: clamp(24px, 2.6vw, 32px);
+  --case-step-gap: clamp(28px, 5vw, 72px);     /* text to visual in a step */
+  --case-facts-gap: clamp(28px, 4vw, 56px);    /* between the hero facts */
+  --case-split-gap: clamp(28px, 6vw, 96px);    /* heading column to text column */
+  --case-chapter-padding: clamp(32px, 4vw, 48px);   /* chapter rule to its heading */
+  --case-pair-gap: clamp(12px, 2vw, 24px);     /* before image, arrow, after image */
+  --case-result-padding: clamp(24px, 3vw, 36px);
+  --case-next-padding: clamp(24px, 3.4vw, 40px);
+  --kicker-gap: 12px;                          /* case study kicker to its title */
+
+  /* Shape */
+  --radius-xs: 2px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.625rem;   /* chips */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;       /* cards */
+  --radius-2xl: 1.625rem;  /* menu panel */
+  --radius-media: 20px;    /* project images */
+  --radius-card: 24px;     /* project text cards */
+  --radius-card-compact: 20px;  /* project text cards on phones */
+  --radius-band: 28px;     /* contact band */
+  --radius-case-card: 22px;  /* case study cards */
+  --radius-thumb: 8px;      /* step thumbnails */
+  --radius-strip: 18px;      /* "All steps" box */
+  --radius-pill: 999px;    /* buttons, tabs, tags */
+  --radius-full: 50%;      /* circles only */
+
+  /* Elevation */
+  --shadow-xs: rgba(0, 0, 0, 0.05) 0 0.25rem 0.375rem;
+  --shadow-sm: rgba(20, 20, 20, 0.04) 0 1px 2px, rgba(20, 20, 20, 0.22) 0 10px 28px -18px;
+  --shadow-md: rgba(20, 20, 20, 0.32) 0 14px 34px -16px;
+  --shadow-lg: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+  --shadow-xl: rgba(0, 0, 0, 0.1) 0px 20px 25px -5px,
+    rgba(0, 0, 0, 0.04) 0px 10px 10px -5px;
+  --shadow-button: rgba(255, 255, 255, 0.22) 0 1px 0 inset, rgba(20, 20, 20, 0.6) 0 8px 20px -12px;
+  --shadow-button-pressed: rgba(255, 255, 255, 0.12) 0 1px 0 inset, rgba(20, 20, 20, 0.5) 0 3px 8px -6px;  /* tucked in, as if pushed down */
+  --shadow-capsule: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(20, 20, 20, 0.06), var(--shadow-md);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 10px 28px -18px rgba(20, 20, 20, 0.22);
+  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(20, 20, 20, 0.04), 0 10px 28px -14px rgba(20, 20, 20, 0.28);
+  --shadow-card-dark: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 20px 44px -24px rgba(20, 20, 20, 0.4);
+  --shadow-case-card: 0 1px 2px rgba(20, 20, 20, 0.03), 0 18px 40px -28px rgba(20, 20, 20, 0.3);
+  --shadow-case-hero: 0 40px 80px -48px rgba(20, 20, 20, 0.45);
+  --shadow-case-after: 0 30px 60px -40px rgba(20, 20, 20, 0.45);   /* the "after" screenshot */
+  --shadow-pill-active: 0 6px 16px -10px rgba(210, 86, 31, 0.55);
+
+  /* Glass (the navbar's opt-in data-surface="glass") */
+  --backdrop-glass: blur(24px) saturate(185%);
+  --gradient-glass-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 32%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.7) 100%);
+  --glass-blur-dark: blur(24px) saturate(160%);
+  --glass-rim-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.22) 100%);
+  --mask-opaque: linear-gradient(#000 0 0);   /* mask layer that keeps everything; its colour is never shown */
+
+  /* Buttons */
+  --btn-height: 52px;           /* large: hero, contact band */
+  --btn-height-sm: 44px;        /* navbar */
+  --btn-pad-x: 26px;
+  --btn-pad-x-sm: 20px;
+  --btn-font-size: 1rem;
+  --btn-font-size-sm: var(--font-size-sm);
+  --btn-text-pad-y: 12px;       /* text links: a 44px tall hit area */
+  --nudge-arrow: 3px;           /* hovered arrow, → and ↓ */
+  --nudge-arrow-diagonal: 2px;  /* hovered ↗, each way */
+  --opacity-disabled: 0.45;
+  --opacity-pressed: 0.7;       /* text-only controls, pressed */
+  --scale-button-pressed: 1.07 0.93;
+  --scale-segment-pressed: 0.96;
+  --scale-control-hover: 1.06;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-color: 200ms;        /* text and background colour changes */
+  --duration-menu: 200ms;         /* compact menu panel and icon opening; closing uses --duration-fast */
+  --duration-base: 300ms;
+  --duration-surface: 350ms;      /* navbar surface and shadow */
+  --duration-slow: 400ms;
+  --duration-pill-slide: 550ms;   /* highlight pill position */
+  --duration-pill-size: 350ms;    /* highlight pill width */
+  --duration-pill-fade: 250ms;    /* highlight pill opacity */
+  --duration-lift: 200ms;         /* card hover lift */
+  --duration-toggle: 200ms;       /* chevrons and other small state flips */
+  --duration-press: 100ms;        /* press tone change in; it fades out over --duration-hover */
+  --duration-squish: 90ms;        /* press shape change in */
+  --duration-hover: 150ms;        /* hover colour, ring, underline and arrow nudge */
+  --duration-state: 300ms;        /* navbar call to action, outlined to filled */
+  --duration-spring: 450ms;       /* pressed controls springing back */
+  --ease-squish: ease-out;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-pill: cubic-bezier(0.28, 1.35, 0.45, 1);   /* soft overshoot */
+
+  /* Fade-in on scroll (useReveal) and after a timeline filter change */
+  --reveal-distance: 12px;
+  --reveal-duration: 700ms;
+  --reveal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);   /* fast start, soft landing */
+  --reveal-row-distance: 16px;                     /* Selected work rows */
+  --reveal-row-duration: 800ms;
+  --reveal-swap-distance: 10px;                    /* timeline rows after a filter change */
+  --reveal-swap-duration: 500ms;
+  --ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);    /* in-out page scroll; scrollToSection.ts evaluates it in JS */
+
+  /* Layering */
+  --z-raised: 1;
+  --z-media-badge: 2;      /* badges over a project image */
+  --z-media-control: 3;    /* video bar over a project image */
+  --z-project-card: 3;     /* project card over the image it overlaps */
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-tooltip: 70;
+  --z-skip-link: 80;
+
+  /* Layout */
+  --content-width: 70rem;       /* 1120px: the widest content box (text, cards, grids) */
+  --page-gutter: clamp(16px, 4vw, 40px);
+  --content-max-width: 75rem;   /* 1200px: the .container, content plus its gutters */
+  --nav-max-width: calc(var(--content-width) + 2.5rem);   /* 1160px: 20px past the content on each side */
+  --nav-inset: max(12px, calc((100% - var(--content-width)) / 2 - 1.25rem));  /* navbar side margin */
+  --case-wide-max-width: 85rem;  /* 1360px: the case study hero image, wider than the content */
+  --stage-max-width: 90rem;     /* 1440px: hero decorations */
+  --work-bleed-max: 160px;      /* how far project images may reach past the content edge */
+  --work-card-overlap: 110px;   /* how far a project card covers its image */
+  --work-media-inset: 12%;     /* space around artwork shown in full */
+  --work-parallax: 64px;        /* how far project images drift while scrolling, each way */
+  --work-parallax-tablet: 40px;
+  --work-parallax-mobile: 24px; /* small, because the card overlaps the image by only 28-32px on phones */
+  --section-heading-max-width: 40rem;              /* 640px */
+  --section-heading-gap: clamp(40px, 6.5vw, 88px); /* section heading block to its content */
+  --sticky-top: 110px;          /* below the floating navbar */
+  --aside-width: 25.5rem;       /* 408px: the sticky heading column of Experience and Skills; fits the filters on one line */
+  --header-offset: 88px;        /* sticky header height plus gaps; anchors scroll below it */
+}
+
+@media (max-width: 860px) {
+  :root {
+    --work-media-inset: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-color: 0ms;
+    --duration-menu: 0ms;
+    --duration-base: 0ms;
+    --duration-surface: 0ms;
+    --duration-slow: 0ms;
+    --duration-pill-slide: 0ms;
+    --duration-pill-size: 0ms;
+    --duration-pill-fade: 0ms;
+    --duration-lift: 0ms;
+    --duration-toggle: 0ms;
+    --reveal-duration: 0ms;
+    --reveal-row-duration: 0ms;
+    --reveal-swap-duration: 0ms;
+    --duration-press: 0ms;
+    --duration-squish: 0ms;
+    --duration-hover: 0ms;
+    --duration-state: 0ms;
+    --duration-spring: 0ms;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-surface-glass: var(--color-surface);
+    --color-surface-glass-subtle: var(--color-surface);
+    --color-surface-translucent: var(--color-surface);
+    --color-surface-frosted: var(--color-surface);
+    --color-surface-capsule: var(--color-surface);
+    --color-card-dark: var(--color-card-dark-fallback);
+    --color-card-dark-solid: var(--color-card-dark-fallback);
+  }
+}

@@ -1,0 +1,188 @@
+/* flow-root: the band's margin stays inside this wrapper instead of collapsing through it. */
+.wrapper {
+  display: flow-root;
+}
+
+/* Inside the page container, not full bleed. Above the footer's dark background, which starts behind it.
+   Its margin-top is the whole gap above it; the section before it adds none. */
+.band {
+  position: relative;
+  z-index: var(--z-raised);
+  /* clip, not hidden: hidden makes a scroll container, and the decoration's view() timeline would track that. */
+  overflow: clip;
+  isolation: isolate;
+  margin-top: var(--space-section);
+  padding: clamp(56px, 8vw, 96px) clamp(24px, 5vw, 64px);
+  border-radius: var(--radius-band);
+  background-color: var(--color-band);
+  color: var(--color-on-band);
+  box-shadow: 0 0 0 var(--border-width) var(--color-band-edge);
+  text-align: center;
+}
+
+.content {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0 auto;
+  color: var(--color-on-band);
+  font-size: var(--font-size-band-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-section-title);
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 32rem;
+  margin: var(--space-3) auto 0;
+  color: var(--color-band-text);
+  font-size: var(--font-size-base);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--space-7);
+}
+
+/* Decoration */
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Each shape drifts with the cursor by its --depth (useCursorParallax); a negative depth moves against it. */
+.shape {
+  position: absolute;
+  --depth: 0px;
+  transform: translate(calc(var(--cursor-x, 0) * var(--depth)), calc(var(--cursor-y, 0) * var(--depth)));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* While the cursor moves, follow it at once; the eased return is for leaving. */
+.band[data-cursor] .shape {
+  transition: none;
+}
+
+.bigCircle {
+  --depth: -18px;
+  top: -60px;
+  left: -20px;
+  width: 520px;
+  height: 520px;
+  border: var(--border-width) solid var(--color-band-line);
+  border-radius: var(--radius-full);
+}
+
+.smallCircle {
+  --depth: -12px;
+  top: calc(50% - 180px);
+  right: -140px;
+  width: 360px;
+  height: 360px;
+  border: var(--border-width) solid var(--color-band-line);
+  border-radius: var(--radius-full);
+}
+
+.browser {
+  --depth: 26px;
+  bottom: 48px;
+  left: 5%;
+  width: 160px;
+  height: 125px;
+  rotate: -6deg;
+  stroke: var(--color-band-line-strong);
+  stroke-width: 1.6;
+}
+
+.dot {
+  --depth: 34px;
+  bottom: 168px;
+  left: calc(5% + 150px);
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+}
+
+.prompt {
+  --depth: 20px;
+  top: 50px;
+  right: 15%;
+  width: 40px;
+  height: 28px;
+  stroke: var(--color-success);
+  stroke-width: 2.4;
+}
+
+/* Scroll parallax for the whole layer. translate, so it adds to the shapes' cursor transform. */
+@keyframes bandDeco {
+  from {
+    translate: 0 -60px;
+  }
+
+  to {
+    translate: 0 60px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .decoration {
+      animation: bandDeco linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+/* Phones: only the big circle, mostly past the left edge, and the orange dot. */
+@media (max-width: 760px) {
+  .smallCircle,
+  .browser,
+  .prompt {
+    display: none;
+  }
+
+  .bigCircle {
+    top: -120px;
+    left: -220px;
+    width: 320px;
+    height: 320px;
+  }
+
+  .dot {
+    top: 36px;
+    right: 14%;
+    bottom: auto;
+    left: auto;
+  }
+
+  .shape {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .actions {
+    margin-top: var(--space-5);
+  }
+}
+
+@media (forced-colors: active) {
+  .band {
+    border: var(--border-width) solid CanvasText;
+  }
+
+  .decoration {
+    display: none;
+  }
+}

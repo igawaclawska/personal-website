@@ -1,6 +1,6 @@
-import type { ProjectSection } from "../types";
-import zeeguuSections from "./zeeguuProject.json";
+import type { CaseStudy } from "../types";
+import { zeeguuCaseStudy } from "./zeeguuCaseStudy";
 
-export const projectDetails: Record<string, readonly ProjectSection[]> = {
-  zeeguu: zeeguuSections as ProjectSection[],
+export const projectDetails: Record<string, CaseStudy> = {
+  zeeguu: zeeguuCaseStudy,
 };
