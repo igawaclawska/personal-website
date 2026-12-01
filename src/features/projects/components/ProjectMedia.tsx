@@ -1,6 +1,6 @@
 import { useDemoVideo } from "../../../shared/hooks/useDemoVideo";
 import { getAssetUrl } from "../../../shared/utils/getAssetUrl";
-import type { Project } from "../types";
+import { type Project, productUrl } from "../types";
 import styles from "./ProjectMedia.module.css";
 
 type Props = {
@@ -19,7 +19,7 @@ const ProjectMedia = ({ project, flipped, className = "" }: Props) => {
 
   const imageUrl = getAssetUrl(project.imageSrc);
   const caseStudy = project.kind === "internal";
-  const live = project.kind === "external" || project.liveUrl !== undefined;
+  const live = productUrl(project) !== undefined;
 
   return (
     <div

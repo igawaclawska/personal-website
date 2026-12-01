@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import Button from "../../../shared/components/Button";
 import { useReveal } from "../../../shared/hooks/useReveal";
-import type { Project } from "../types";
+import { type Project, productUrl } from "../types";
 import ProjectMedia from "./ProjectMedia";
 import styles from "./ProjectRow.module.css";
 
@@ -22,6 +22,7 @@ const ProjectRow = ({ project, flipped }: Props) => {
   const id = useId();
   const headingId = `${id}-heading`;
   const panelId = `${id}-details`;
+  const product = productUrl(project);
 
   return (
     <article
@@ -73,19 +74,13 @@ const ProjectRow = ({ project, flipped }: Props) => {
         </ul>
 
         <div className={styles.actions}>
-          {project.kind === "internal" ? (
-            <>
-              <Button variant="text" onDark to={`/${project.slug}`} arrow="→">
-                Read the case study<span className="sr-only">: {project.name}</span>
-              </Button>
-              {project.liveUrl && (
-                <Button variant="text" onDark href={project.liveUrl} target="_blank" rel="noopener noreferrer" arrow="↗">
-                  Go to product<span className="sr-only">: {project.name} (opens in a new tab)</span>
-                </Button>
-              )}
-            </>
-          ) : (
-            <Button variant="text" onDark href={project.url} target="_blank" rel="noopener noreferrer" arrow="↗">
+          {project.kind === "internal" && (
+            <Button variant="text" onDark to={`/${project.slug}`} arrow="→">
+              Read the case study<span className="sr-only">: {project.name}</span>
+            </Button>
+          )}
+          {product && (
+            <Button variant="text" onDark href={product} target="_blank" rel="noopener noreferrer" arrow="↗">
               Go to product<span className="sr-only">: {project.name} (opens in a new tab)</span>
             </Button>
           )}

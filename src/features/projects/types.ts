@@ -33,6 +33,10 @@ export type Project =
   | (ProjectBase & { readonly kind: "internal"; readonly slug: string; readonly liveUrl?: string })
   | (ProjectBase & { readonly kind: "external"; readonly url: string });
 
+/** Where the product itself lives: the external link, or a case study's live site if it has one. */
+export const productUrl = (project: Project): string | undefined =>
+  project.kind === "internal" ? project.liveUrl : project.url;
+
 export type CaseStudyImage = {
   readonly src: string;
   /** What the screen shows, for screen readers and as the larger view's label. */
