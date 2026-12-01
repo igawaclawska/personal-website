@@ -1,9 +1,12 @@
 /* Each gap is set once: padding above and below, a top margin on each element after the pill. */
 .hero {
+  padding-block: var(--hero-top) var(--hero-actions-to-next);
+}
+
+.heroText {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-block: var(--hero-top) var(--hero-actions-to-next);
   text-align: center;
 }
 
@@ -47,4 +50,35 @@
   justify-content: center;
   gap: var(--hero-actions-gap);
   margin-top: var(--hero-intro-to-actions);
+}
+
+/* From 1001px the illustration sits beside the text, so the text aligns to the start.
+   The text stacks above the illustration, whose glow reaches into the gap but never under the text. */
+@media (min-width: 1001px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, var(--hero-text-max-width)) 1fr;
+    column-gap: var(--hero-split-gap);
+    align-items: center;
+  }
+
+  .heroText {
+    position: relative;
+    z-index: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .title {
+    font-size: var(--font-size-display-split);
+  }
+
+  .intro {
+    max-width: var(--hero-intro-max-width-split);
+    margin-inline: 0;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
 }

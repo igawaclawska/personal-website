@@ -131,6 +131,7 @@
   --font-size-4xl: 2.5rem;
   --font-size-5xl: 3.2rem;
   --font-size-display: clamp(2.5rem, 6.2vw, 4.5rem);  /* hero headline, 40px to 72px */
+  --font-size-display-split: clamp(2.75rem, 4.9vw, 4.25rem);  /* hero headline beside the illustration, 44px to 68px */
   --font-size-hero-intro: clamp(1.0625rem, 1.6vw, 1.1875rem);  /* 17px to 19px */
   --font-size-card-title: 1.1875rem;
   --font-size-section-title: clamp(2rem, 4vw, 2.875rem);   /* 32px to 46px */
@@ -183,6 +184,7 @@
   --hero-intro-to-actions: clamp(32px, 3.6vw, 48px);
   --hero-actions-to-next: clamp(56px, 7.5vw, 96px);  /* button row to the block after the hero */
   --hero-actions-gap: 12px;                          /* between the hero buttons, both directions */
+  --hero-split-gap: clamp(32px, 5vw, 80px);          /* text column to illustration, 1001px and up */
   --space-tag-padding: 3px 10px;          /* small status tags: Before, After, Old version */
   --space-tile-gap: 0.75rem;                /* between small cards */
   --space-tile-padding: 1.125rem 1.25rem;   /* inside small cards */
@@ -245,6 +247,7 @@
   --glass-blur-dark: blur(24px) saturate(160%);
   --glass-rim-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.22) 100%);
   --mask-opaque: linear-gradient(#000 0 0);   /* mask layer that keeps everything; its colour is never shown */
+  --mask-fade-edges: radial-gradient(closest-side, #000 60%, transparent);  /* fades a square into the page on every side */
 
   /* Buttons */
   --btn-height: 52px;           /* large: hero, contact band */
@@ -279,6 +282,7 @@
   --duration-hover: 150ms;        /* hover colour, ring, underline and arrow nudge */
   --duration-state: 300ms;        /* navbar call to action, outlined to filled */
   --duration-spring: 450ms;       /* pressed controls springing back */
+  --duration-crossfade: 200ms;    /* hero illustration, poster to live canvas */
   --ease-squish: ease-out;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -320,6 +324,11 @@
   --work-parallax-tablet: 40px;
   --work-parallax-mobile: 24px; /* small, because the card overlaps the image by only 28-32px on phones */
   --section-heading-max-width: 40rem;              /* 640px */
+  --hero-text-max-width: 37.5rem;                  /* 600px: hero text column beside the illustration */
+  --hero-intro-max-width-split: 34rem;             /* 544px */
+  --hero-illustration-max-width: 35rem;            /* 560px */
+  --hero-illustration-inset: -20%;                 /* room around the square for the glow */
+  --hero-illustration-inset-compact: -5.75rem;      /* larger artwork in the narrow desktop column */
   --section-heading-gap: clamp(40px, 6.5vw, 88px); /* section heading block to its content */
   --sticky-top: 110px;          /* below the floating navbar */
   --aside-width: 25.5rem;       /* 408px: the sticky heading column of Experience and Skills; fits the filters on one line */
@@ -353,6 +362,7 @@
     --duration-hover: 0ms;
     --duration-state: 0ms;
     --duration-spring: 0ms;
+    --duration-crossfade: 0ms;
   }
 }
 
