@@ -120,7 +120,7 @@
 .resultTag {
   display: inline-block;
   margin: 0 0 var(--space-3);
-  padding: 3px 10px;
+  padding: var(--space-tag-padding);
   border-radius: var(--radius-pill);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-bold);

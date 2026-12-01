@@ -19,7 +19,7 @@
 .card {
   grid-area: card;
   position: relative;
-  z-index: 3;
+  z-index: var(--z-project-card);
   margin: -32px var(--space-3) 0;
   padding: var(--space-4);
   border-radius: var(--radius-card-compact);

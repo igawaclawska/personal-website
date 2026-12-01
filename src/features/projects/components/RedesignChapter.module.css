@@ -85,7 +85,7 @@
 
 .tag {
   display: inline-block;
-  padding: 3px 10px;
+  padding: var(--space-tag-padding);
   border-radius: var(--radius-pill);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-bold);
@@ -273,7 +273,7 @@
 }
 
 .chip {
-  padding: 3px 10px;
+  padding: var(--space-tag-padding);
   border-radius: var(--radius-pill);
   background-color: var(--color-desktop-only);
   color: var(--color-on-desktop-only);
