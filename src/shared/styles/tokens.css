@@ -23,6 +23,7 @@
   --color-on-accent-soft: #9A3A12;  /* text on the active pill */
   --color-on-accent: #141414;
   --color-link: #B0441A;            /* link text, AA on white */
+  --color-text-accent: var(--color-link);  /* accent text that isn't a link: step numbers, highlighted words; AA on white */
   --color-link-hover: var(--color-link);
   --color-link-pressed: color-mix(in srgb, var(--color-link) 80%, black);  /* one step darker */
   --color-primary: #141414;         /* main button */

@@ -22,7 +22,7 @@
    because Chrome stops balancing the headline around a nowrap span. */
 .highlight {
   display: inline-block;
-  color: var(--color-link);
+  color: var(--color-text-accent);
   font-style: normal;
 }
 

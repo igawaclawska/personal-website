@@ -22,7 +22,7 @@
 
 .number {
   margin: 0 0 14px;
-  color: var(--color-link);
+  color: var(--color-text-accent);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-number);

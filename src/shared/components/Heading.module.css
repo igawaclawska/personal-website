@@ -7,7 +7,7 @@
 }
 
 .primaryColor {
-  color: var(--color-link);
+  color: var(--color-text-accent);
 }
 
 /* .headingLevel3 {
