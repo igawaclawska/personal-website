@@ -25,15 +25,15 @@
   padding: var(--work-media-inset);
 }
 
-.media[data-project-id="1"] {
+.media[data-backdrop="awaze"] {
   background-color: var(--color-project-media-awaze);
 }
 
-.media[data-project-id="2"] {
+.media[data-backdrop="zeeguu"] {
   background-color: var(--color-project-media-zeeguu);
 }
 
-.media[data-project-id="3"] {
+.media[data-backdrop="opeepl"] {
   background-color: var(--color-project-media-opeepl);
 }
 

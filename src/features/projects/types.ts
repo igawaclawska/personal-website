@@ -23,6 +23,8 @@ type ProjectBase = {
   readonly imageSrc: string;
   /** Describes what the image shows, such as the product's screen. */
   readonly imageAlt: string;
+  /** The colour behind the image, from the project backdrop tokens. Without it, the plain surface colour. */
+  readonly backdrop?: "awaze" | "zeeguu" | "opeepl";
   /** "contain" shows artwork whole; defaults to "cover" to fill the frame. */
   readonly imageFit?: "cover" | "contain";
   readonly video?: ProjectVideo;

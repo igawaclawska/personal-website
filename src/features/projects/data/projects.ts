@@ -31,6 +31,7 @@ export const projects: readonly Project[] = [
       "GA4",
     ],
     imageSrc: "awaze-owner-app.webp",
+    backdrop: "awaze",
     imageAlt:
       "Four Awaze Owner App screens showing guest booking details, a yearly booking overview, an owner booking calendar and upcoming bookings on green backgrounds.",
     imageFit: "contain",
@@ -63,6 +64,7 @@ export const projects: readonly Project[] = [
       "CSS",
     ],
     imageSrc: "zeeguu-mockup.png",
+    backdrop: "zeeguu",
     imageAlt:
       "A laptop showing the Zeeguu home page: a headline about learning a language by reading, an orange Start Learning button and a choice of languages with flags.",
   },
@@ -92,6 +94,7 @@ export const projects: readonly Project[] = [
       "Adobe Illustrator",
     ],
     imageSrc: "opeepl-mockup.png",
+    backdrop: "opeepl",
     imageAlt:
       "A laptop showing the Opeepl home page: the headline Get closer with introductory text on the left and a circle of people's portraits on the right.",
   },

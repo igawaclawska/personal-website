@@ -24,7 +24,7 @@ const ProjectMedia = ({ project, flipped, className = "" }: Props) => {
   return (
     <div
       className={`${styles.media} ${className}`}
-      data-project-id={project.id}
+      data-backdrop={project.backdrop}
       data-fit={project.imageFit}
       data-flipped={flipped || undefined}
       onPointerEnter={(event) => event.pointerType !== "touch" && hoverStart()}
