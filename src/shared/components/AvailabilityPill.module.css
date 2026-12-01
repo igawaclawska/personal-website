@@ -1,0 +1,66 @@
+/* Block-level and centred with auto margins, so no line box adds space under it. */
+.availability {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto; /* the space around it belongs to the layout it sits in */
+  padding: 6px 14px 6px 10px; /* less on the left: the dot already gives that side weight */
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-pill);
+}
+
+/* Static by design: no pulse. The ring is a shadow, so it doesn't change the pill's size. */
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  box-shadow: 0 0 0 4px var(--color-success-ring);
+}
+
+.long,
+.short {
+  white-space: nowrap;
+}
+
+.short {
+  display: none;
+}
+
+/* Phones: the short text on one line. The long text stays for screen readers (sr-only, not display: none). */
+@media (max-width: 520px) {
+  .availability {
+    font-size: var(--font-size-2xs);
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (forced-colors: active) {
+  .availability {
+    border-color: CanvasText;
+  }
+
+  .dot {
+    forced-color-adjust: none;
+  }
+}

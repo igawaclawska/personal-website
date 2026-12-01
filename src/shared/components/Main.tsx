@@ -6,7 +6,7 @@ type Props = {
 };
 
 const Main = ({ children }: Props) => {
-  return <main className={styles.main}>{children}</main>;
+  return <main id="main" className={styles.main}>{children}</main>;
 };
 
 export default Main;

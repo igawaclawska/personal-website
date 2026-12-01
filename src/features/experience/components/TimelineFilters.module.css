@@ -1,0 +1,128 @@
+.capsule {
+  position: relative;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-capsule);
+  -webkit-backdrop-filter: var(--backdrop-glass);
+  backdrop-filter: var(--backdrop-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+/* The rim highlight: a gradient masked down to a 1px ring. */
+.capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--border-width);
+  border-radius: inherit;
+  background: var(--gradient-glass-rim);
+  -webkit-mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  -webkit-mask-composite: xor;
+  mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  position: relative;
+  z-index: var(--z-raised);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* Only colour animates: an animated weight would change the text width mid-transition. */
+  transition: color var(--duration-color) var(--ease-standard);
+}
+
+.button[aria-pressed="true"] {
+  color: var(--color-on-accent-soft);
+  font-weight: var(--font-weight-semibold);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .button[aria-pressed="false"]:hover {
+    color: var(--color-heading);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    backface-visibility: hidden;
+    transition:
+      color var(--duration-color) var(--ease-standard),
+      scale var(--duration-spring) var(--ease-spring);
+  }
+
+  /* [data-pressed]: usePressFeedback, for keyboard and touch. */
+  .button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
+    scale: var(--scale-segment-pressed);
+    transition:
+      color var(--duration-color) var(--ease-standard),
+      scale var(--duration-squish) var(--ease-squish);
+  }
+}
+
+@media (pointer: coarse) {
+  .button {
+    min-height: 44px;
+  }
+}
+
+/* On phones the buttons wrap onto two lines, where a full pill radius would pinch the capsule. */
+@media (max-width: 640px) {
+  .capsule {
+    border-radius: var(--radius-card);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .capsule {
+    background-color: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .capsule {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .capsule {
+    border: var(--border-width) solid CanvasText;
+  }
+
+  .capsule::before {
+    display: none;
+  }
+
+  .button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

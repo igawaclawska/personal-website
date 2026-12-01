@@ -1,3 +1,5 @@
 .main {
-  padding: 5rem 0 0 0;
+  padding: 0;
+  /* Decorative glows may spill past the viewport edge; that must never add horizontal scroll. */
+  overflow-x: clip;
 }

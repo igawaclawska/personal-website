@@ -1,0 +1,303 @@
+/* Phones first: the image, then the text card overlapping its bottom edge. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "media"
+    "card";
+  align-items: start;
+  text-align: left;
+}
+
+.row .media {
+  grid-area: media;
+  /* Almost edge to edge: 8px from the viewport. */
+  margin-inline: calc(-1 * var(--page-gutter) + var(--space-2));
+  border-radius: var(--radius-xl);
+}
+
+.card {
+  grid-area: card;
+  position: relative;
+  z-index: var(--z-project-card);
+  margin: -32px var(--space-3) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-card-compact);
+  background-color: var(--color-card-dark-solid);
+  -webkit-backdrop-filter: var(--glass-blur-dark);
+  backdrop-filter: var(--glass-blur-dark);
+  box-shadow: var(--shadow-card-dark);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The rim highlight: a gradient masked down to a 1px ring. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--border-width);
+  border-radius: inherit;
+  background: var(--glass-rim-dark);
+  -webkit-mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  -webkit-mask-composite: xor;
+  mask: var(--mask-opaque) content-box, var(--mask-opaque);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.card ::selection {
+  background-color: var(--color-selection-on-dark);
+  color: var(--color-on-dark);
+}
+
+/* Card text */
+
+.meta {
+  margin: 0;
+  color: var(--color-on-dark-muted);
+  font-size: var(--font-size-xs);
+}
+
+.title {
+  margin: var(--space-2) 0 14px;
+  color: var(--color-on-dark);
+  font-size: var(--font-size-project-title);
+  line-height: var(--line-height-subtitle);
+  letter-spacing: var(--letter-spacing-subtitle);
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-on-dark-body);
+  font-size: var(--font-size-base);
+}
+
+/* Show details */
+
+.details {
+  margin-top: var(--space-2);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-on-dark);
+  font-weight: var(--font-weight-semibold);
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* [data-pressed]: usePressFeedback, for keyboard and touch. */
+.toggle:is(:active, [data-pressed]) {
+  opacity: var(--opacity-pressed);
+  transition-duration: var(--duration-press);
+}
+
+.toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.chevron {
+  transition: transform var(--duration-toggle) var(--ease-standard);
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Animating rows from 0fr to 1fr opens the panel to its content's height. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) ease;
+}
+
+.panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailList {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.1em;
+  color: var(--color-on-dark-body);
+  font-size: var(--font-size-sm);
+}
+
+.detailList li + li {
+  margin-top: var(--space-1);
+}
+
+/* Technologies: plain labels, not controls. */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-on-dark-tag-bg);
+  color: var(--color-on-dark-tag-text);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-compact);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) 24px;
+  margin-top: var(--space-3);
+}
+
+.toggle:focus-visible {
+  /* The page's focus colour is too dark on the card. */
+  outline: var(--focus-ring-width) solid var(--color-link-on-dark);
+  outline-offset: var(--focus-ring-offset-button);
+  border-radius: var(--radius-xs);
+}
+
+/* Phones: the whole row of the details button is the tap target. */
+@media (max-width: 860px) {
+  .toggle {
+    display: flex;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    margin: -28px 12px 0;
+    padding: 20px;
+  }
+}
+
+/* Tablets: two columns side by side, the card centred next to the image, no overlap. */
+@media (min-width: 861px) {
+  .row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: "media card";
+    align-items: center;
+    --column-gap: clamp(32px, 5vw, 72px);
+    column-gap: var(--column-gap);
+  }
+
+  .row[data-flipped] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "card media";
+  }
+
+  .row .media {
+    margin-inline: 0;
+    border-radius: var(--radius-media);
+  }
+
+  .card {
+    margin: 0;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* Desktop: the image reaches past the content edge on its outer side, and the glass card overlaps it
+   on the inner side, centred on it. Only the image leaves the content box. */
+@media (min-width: 1001px) {
+  .row {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .row[data-flipped] {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr);
+  }
+
+  .row .media {
+    margin-left: calc(-1 * var(--work-bleed));
+  }
+
+  .row[data-flipped] .media {
+    margin-right: calc(-1 * var(--work-bleed));
+    margin-left: 0;
+  }
+
+  .card {
+    align-self: center;
+    margin-block: 0;
+    /* Across the gap, then 110px over the image. */
+    margin-left: calc(-1 * (var(--work-card-overlap) + var(--column-gap)));
+    padding: 36px 36px var(--space-5);
+    background-color: var(--color-card-dark);
+  }
+
+  /* Reduce the desktop inset without changing the artwork's centred alignment. */
+  .row .media[data-fit="contain"] > img {
+    --work-media-inset: var(--space-8);
+  }
+
+  .row[data-flipped] .card {
+    margin-right: calc(-1 * (var(--work-card-overlap) + var(--column-gap)));
+    margin-left: 0;
+  }
+}
+
+/* --color-card-dark and -solid turn into the fallback colour here (tokens.css). */
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background-color: var(--color-card-dark-fallback);
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: var(--border-width) solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .card::before {
+    display: none;
+  }
+
+  .meta,
+  .title,
+  .summary,
+  .toggle,
+  .detailList {
+    color: CanvasText;
+  }
+
+  .tags li {
+    border: var(--border-width) solid CanvasText;
+    color: CanvasText;
+  }
+}

@@ -15,8 +15,7 @@ export const staticProjectRepository: ProjectRepository = {
   },
 
   async getDetailBySlug(slug) {
-    const sections = projectDetails[slug];
-    if (!sections) return null;
-    return { slug, sections };
+    const caseStudy = projectDetails[slug];
+    return caseStudy ? { slug, ...caseStudy } : null;
   },
 };

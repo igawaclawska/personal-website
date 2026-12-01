@@ -4,6 +4,7 @@ module.exports = {
   moduleNameMapper: {
     '\\.module\\.css$': 'identity-obj-proxy',
     '\\.css$': 'identity-obj-proxy',
+    '\\.(png|jpe?g|gif|svg|webp)$': '<rootDir>/jest.fileStub.cjs',
   },
   transform: {
     '^.+\\.[tj]sx?$': 'babel-jest',

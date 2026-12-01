@@ -1,0 +1,46 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 104px;
+  padding: var(--space-tile-padding);
+  border: var(--border-width) solid var(--color-card-rim);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-family-base);
+  transition:
+    transform var(--duration-lift) var(--ease-out),
+    border-color var(--duration-lift) var(--ease-out),
+    box-shadow var(--duration-lift) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-surface);
+  }
+}
+
+.organisation {
+  color: var(--color-heading);
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.role {
+  color: var(--color-role);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+}
+
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+}

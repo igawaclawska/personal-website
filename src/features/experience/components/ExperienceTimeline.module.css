@@ -1,0 +1,201 @@
+/* Phones first: heading, filters, then the timeline with the dot on the left and the text stacked. */
+.section {
+  padding-block: var(--space-section) 0;
+  text-align: left;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--section-heading-gap);
+}
+
+/* The filters sit close under the heading, not a full section gap away. */
+.intro .heading {
+  margin-bottom: 0;
+}
+
+.timeline {
+  --date-column: 120px;
+  --dot-column: 48px;
+  --dot-centre: calc(var(--date-column) + var(--dot-column) / 2);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line through the dots, which sit above it. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: var(--dot-centre);
+  width: var(--border-width);
+  translate: -50% 0;
+  background-color: var(--color-border);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--date-column) var(--dot-column) minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: var(--timeline-row-padding) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.date {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  position: relative;
+  z-index: var(--z-raised);
+  justify-self: center;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: var(--rule-width) solid var(--color-timeline-dot);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+}
+
+.dot[data-current] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.organisation {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+}
+
+/* A label, not a control. */
+.kind {
+  justify-self: end;
+  padding: var(--space-tag-padding);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  white-space: nowrap;
+}
+
+/* After a filter change the remaining rows fade up together, without a stagger. Not on scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .timeline[data-animate] .entry {
+    animation: entryIn var(--reveal-swap-duration) var(--reveal-ease) backwards;
+  }
+}
+
+@keyframes entryIn {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-swap-distance);
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    /* The 11px dot sits at the left edge. */
+    --dot-centre: 5.5px;
+  }
+
+  .entry {
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    row-gap: 2px;
+  }
+
+  .entry > * {
+    grid-column: 2;
+  }
+
+  .entry > .dot {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  .kind {
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
+/* Tablets: heading and filters share a row above a full-width timeline. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .intro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .timeline {
+    --date-column: 150px;
+  }
+}
+
+/* Desktop: heading and filters stay in view on the left while the timeline scrolls past on the right. */
+@media (min-width: 1001px) {
+  .section {
+    display: grid;
+    grid-template-columns: var(--aside-width) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .intro {
+    position: sticky;
+    top: var(--sticky-top);
+    margin-bottom: 0;
+  }
+}
+
+/* At large text sizes or on short screens the sticky block could be taller than the viewport. */
+@media (min-width: 1001px) and (max-height: 700px) {
+  .intro {
+    position: static;
+  }
+}
+
+@media (forced-colors: active) {
+  .dot[data-current] {
+    background-color: CanvasText;
+  }
+
+  .kind {
+    border: var(--border-width) solid CanvasText;
+  }
+}
+
+/* The section's own top padding is the gap above it; a navbar jump should land on the heading, not that gap. */
+.section {
+  scroll-margin-top: calc(var(--header-offset) - var(--space-section));
+}

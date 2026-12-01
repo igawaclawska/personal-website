@@ -4,12 +4,12 @@ Guidance for coding agents working in this repository. Instructions from the use
 
 ## Project
 
-Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a client-side React single-page app built with Vite. There is no backend: content is TypeScript and JSON bundled at build time, and Firebase Hosting serves the static `dist/` folder behind Cloudflare.
+Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a client-side React single-page app built with Vite. There is no backend: content is TypeScript bundled at build time, and Firebase Hosting serves the static `dist/` folder behind Cloudflare.
 
 ## Stack
 
 - React 19, TypeScript (strict), React Router 7, Vite 6
-- CSS Modules (`*.module.css`); global styles and design tokens in `src/index.css`
+- CSS Modules (`*.module.css`); design tokens in `src/shared/styles/tokens.css`; global styles in `src/index.css`
 - Jest with Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), run through babel-jest
 - pnpm 12, pinned by `packageManager` in `package.json`; Node 24 in CI
 - `yet-another-react-lightbox` for image zoom on project pages
@@ -40,13 +40,14 @@ src/
       services/       Only where there is real logic (getProjectPage)
       repositories/   ProjectRepository interface, implementation, index.ts
       data/           Content
-      components/     Feature UI (ProjectCard)
+      components/     Feature UI (SelectedWork, ProjectRow)
   shared/       Generic components, hooks and utils; knows nothing about features
   assets/       Images imported by the bundle
 ```
 
 - Imports point one way: app → pages → features → shared. ESLint enforces this with `no-restricted-imports`; when it fails, move the code or the import instead of disabling the rule.
 - Inside a feature, calls go hooks → services → repositories → data. Every layer may import `types.ts`.
+- A feature whose content is static and needs no loading state, such as `experience` and `skills`, has only `data/` and `components/`, and its components import `data/` directly. Give it hooks and a repository when its data can load or fail.
 - Choose the repository implementation only in `repositories/index.ts`. Hooks import `projectRepository` from there, and services depend on the `ProjectRepository` type, never on a concrete implementation.
 - Hooks may call the repository directly. Add a service only when it holds a rule, such as validating, combining or sorting; a function that only forwards a call is not a service.
 - Pages and components render and keep UI state. Decisions about data live in services or in the types.
@@ -55,19 +56,25 @@ src/
 
 ## Content
 
-- Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry.
-- Case studies live in JSON files such as `data/zeeguuProject.json` and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
+- Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry. The home page shows `name`, `role · organisation`, the one-sentence `summary`, the first five `technologies` and, behind "Show details", the `details` bullets (leave `details` empty to hide the button). `description` and `title` belong to the case-study page. An optional `video` replaces the image with a muted demo clip.
+- The Experience timeline lives in `src/features/experience/data/timeline.ts`, newest first with current roles on top; the page shows it in that order. Mark a role Iga still holds with `current: true`.
+- Case studies live in typed TypeScript files such as `data/zeeguuCaseStudy.ts`, typed as `CaseStudy`, and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
 - Card images live in `src/assets/` and are referenced by file name through `getAssetUrl`. Case-study images live in `public/` and are referenced by path.
 
 ## Code style
 
-- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The cast in `projectDetails.ts` and the disable comment in `useAsync.ts` are known exceptions.
+- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The disable comment in `useAsync.ts` is a known exception.
 - Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
-- Style with a CSS Module next to the component. Use the colour, spacing and width variables in `src/index.css`; add a variable there before using a new colour.
+- Style with a CSS Module next to the component. Use the tokens in `src/shared/styles/tokens.css` for colours, font sizes and weights, line heights, spacing, radii, shadows, border widths, durations, z-index and the content width, instead of raw values.
+- Pick a colour token by the job its comment in `tokens.css` names: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
+- Use the duration tokens for transitions; `tokens.css` sets them to 0 when the user prefers reduced motion.
+- When a design needs a value that has no token, add the token first. Name it by its role (`--color-surface-alt`), not by its value (`--grey-96`).
+- Put every section's content in the global `.container` class from `src/index.css` (max 1200px including the `--page-gutter` padding, so content is at most 1120px). Don't give sections their own max-width or side padding; backgrounds and glows may go full bleed. One exception: the case study hero image is wider than the content, up to `--case-wide-max-width` (1360px), with the same `--page-gutter`. The navbar capsule (`--nav-max-width`, `--nav-inset`) sits 20px outside that content edge.
+- Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed at the top of `tokens.css`.
 
 ### Naming
 
-- Files: PascalCase for components (`ProjectCard.tsx`), camelCase for hooks, services, utils and data (`useProjects.ts`, `getProjectPage.ts`, `projects.ts`). Directories are lowercase.
+- Files: PascalCase for components (`ProjectRow.tsx`), camelCase for hooks, services, utils and data (`useProjects.ts`, `getProjectPage.ts`, `projects.ts`). Directories are lowercase.
 - Hooks are named `use<Thing>`. Services start with a verb (`getProjectPage`).
 - Repository types are named `<Entity>Repository`, and implementations `<source><Entity>Repository`, such as `staticProjectRepository` or a later `apiProjectRepository`.
 
@@ -102,6 +109,17 @@ src/
 - When the same test object appears in more than one test file, build it with a factory such as `makeProject(overrides)` instead of copying it, and change only the fields the test is about.
 - Hook, service and page tests go in a `__tests__/` folder next to the code. Shared component tests sit next to the component as `Name.test.tsx`.
 - A bug fix comes with a test that fails without the fix.
+
+## Security
+
+The site is static, so the risks are in the browser: injected markup, unsafe links and data the app does not control.
+
+- Render content as React text. Do not use `dangerouslySetInnerHTML`, `innerHTML`, `insertAdjacentHTML`, `eval` or `new Function`.
+- Every link with `target="_blank"` has `rel="noopener noreferrer"` and a screen-reader hint "(opens in a new tab)".
+- `href` and `src` values come from constants in the code or content files: `https:` URLs or same-origin paths, never `javascript:` or a value built from the URL, the hash or storage.
+- Treat the URL (hash, params, query) and `sessionStorage`/`localStorage` as untrusted: parse into `unknown`, check the shape before use, and fall back to a default instead of throwing. Use a `Map`, not a plain object, for keys from outside, so `__proto__` or `constructor` can't match a prototype member.
+- Do not add third-party scripts, embeds, analytics or new external origins without asking first.
+- No secrets in the repository. The site has no backend, so anything in the bundle or in `VITE_*` variables is public.
 
 ## Dependencies and supply chain
 

@@ -1,0 +1,53 @@
+.step {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-areas: "text visual";
+  align-items: center;
+  gap: var(--case-step-gap);
+}
+
+.step[data-flipped] {
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-areas: "visual text";
+}
+
+.text {
+  grid-area: text;
+}
+
+.visual {
+  grid-area: visual;
+  min-width: 0;
+}
+
+.number {
+  margin: 0 0 14px;
+  color: var(--color-text-accent);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-number);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-card-title);
+  letter-spacing: var(--letter-spacing-card-title);
+}
+
+.body {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+/* Text first on narrow screens, whichever side it takes on wide ones. */
+@media (max-width: 860px) {
+  .step,
+  .step[data-flipped] {
+    grid-template-columns: 1fr;
+    grid-template-areas: "text" "visual";
+  }
+}

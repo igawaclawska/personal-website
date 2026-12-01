@@ -1,0 +1,193 @@
+/* Diagram: Context API → hooks → screens, as rows of nodes joined by arrows. */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: var(--case-card-padding);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-case-card);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-case-card);
+}
+
+.node {
+  padding: 10px 14px;
+  border: var(--ring-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-heading);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.node code {
+  font: inherit;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  border-color: var(--color-accent-strong);
+  background-color: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+}
+
+.sourceNote {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.screen {
+  border-color: transparent;
+  background-color: var(--color-surface-alt);
+  font-family: var(--font-family-base);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A 2px line with a small head pointing down. */
+.arrow {
+  position: relative;
+  width: var(--rule-width);
+  height: 28px;
+  margin-block: 6px 10px;
+  background-color: var(--color-timeline-dot);
+}
+
+.arrow::after {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: var(--rule-width) solid var(--color-timeline-dot);
+  border-bottom: var(--rule-width) solid var(--color-timeline-dot);
+  content: "";
+  translate: -50% 0;
+  rotate: 45deg;
+}
+
+.caption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+}
+
+/* Settings page, before and after */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--case-card-padding);
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-case-card);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-case-card);
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-tag-padding);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.tag[data-tone="before"] {
+  background-color: var(--color-tag-before);
+  color: var(--color-text-muted);
+}
+
+.tag[data-tone="after"] {
+  background-color: var(--color-tag-after);
+  color: var(--color-on-tag-after);
+}
+
+.flowList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flowStep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-alt);
+  color: var(--color-heading);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-compact);
+}
+
+.flowStep[data-slow] {
+  background-color: var(--color-problem);
+  color: var(--color-slow-step);
+  font-weight: var(--font-weight-bold);
+}
+
+.flowNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-3xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Jump card down to the redesign */
+.jump {
+  display: block;
+  padding: 18px 22px;
+  border: var(--border-width) solid var(--color-divider);
+  border-radius: var(--radius-case-card);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-case-card);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: translate var(--duration-lift) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .jump:hover {
+    translate: 0 -1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .diagram,
+  .flow,
+  .jump {
+    border-color: CanvasText;
+  }
+}

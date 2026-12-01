@@ -1,31 +1,30 @@
 .section {
-  background-color: var(--background-color);
+  background-color: var(--color-background);
   display: flex;
   flex-direction: column;
-  padding: var(--padding-md) var(--padding-sm);
+  padding-block: var(--space-8);
 }
 
-.section:nth-child(odd) {
-  background-color: var(--background-color);
+/* Count only Sections, so other bands between them don't flip the alternation. */
+.section:nth-child(odd of .section) {
+  background-color: var(--color-background);
 }
 
-.section:nth-child(even) {
-  background-color: hsl(0, 7%, 96%);
+.section:nth-child(even of .section) {
+  background-color: var(--color-surface-alt);
 }
 
+/* Width and gutters come from the global .container. */
 .content {
-  max-width: var(--max-width);
-  width: 100%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  gap: 2.5rem;
+  gap: var(--space-6);
 }
 
 @media (max-width: 992px) {
   .section {
-    padding: 3rem 1rem;
+    padding-block: var(--space-7);
   }
 }
