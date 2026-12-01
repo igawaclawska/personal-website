@@ -50,28 +50,18 @@
   list-style: none;
 }
 
-/* Glow: three soft blobs behind the cards, spilling past the section. */
-.glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.glow > span {
-  position: absolute;
-  border-radius: var(--radius-full);
-  filter: blur(70px);
+/* Glow: centred on the left sixth and right sixth, so the outer cards sit on colour too. */
+.peach,
+.mint,
+.sun {
   translate: -50% -50%;
 }
 
-/* Centred on the left sixth and right sixth, so the outer cards sit on colour too. */
 .peach {
   top: 60%;
   left: 17%;
   width: 420px;
   height: 300px;
-  background-color: var(--color-glow-peach);
   opacity: 0.55;
 }
 
@@ -80,7 +70,6 @@
   left: 83%;
   width: 380px;
   height: 280px;
-  background-color: var(--color-glow-mint);
   opacity: 0.55;
 }
 
@@ -89,7 +78,6 @@
   left: 50%;
   width: 320px;
   height: 180px;
-  background-color: var(--color-glow-sun);
   opacity: 0.45;
 }
 
@@ -132,10 +120,6 @@
 }
 
 @media (forced-colors: active) {
-  .glow {
-    display: none;
-  }
-
   .heading::before,
   .heading::after {
     height: var(--border-width);

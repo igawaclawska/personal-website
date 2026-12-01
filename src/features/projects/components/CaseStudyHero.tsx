@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Link as RouterLink } from "react-router-dom";
+import Glow from "../../../shared/components/Glow";
 import type { CaseStudy } from "../types";
 import styles from "./CaseStudyHero.module.css";
 
@@ -12,11 +13,7 @@ const CaseStudyHero = ({ hero }: Props) => {
 
   return (
     <section className={styles.hero} aria-labelledby={titleId}>
-      <div className={styles.glow} aria-hidden="true">
-        <span className={styles.peach} />
-        <span className={styles.mint} />
-        <span className={styles.sun} />
-      </div>
+      <Glow peach={styles.peach} mint={styles.mint} sun={styles.sun} />
       <div className="container">
         <RouterLink className={styles.back} to={{ pathname: "/", hash: "#work" }}>
           <span aria-hidden="true">←</span> All work

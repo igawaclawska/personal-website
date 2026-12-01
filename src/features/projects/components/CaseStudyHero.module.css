@@ -109,27 +109,13 @@
   box-shadow: var(--shadow-case-hero);
 }
 
-/* Glow: three soft blobs behind the hero text. */
-.glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.glow > span {
-  position: absolute;
-  border-radius: var(--radius-full);
-  filter: blur(70px);
-  opacity: 0.5;
-}
-
+/* Glow behind the hero text */
 .peach {
   top: 4%;
   right: 4%;
   width: 420px;
   height: 300px;
-  background-color: var(--color-glow-peach);
+  opacity: 0.5;
 }
 
 .mint {
@@ -137,15 +123,14 @@
   right: 32%;
   width: 320px;
   height: 240px;
-  background-color: var(--color-glow-mint);
+  opacity: 0.5;
 }
 
-.glow > .sun {
+.sun {
   top: 44%;
   left: 0;
   width: 340px;
   height: 240px;
-  background-color: var(--color-glow-sun);
   opacity: 0.35;
 }
 
