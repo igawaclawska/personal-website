@@ -47,6 +47,7 @@ src/
 
 - Imports point one way: app → pages → features → shared. ESLint enforces this with `no-restricted-imports`; when it fails, move the code or the import instead of disabling the rule.
 - Inside a feature, calls go hooks → services → repositories → data. Every layer may import `types.ts`.
+- A feature whose content is static and needs no loading state, such as `experience` and `skills`, has only `data/` and `components/`, and its components import `data/` directly. Give it hooks and a repository when its data can load or fail.
 - Choose the repository implementation only in `repositories/index.ts`. Hooks import `projectRepository` from there, and services depend on the `ProjectRepository` type, never on a concrete implementation.
 - Hooks may call the repository directly. Add a service only when it holds a rule, such as validating, combining or sorting; a function that only forwards a call is not a service.
 - Pages and components render and keep UI state. Decisions about data live in services or in the types.
@@ -68,7 +69,7 @@ src/
 - Pick a colour token by the job its comment in `tokens.css` names: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
 - Use the duration tokens for transitions; `tokens.css` sets them to 0 when the user prefers reduced motion.
 - When a design needs a value that has no token, add the token first. Name it by its role (`--color-surface-alt`), not by its value (`--grey-96`).
-- Put every section's content in the global `.container` class from `src/index.css` (max 1200px including the `--page-gutter` padding, so content is at most 1120px). Don't give sections their own max-width or side padding; backgrounds and glows may go full bleed. The navbar capsule (`--nav-max-width`, `--nav-inset`) sits 20px outside that content edge.
+- Put every section's content in the global `.container` class from `src/index.css` (max 1200px including the `--page-gutter` padding, so content is at most 1120px). Don't give sections their own max-width or side padding; backgrounds and glows may go full bleed. One exception: the case study hero image is wider than the content, up to `--case-wide-max-width` (1360px), with the same `--page-gutter`. The navbar capsule (`--nav-max-width`, `--nav-inset`) sits 20px outside that content edge.
 - Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed at the top of `tokens.css`.
 
 ### Naming
