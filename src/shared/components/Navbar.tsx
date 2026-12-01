@@ -123,8 +123,8 @@ const Navbar = () => {
       </div>
 
       <div className={styles.actions}>
-        <a className={styles.github} href={GITHUB_URL}>
-          GitHub
+        <a className={styles.github} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          GitHub<span className="sr-only"> (opens in a new tab)</span>
         </a>
         <Button
           variant="navbar"
@@ -175,8 +175,9 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <a className={styles.menuLink} href={GITHUB_URL} onClick={closeMenu}>
+            <a className={styles.menuLink} href={GITHUB_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
               GitHub <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         </ul>

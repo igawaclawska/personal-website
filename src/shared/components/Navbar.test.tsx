@@ -29,6 +29,16 @@ describe("Navbar", () => {
     expect(links.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
   });
 
+  it("opens GitHub in a new tab, from the bar and from the menu", () => {
+    renderAt("/");
+    const github = screen.getAllByRole("link", { name: /GitHub.*\(opens in a new tab\)/, hidden: true });
+    expect(github).toHaveLength(2);
+    for (const link of github) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("uses plain hash links on the home page", () => {
     renderAt("/");
     expect(within(sectionLinks()).getByRole("link", { name: "Projects" })).toHaveAttribute("href", "#work");
