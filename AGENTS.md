@@ -109,6 +109,17 @@ src/
 - Hook, service and page tests go in a `__tests__/` folder next to the code. Shared component tests sit next to the component as `Name.test.tsx`.
 - A bug fix comes with a test that fails without the fix.
 
+## Security
+
+The site is static, so the risks are in the browser: injected markup, unsafe links and data the app does not control.
+
+- Render content as React text. Do not use `dangerouslySetInnerHTML`, `innerHTML`, `insertAdjacentHTML`, `eval` or `new Function`.
+- Every link with `target="_blank"` has `rel="noopener noreferrer"` and a screen-reader hint "(opens in a new tab)".
+- `href` and `src` values come from constants in the code or content files: `https:` URLs or same-origin paths, never `javascript:` or a value built from the URL, the hash or storage.
+- Treat the URL (hash, params, query) and `sessionStorage`/`localStorage` as untrusted: parse into `unknown`, check the shape before use, and fall back to a default instead of throwing. Use a `Map`, not a plain object, for keys from outside, so `__proto__` or `constructor` can't match a prototype member.
+- Do not add third-party scripts, embeds, analytics or new external origins without asking first.
+- No secrets in the repository. The site has no backend, so anything in the bundle or in `VITE_*` variables is public.
+
 ## Dependencies and supply chain
 
 - `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`, `trustPolicy: no-downgrade` and an `allowBuilds` list. Keep them. If an install fails because of them, report it instead of loosening them or adding exceptions.
