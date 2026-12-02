@@ -70,7 +70,7 @@ function stop() {
  * Fades the element up the first time it scrolls into view. Content stays visible unless JavaScript runs, motion
  * is allowed and the element starts below the reveal line; it is hidden with opacity only, so screen readers,
  * selection and find in page still reach it. The states are styled in index.css.
- * The "row" variant rises further, as an animation, so no transform is left behind to break a backdrop blur.
+ * The "row" variant rises further.
  */
 export function useReveal<T extends HTMLElement>(variant?: "row") {
   const ref = useRef<T>(null);
