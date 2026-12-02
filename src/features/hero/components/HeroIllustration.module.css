@@ -1,0 +1,42 @@
+/* Square and sized by CSS, so nothing moves when the poster or the canvas arrives. */
+.column {
+  position: relative;
+  width: 100%;
+  max-width: var(--hero-illustration-max-width);
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+}
+
+/* Bleed gives the glow room to fade out without changing the text column or the hero's height.
+   The poster and the live scene both scale with this square. */
+.stage {
+  position: absolute;
+  inset: var(--hero-illustration-inset);
+  pointer-events: none;
+  -webkit-mask-image: var(--mask-fade-edges);
+  mask-image: var(--mask-fade-edges);
+}
+
+.poster,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The canvas covers the poster; the poster is removed once the fade ends. */
+.stage canvas {
+  opacity: 0;
+  transition: opacity var(--duration-crossfade) var(--ease-standard);
+}
+
+.stage[data-live="true"] canvas {
+  opacity: 1;
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .stage {
+    inset: var(--hero-illustration-inset-compact);
+  }
+}

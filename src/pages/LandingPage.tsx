@@ -11,6 +11,7 @@ import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import ExperienceTimeline from "../features/experience/components/ExperienceTimeline";
 import SkillsSection from "../features/skills/components/SkillsSection";
 import ContactBand from "../features/contact/components/ContactBand";
+import HeroIllustration from "../features/hero/components/HeroIllustration";
 import AvailabilityPill from "../shared/components/AvailabilityPill";
 import Button from "../shared/components/Button";
 import Footer from "../shared/components/Footer";
@@ -72,27 +73,30 @@ const LandingPage = () => {
       </Header>
       <Main>
         <section className={`container ${styles.hero}`}>
-          <AvailabilityPill
-            text="Open to software engineering roles · Greater Copenhagen"
-            shortText="Open to engineering roles · Copenhagen"
-          />
-          <h1 className={styles.title} tabIndex={-1}>
-            I develop <span className={styles.highlight}>user-first</span> digital
-            experiences
-          </h1>
-          <p className={styles.intro}>
-            <span className={styles.highlightedText}>Software developer</span> with a&nbsp;UX/UI design
-            background. I build user-friendly, intuitive web and mobile apps with TypeScript, React, React Native
-            and more.
-          </p>
-          <div className={styles.actions}>
-            <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
-              Let's connect
-            </Button>
-            <Button variant="secondary" href="#work" arrow="↓" onClick={(event) => goToSection(event, "work")}>
-              See Projects
-            </Button>
+          <div className={styles.heroText}>
+            <AvailabilityPill
+              text="Open to software engineering roles · Greater Copenhagen"
+              shortText="Open to engineering roles · Copenhagen"
+            />
+            <h1 className={styles.title} tabIndex={-1}>
+              I develop <span className={styles.highlight}>user-first</span> digital
+              experiences
+            </h1>
+            <p className={styles.intro}>
+              <span className={styles.highlightedText}>Software developer</span> with a&nbsp;UX/UI design
+              background. I build user-friendly, intuitive web and mobile apps with TypeScript, React, React Native
+              and more.
+            </p>
+            <div className={styles.actions}>
+              <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
+                Let's connect
+              </Button>
+              <Button variant="secondary" href="#work" arrow="↓" onClick={(event) => goToSection(event, "work")}>
+                See Projects
+              </Button>
+            </div>
           </div>
+          <HeroIllustration />
         </section>
         <ExperienceLogos />
         <SelectedWork projects={projectsResult} />

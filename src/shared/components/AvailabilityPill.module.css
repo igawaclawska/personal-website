@@ -1,4 +1,4 @@
-/* Block-level and centred with auto margins, so no line box adds space under it. */
+/* Block-level, so no line box adds space under it. The layout it sits in places it: centred or at the start. */
 .availability {
   position: relative;
   display: flex;
@@ -6,7 +6,7 @@
   gap: var(--space-2);
   width: max-content;
   max-width: 100%;
-  margin: 0 auto; /* the space around it belongs to the layout it sits in */
+  margin: 0; /* the space around it belongs to the layout it sits in */
   padding: 6px 14px 6px 10px; /* less on the left: the dot already gives that side weight */
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
