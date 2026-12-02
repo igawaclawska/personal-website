@@ -90,7 +90,7 @@
 /* Phones: one gradient layer placed for the narrower grid instead of the three blobs. */
 @media (max-width: 768px) {
   .glow {
-    inset: -8px -16px -24px;
+    inset: -40px -16px -56px;
     /* The gradients run past the box; fade its edges so they don't end in a straight line. */
     mask-image:
       linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent),
