@@ -57,8 +57,9 @@ h6 {
   padding-inline: var(--page-gutter);
 }
 
-/* In-page links move focus to these headings; only keyboard users need to see where it went. */
-:is(h1, h2)[tabindex="-1"]:focus:not(:focus-visible) {
+/* In-page links move focus to these headings so screen readers and the next Tab start there. They aren't
+   controls, so they show no outline: Safari matches :focus-visible here even after a mouse click. */
+:is(h1, h2)[tabindex="-1"]:focus {
   outline: none;
 }
 
