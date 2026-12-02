@@ -165,7 +165,6 @@ html.reveal-on [data-reveal="waiting"][data-reveal-variant="row"] {
     translate var(--reveal-duration) var(--reveal-ease);
 }
 
-/* backwards, not both: a transform left on the row after the animation would break the card's backdrop blur. */
 [data-reveal="in"][data-reveal-variant="row"] {
   animation: revealRow var(--reveal-row-duration) var(--reveal-ease) backwards;
 }
