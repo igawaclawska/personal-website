@@ -26,6 +26,9 @@ src/
   app/          App shell: router, ErrorBoundary, global CSS
   pages/        LandingPage, ProjectPage
   features/
+    hero/
+      components/     HeroIllustration, heroScene, keycapsModel, heroBackdrop
+        __tests__/    Illustration fallbacks, media-query changes and poster retirement
     projects/
       types.ts
       hooks/          useProjects, useProjectPage
@@ -46,7 +49,7 @@ src/
       components/     ContactBand (the band above the footer)
   shared/
     components/   Button (every pill button and text link with an arrow), Heading, SectionHeading, AvailabilityPill, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
-    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), usePressFeedback (keyboard and touch press state), useReveal, useDemoVideo, useSlidingCap, useCursorParallax
+    hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), usePressFeedback (keyboard and touch press state), useReveal, useDemoVideo, useSlidingCap, useCursorParallax, useMediaQuery
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection, profileLinks (GitHub and LinkedIn URLs)
   assets/       Card images and the profile photo
@@ -120,10 +123,57 @@ The book calls automated checks of architectural properties **fitness functions*
 
 - **Strict Clean Architecture** (DTOs, mappers, use-case classes, a DI container, `Result` types, branded IDs): rejected. With one feature and static data they add files without adding safety. The repository interface keeps the one boundary that matters.
 - **Design tokens named by role:** colours, type, spacing, radii and shadows are CSS custom properties in `shared/styles/tokens.css`, named for what they do (`--color-surface`, `--space-5`) rather than their value. Each colour token has one job, noted in a comment: for example `--color-link` for link text and `--color-accent` only for decoration, large text and icons. A redesign changes values in that one file instead of in every CSS Module.
+- **Desktop hero illustration:** `HeroIllustration` dynamically imports the three.js scene only from 1001px, with WebGL2 available and save-data and reduced motion disabled. Otherwise desktop keeps the bundled poster; at 1000px and below the illustration is omitted. Enabling reduced motion at runtime disposes the scene and restores the poster. The scene, model and backdrop are presentation code, so they stay together in `features/hero/components/` without services or repositories.
 - **Global state library** (Redux, Zustand): rejected. There is no client state shared between pages.
 - **Server-side rendering or static generation:** not now. If search ranking or link previews become a priority, prerender the routes as a separate decision.
 - **CMS or database:** not now. Content changes rarely and has one editor. The repository layer keeps this a one-file change later.
 - **A separate repository per data type:** merged into one `ProjectRepository`, because projects and case studies share the same key, the slug.
+
+## Regenerating the hero poster
+
+`src/assets/hero-illustration.webp` captures the scene at rest before the intro starts. Recapture it after changing the key layout, materials, legends, lighting, camera or backdrop. CSS applies the same sizing and edge mask to the poster and canvas; do not bake that mask into the image.
+
+1. Run `pnpm dev` and open its served page in Chromium, not `index.html` from disk. Set DevTools device emulation to a 1440 × 900 viewport and DPR 2, and scroll to the top. Keep WebGL2 enabled. The reference stage is 627 CSS pixels, yielding a 1254 × 1254 image at DPR 2.
+2. Run this in the DevTools console. It waits for Inter, creates a temporary scene using the production renderer, captures inside its first-frame callback before WebGL clears the drawing buffer, then disposes it after that frame. The PNG includes the white backdrop required for glass transmission.
+
+```js
+await (async () => {
+  await document.fonts.load('600 40px "Inter"');
+  const { createHeroScene } = await import("/src/features/hero/components/heroScene.ts");
+  const stage = document.createElement("div");
+  stage.style.cssText = "position:fixed;top:0;left:0;width:627px;height:627px;pointer-events:none";
+  document.body.append(stage);
+  const png = await new Promise((resolve) => {
+    const scene = createHeroScene({
+      stage,
+      column: stage,
+      onFirstFrame: () => {
+        resolve(stage.querySelector("canvas").toDataURL("image/png"));
+        queueMicrotask(() => {
+          scene.dispose();
+          stage.remove();
+        });
+      },
+    });
+  });
+  const download = document.createElement("a");
+  download.download = "hero-poster.png";
+  download.href = png;
+  download.click();
+})();
+```
+
+3. Move the downloaded PNG to `.amp/in/orb-backup/hero-poster.png`. With ImageMagick, convert its white matte to smooth alpha and encode losslessly. This preserves its appearance over the white page without making the live WebGL backdrop transparent; lowering alpha quality causes blocky glows.
+
+```sh
+magick .amp/in/orb-backup/hero-poster.png \
+  -alpha on -channel A -fx '1-min(r,min(g,b))' +channel \
+  -channel RGB -fx 'a==0?0:(u-(1-a))/a' +channel \
+  -define webp:lossless=true -define webp:alpha-quality=100 \
+  .amp/in/orb-backup/hero-poster.webp
+```
+
+4. Inspect the candidate over white and dark backgrounds for halos and compare its framing with the live scene. Once it matches, copy it to `src/assets/hero-illustration.webp`, then check the loading crossfade and reduced-motion fallback at desktop widths.
 
 ## Known gaps and planned work
 
