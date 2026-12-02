@@ -14,10 +14,10 @@ import {
 
 // Offsets from the illustration's centre in CSS px at 1440px; heroScene scales them with the column.
 const GLOWS = [
-  { rgb: "246,164,128", alpha: 0.4, radius: 400, x: -90, y: 40 },
-  { rgb: "248,186,156", alpha: 0.28, radius: 300, x: 60, y: 150 },
-  { rgb: "150,212,183", alpha: 0.3, radius: 280, x: 160, y: -60 },
-  { rgb: "243,210,140", alpha: 0.24, radius: 240, x: 10, y: 190 },
+  { rgb: "246,164,128", alpha: 0.2, radius: 400, x: -90, y: 40 },
+  { rgb: "248,186,156", alpha: 0.14, radius: 300, x: 60, y: 150 },
+  { rgb: "150,212,183", alpha: 0.15, radius: 280, x: 160, y: -60 },
+  { rgb: "243,210,140", alpha: 0.12, radius: 240, x: 10, y: 190 },
 ];
 // An eased falloff: alpha at 0, 25, 50, 75 and 100% of the radius.
 const FALLOFF = [1, 0.8, 0.48, 0.18, 0];

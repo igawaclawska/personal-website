@@ -15,6 +15,11 @@ import { createBackdrop, createEnvironmentScene, createShadow, drawBackdrop } fr
 
 const FOV = 35;
 const CAMERA_Z = 10;
+const CAMERA_EASE = 0.05;
+const CAMERA_RANGE_X = 0.6;
+const CAMERA_RANGE_Y = 0.4;
+const SPRING_STIFFNESS = 0.16;
+const SPRING_DAMPING = 0.72;
 const BACKDROP_Z = -3;
 const BACKDROP_OVERSIZE = 1.25; // room for the camera to follow the cursor without showing the backdrop's edge
 const REFERENCE_STAGE = 448 * 1.4; // 1440px: the column plus 20% bleed on either side
@@ -102,7 +107,7 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
   };
 
   // Each key springs towards: fully down during a press (a click, a tap or the intro), half down while hovered.
-  const keys = Array.from({ length: model.keyCount }, () => ({ p: 0, v: 0, pressFrom: 0, pressUntil: 0 }));
+  const keys = Array.from({ length: model.keyCount }, () => ({ press: 0, velocity: 0, pressFrom: 0, pressUntil: 0 }));
   let hovered = -1;
   const pointer = { x: 0, y: 0, overColumn: false, moved: false };
   const cameraTarget = { x: 0, y: 0 };
@@ -144,8 +149,8 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
       }
     }
     lastFrame = now;
-    camera.position.x += (cameraTarget.x - camera.position.x) * 0.05;
-    camera.position.y += (cameraTarget.y - camera.position.y) * 0.05;
+    camera.position.x += (cameraTarget.x - camera.position.x) * CAMERA_EASE;
+    camera.position.y += (cameraTarget.y - camera.position.y) * CAMERA_EASE;
     camera.lookAt(0, 0, 0);
 
     if (pointer.moved) {
@@ -157,16 +162,16 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     keys.forEach((state, index) => {
       const pressed = now >= state.pressFrom && now < state.pressUntil;
       const target = pressed ? 1 : hovered === index ? HOVER_PRESS : 0;
-      state.v += (target - state.p) * 0.16;
-      state.v *= 0.72;
-      state.p += state.v;
-      if (Math.abs(target - state.p) <= SETTLED && Math.abs(state.v) <= SETTLED) {
-        state.p = target;
-        state.v = 0;
+      state.velocity += (target - state.press) * SPRING_STIFFNESS;
+      state.velocity *= SPRING_DAMPING;
+      state.press += state.velocity;
+      if (Math.abs(target - state.press) <= SETTLED && Math.abs(state.velocity) <= SETTLED) {
+        state.press = target;
+        state.velocity = 0;
       } else moving = true;
       // A press still to come or still held keeps the loop alive, so it can start and end on time.
       if (state.pressUntil > now) moving = true;
-      model.setPress(index, state.p);
+      model.setPress(index, state.press);
     });
 
     renderer.render(scene, camera);
@@ -193,8 +198,8 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
 
   const onPointerMove = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
-    cameraTarget.x = (event.clientX / window.innerWidth - 0.5) * 2 * 0.6;
-    cameraTarget.y = -(event.clientY / window.innerHeight - 0.5) * 2 * 0.4;
+    cameraTarget.x = (event.clientX / window.innerWidth - 0.5) * 2 * CAMERA_RANGE_X;
+    cameraTarget.y = -(event.clientY / window.innerHeight - 0.5) * 2 * CAMERA_RANGE_Y;
     Object.assign(pointer, { x: event.clientX, y: event.clientY, overColumn: inColumn(event.target), moved: true });
     invalidate();
   };

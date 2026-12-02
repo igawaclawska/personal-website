@@ -24,7 +24,7 @@ const KEYS: Key[] = [
 ];
 const BODY_DEPTH = 0.24;
 const BODY_BEVEL = 0.06;
-const KZ = BODY_DEPTH / 2 + BODY_BEVEL; // the body's top face
+const BODY_TOP_Z = BODY_DEPTH / 2 + BODY_BEVEL;
 const PRESS_DEPTH = 0.2;
 const LEGEND_SIZE = 512;
 const LEGEND_INK = "#6F5F50";
@@ -146,7 +146,7 @@ function drawLegend(canvas: HTMLCanvasElement, legend: Legend, colour: string) {
 }
 
 /**
- * Three frosted-glass keycaps. `setPress(index, p)` sinks a key from up (0) to fully down (1).
+ * Three frosted-glass keycaps. `setPress(index, press)` sinks a key from up (0) to fully down (1).
  * `onRedraw` runs when the legends are redrawn in Inter after it loads.
  */
 export function createKeycapsModel(onRedraw: () => void) {
@@ -177,7 +177,7 @@ export function createKeycapsModel(onRedraw: () => void) {
 
     const body = new Mesh(slab(key.width, key.height, 0.16, BODY_DEPTH, BODY_BEVEL), key.peach ? peach : cap);
     const top = new Mesh(slab(key.width - 0.14, key.height - 0.14, 0.11, 0.02, 0.03), key.peach ? peachTop : capTop);
-    top.position.z = KZ + 0.012;
+    top.position.z = BODY_TOP_Z + 0.012;
 
     const canvas = document.createElement("canvas");
     canvas.width = LEGEND_SIZE;
@@ -191,7 +191,7 @@ export function createKeycapsModel(onRedraw: () => void) {
     const legendMaterial = new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, opacity: 0.92 });
     materials.push(legendMaterial);
     const legend = new Mesh(new PlaneGeometry(0.42, 0.42), legendMaterial);
-    legend.position.z = KZ + 0.062;
+    legend.position.z = BODY_TOP_Z + 0.062;
 
     keyGroup.add(body, top, legend);
     keyIndex.set(body, index);
@@ -215,8 +215,8 @@ export function createKeycapsModel(onRedraw: () => void) {
       // Inter failed to load: the legends keep the fallback font.
     });
 
-  const setPress = (index: number, p: number) => {
-    keyGroups[index].position.z = -p * PRESS_DEPTH; // along the key's own axis, since the keyboard is tilted
+  const setPress = (index: number, press: number) => {
+    keyGroups[index].position.z = -press * PRESS_DEPTH; // along the key's own axis, since the keyboard is tilted
   };
 
   const dispose = () => {
