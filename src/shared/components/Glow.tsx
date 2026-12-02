@@ -1,7 +1,7 @@
 import styles from "./Glow.module.css";
 
 type Props = {
-  /** For the caller's own variants, such as a cheaper gradient on phones. */
+  /** For the caller's own variants, such as a different layout on phones. */
   className?: string;
   /** Classes from the caller's module that place and size each blob. */
   peach: string;

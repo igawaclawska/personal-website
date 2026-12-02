@@ -5,22 +5,46 @@
   pointer-events: none;
 }
 
+/* Drawn as gradients rather than filter: blur(), which Safari has been seen to paint briefly as a
+   square around the section. The stops approximate a blob blurred by blur(70px), measured inwards from
+   the gradient's end, three fall-off lengths past the blob's edge; exact horizontally, a little
+   shorter vertically on wide blobs. */
 .blob {
+  --falloff: 70px;
+
   position: absolute;
-  border-radius: var(--radius-full);
-  filter: blur(70px);
+}
+
+.blob::before {
+  content: "";
+  position: absolute;
+  inset: calc(-3 * var(--falloff));
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow-color) 95%, transparent) calc(100% - 6 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 87%, transparent) calc(100% - 5 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 78%, transparent) calc(100% - 4.5 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 65%, transparent) calc(100% - 4 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 49%, transparent) calc(100% - 3.5 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 32%, transparent) calc(100% - 3 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 18%, transparent) calc(100% - 2.5 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 9%, transparent) calc(100% - 2 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 4%, transparent) calc(100% - 1.5 * var(--falloff)),
+    color-mix(in srgb, var(--glow-color) 1%, transparent) calc(100% - var(--falloff)),
+    transparent
+  );
 }
 
 .peach {
-  background-color: var(--color-glow-peach);
+  --glow-color: var(--color-glow-peach);
 }
 
 .mint {
-  background-color: var(--color-glow-mint);
+  --glow-color: var(--color-glow-mint);
 }
 
 .sun {
-  background-color: var(--color-glow-sun);
+  --glow-color: var(--color-glow-sun);
 }
 
 @media (forced-colors: active) {
