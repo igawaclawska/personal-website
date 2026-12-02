@@ -87,11 +87,15 @@
   }
 }
 
-/* Phones: one cheap gradient layer instead of three heavily blurred blobs. */
+/* Phones: one gradient layer placed for the narrower grid instead of the three blobs. */
 @media (max-width: 768px) {
   .glow {
-    inset: -8px -16px -24px;
-    filter: blur(18px);
+    inset: -40px -16px -56px;
+    /* The gradients run past the box; fade its edges so they don't end in a straight line. */
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent),
+      linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    mask-composite: intersect;
     background:
       radial-gradient(70% 45% at 22% 30%, color-mix(in srgb, var(--color-glow-peach) 80%, transparent), transparent 72%),
       radial-gradient(70% 45% at 80% 68%, color-mix(in srgb, var(--color-glow-mint) 80%, transparent), transparent 72%),
