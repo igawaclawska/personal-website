@@ -1,4 +1,5 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import ProjectPage from "../ProjectPage";
 import { makeProject, makeProjectDetail } from "../../features/projects/testing/makeProject";
@@ -55,6 +56,19 @@ describe("ProjectPage", () => {
     const chapter = await screen.findByRole("article", { name: "Landing page" });
     expect(within(chapter).queryByText("Before", { selector: "figcaption" })).not.toBeInTheDocument();
     expect(within(chapter).getByText("After", { selector: "figcaption" })).toBeInTheDocument();
+  });
+
+  it("opens an All steps thumbnail larger", async () => {
+    const user = userEvent.setup();
+    renderAtRoute("/zeeguu");
+    const chapter = await screen.findByRole("article", { name: "Registration" });
+    const steps = within(chapter).getByRole("list", { name: "After: all steps" });
+    const [first] = within(steps).getAllByRole("button", { name: /^View larger: / });
+    const alt = within(first).getByRole("img").getAttribute("alt") ?? "";
+
+    await user.click(first);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("img", { name: alt })).toBeInTheDocument();
   });
 
   it("shows not found for an unknown slug", async () => {

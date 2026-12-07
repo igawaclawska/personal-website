@@ -237,6 +237,16 @@
   width: 72px;
 }
 
+.thumbButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-thumb);
+  background: none;
+  cursor: zoom-in;
+}
+
 .thumb img {
   display: block;
   width: 100%;
@@ -257,7 +267,9 @@
   outline-offset: 2px;
 }
 
+/* Clicks on the number reach the thumbnail's button underneath. */
 .thumbNumber {
+  pointer-events: none;
   position: absolute;
   top: 4px;
   left: 4px;
