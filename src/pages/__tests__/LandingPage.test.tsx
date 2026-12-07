@@ -38,7 +38,7 @@ describe("LandingPage", () => {
     renderLandingPage();
     expect(
       screen.getByRole("heading", {
-        name: /I develop user-first digital experiences/i,
+        name: /I build intuitive web & mobile apps/i,
       })
     ).toBeInTheDocument();
   });
