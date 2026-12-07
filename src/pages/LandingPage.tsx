@@ -79,13 +79,13 @@ const LandingPage = () => {
               shortText="Open to engineering roles · Copenhagen"
             />
             <h1 className={styles.title} tabIndex={-1}>
-              I develop <span className={styles.highlight}>user-first</span> digital
-              experiences
+              I&nbsp;build <span className={styles.highlight}>intuitive</span>{" "}
+              <br />
+              web &amp; mobile apps
             </h1>
             <p className={styles.intro}>
-              <span className={styles.highlightedText}>Software developer</span> with a&nbsp;UX/UI design
-              background. I build user-friendly, intuitive web and mobile apps with TypeScript, React, React Native
-              and more.
+              <span className={styles.highlightedText}>Software engineer</span> with a&nbsp;background in UX/UI
+              design. I&nbsp;work with TypeScript, React, React Native, and more.
             </p>
             <div className={styles.actions}>
               <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
