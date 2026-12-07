@@ -8,11 +8,11 @@
   margin-bottom: 0;
 }
 
-/* The heading breaks only between sentences; balance would move those breaks. */
+/* The heading breaks only between phrases; balance would move those breaks. */
 .heading h2 {
   text-wrap: wrap;
 }
 
-.sentence {
+.phrase {
   white-space: nowrap;
 }
