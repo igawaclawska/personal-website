@@ -1,0 +1,18 @@
+.section {
+  padding-top: var(--space-section);
+  text-align: left;
+}
+
+/* No gap below until the cards exist: the next section's own padding is the gap. */
+.section .heading {
+  margin-bottom: 0;
+}
+
+/* The heading breaks only between sentences; balance would move those breaks. */
+.heading h2 {
+  text-wrap: wrap;
+}
+
+.sentence {
+  white-space: nowrap;
+}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useReveal } from "../hooks/useReveal";
 import styles from "./SectionHeading.module.css";
 
@@ -5,9 +6,9 @@ type Props = {
   /** The section's aria-labelledby points here. */
   id: string;
   kicker: string;
-  title: string;
+  title: ReactNode;
   intro?: string;
-  /** For the section's own spacing, such as a smaller gap above filters. */
+  /** For the section's own spacing and title wrapping, such as a smaller gap above filters. */
   className?: string;
 };
 
