@@ -109,7 +109,13 @@
   box-shadow: var(--shadow-case-hero);
 }
 
-/* Glow behind the hero text */
+/* Glow behind the hero text, in the same centred box as the image, so the blobs stay near the content
+   on very wide screens instead of following the window edges. */
+.glow {
+  max-width: var(--case-wide-max-width);
+  margin-inline: auto;
+}
+
 .peach {
   top: 4%;
   right: 4%;

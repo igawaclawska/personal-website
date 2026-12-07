@@ -6,6 +6,7 @@ import { isRestoringScroll } from "../shared/hooks/useScrollRestoration";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
+import AboutSection from "../features/about/components/AboutSection";
 import SelectedWork from "../features/projects/components/SelectedWork";
 import ExperienceLogos from "../features/experience/components/ExperienceLogos";
 import ExperienceTimeline from "../features/experience/components/ExperienceTimeline";
@@ -99,6 +100,7 @@ const LandingPage = () => {
           <HeroIllustration />
         </section>
         <ExperienceLogos />
+        <AboutSection />
         <SelectedWork projects={projectsResult} />
         <ExperienceTimeline />
         <SkillsSection />

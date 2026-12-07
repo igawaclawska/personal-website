@@ -45,6 +45,8 @@ src/
       types.ts
       data/           skills.ts (tag groups)
       components/     SkillsSection
+    about/
+      components/     AboutSection ("What I bring")
     contact/
       components/     ContactBand (the band above the footer)
   shared/

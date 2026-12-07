@@ -13,7 +13,7 @@ const CaseStudyHero = ({ hero }: Props) => {
 
   return (
     <section className={styles.hero} aria-labelledby={titleId}>
-      <Glow peach={styles.peach} mint={styles.mint} sun={styles.sun} />
+      <Glow className={styles.glow} peach={styles.peach} mint={styles.mint} sun={styles.sun} />
       <div className="container">
         <RouterLink className={styles.back} to={{ pathname: "/", hash: "#work" }}>
           <span aria-hidden="true">←</span> All work
