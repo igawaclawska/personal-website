@@ -118,7 +118,10 @@ const RedesignChapter = ({ chapter, onZoom }: Props) => {
               <ol className={styles.thumbs} aria-label={`${TONE_LABEL[tone]}: all steps`}>
                 {chapter.steps?.[tone].map((thumbnail, index) => (
                   <li key={thumbnail.src} className={styles.thumb} data-tone={tone} data-desktop-only={thumbnail.desktopOnly || undefined}>
-                    <img src={thumbnail.src} alt={thumbnail.alt} loading="lazy" decoding="async" />
+                    <button type="button" className={styles.thumbButton} onClick={() => onZoom(thumbnail)}>
+                      <span className="sr-only">View larger: </span>
+                      <img src={thumbnail.src} alt={thumbnail.alt} loading="lazy" decoding="async" />
+                    </button>
                     <span className={styles.thumbNumber} aria-hidden="true">
                       {index + 1}
                     </span>
