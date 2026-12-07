@@ -58,7 +58,7 @@ describe("LandingPage", () => {
 
   it("renders the What I bring section", () => {
     renderLandingPage();
-    expect(screen.getByRole("region", { name: "Think it through. Build it. Get it to users." })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Think it through, build it, get it to users" })).toBeInTheDocument();
   });
 
   it("renders the Selected work section with an article per project", () => {

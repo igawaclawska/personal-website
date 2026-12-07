@@ -13,9 +13,9 @@ const AboutSection = () => {
           kicker="What I bring"
           title={
             <>
-              <span className={styles.sentence}>Think it through.</span>{" "}
-              <span className={styles.sentence}>Build it.</span>{" "}
-              <span className={styles.sentence}>Get it to users.</span>
+              <span className={styles.phrase}>Think it through,</span>{" "}
+              <span className={styles.phrase}>build it,</span>{" "}
+              <span className={styles.phrase}>get it to users</span>
             </>
           }
           intro="I care about how the whole product works and own my code end to end. I plan before I build, then review and test every change, whether I wrote it or an AI agent helped. I'm currently going deeper into the backend with Python and FastAPI."
