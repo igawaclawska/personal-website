@@ -68,7 +68,7 @@ const LandingPage = () => {
 
   return (
     <>
-      <title>Iga Waclawska - Software Developer</title>
+      <title>Iga Waclawska - Software Engineer</title>
       <Header>
         <Navbar />
       </Header>
