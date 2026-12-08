@@ -55,7 +55,7 @@ src/
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection, profileLinks (GitHub and LinkedIn URLs)
   assets/       Card images and the profile photo
-public/         Case-study images, robots.txt, favicon
+public/         Case-study images, link-preview.jpg (og:image), robots.txt, favicon
 ```
 
 Dependencies point one way: **app → pages → features → shared**. `shared/` never imports from a feature or a page.
@@ -176,6 +176,16 @@ magick .amp/in/orb-backup/hero-poster.png \
 ```
 
 4. Inspect the candidate over white and dark backgrounds for halos and compare its framing with the live scene. Once it matches, copy it to `src/assets/hero-illustration.webp`, then check the loading crossfade and reduced-motion fallback at desktop widths.
+
+## Regenerating the link preview image
+
+`public/link-preview.jpg` is the `og:image` that LinkedIn (including the profile's Featured section), Slack and X show when someone shares the site. It repeats the hero copy, so update it when the hero changes, together with `og:title`, `og:description` and `og:image:alt` in `index.html`.
+
+1. Lay it out as a 1200 × 630 HTML page using the site's tokens: white background with the peach, mint and sun glows; on the left, the 72px navbar portrait and the name at 34px semibold, the headline at 82px bold on two lines with "intuitive" in `--color-link`, and "Software engineer · UX/UI background" at 34px semibold; on the right, `src/assets/hero-illustration.webp` 400px wide with `mix-blend-mode: multiply` and a radial mask that fades its edges. Keep text inside the centre 1000 × 500, because LinkedIn crops the edges, and leave out the domain, which LinkedIn prints under the card.
+2. Capture it in Chromium at a 1200 × 630 viewport and DPR 1, once Inter has loaded. Check it again at 300px wide, the size of a Featured card: the headline and the line under it must stay readable.
+3. Encode it as a JPEG with no metadata: `magick capture.png -strip -quality 85 -sampling-factor 4:2:0 public/link-preview.jpg`. Avoid WebP, which some link-preview crawlers can't read.
+
+Until production deploys a new path, Firebase's catch-all rewrite serves `index.html` there with status 200, and Cloudflare and LinkedIn can cache that. So share a new image only once `main` has deployed, then refresh the home page in LinkedIn's Post Inspector. Staging builds advertise the production image URL, like `og:url`.
 
 ## Known gaps and planned work
 
