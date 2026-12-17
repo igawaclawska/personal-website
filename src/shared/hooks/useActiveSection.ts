@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type ScrollEnd, cancelScroll } from "../utils/scrollToSection";
 
-// Home page sections in page order. Add About and Writing once the page has them.
+// Home page sections in page order. Add Writing once the page has it.
 export const SECTIONS = [
+  { id: "about", label: "About" },
   { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },

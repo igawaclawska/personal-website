@@ -16,3 +16,40 @@
 .phrase {
   white-space: nowrap;
 }
+
+/* The scroll animation (useHeadingScrollAnimation) sets these variables. Without .enabled the stage and sticky
+   wrappers do nothing. Transform and opacity only, so scrolling never triggers layout. */
+.stage.enabled {
+  height: calc(var(--head-height) + var(--pin-length));
+}
+
+.stage.enabled .sticky {
+  position: sticky;
+  top: var(--pin-top);
+}
+
+/* position: relative makes the h2 its phrases' offsetParent, so the hook measures them from the h2. */
+.stage.enabled h2 {
+  position: relative;
+  transform-origin: 0 0;
+  transform: scale(var(--title-scale, 1));
+}
+
+/* inline-block, so the phrases can move; it keeps the spaces between them. */
+.stage.enabled .phrase {
+  display: inline-block;
+  opacity: var(--phrase-opacity, 1);
+  transform: translate(var(--phrase-x, 0px), var(--phrase-y, 0px));
+}
+
+.stage.enabled header > p {
+  opacity: var(--text-opacity, 1);
+  transform: translateY(var(--text-rise, 0px));
+}
+
+/* The animation replaces the generic fade-up (useReveal), which would otherwise hide the heading a second time. */
+.stage.enabled header[data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
