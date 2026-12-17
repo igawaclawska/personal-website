@@ -78,7 +78,7 @@ describe("Navbar", () => {
     await user.click(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
     expect(menu).toBeVisible();
-    expect(within(menu).getByRole("link", { name: "Projects" })).toHaveFocus();
+    expect(within(menu).getByRole("link", { name: "About" })).toHaveFocus();
 
     await user.keyboard("{Escape}");
     expect(button).toHaveAttribute("aria-expanded", "false");
