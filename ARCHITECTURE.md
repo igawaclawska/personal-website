@@ -46,7 +46,7 @@ src/
       data/           skills.ts (tag groups)
       components/     SkillsSection
     about/
-      components/     AboutSection ("What I bring")
+      components/     AboutSection ("What I bring"), useHeadingScrollAnimation and headingTimeline (the heading's scroll animation)
     contact/
       components/     ContactBand (the band above the footer)
   shared/
