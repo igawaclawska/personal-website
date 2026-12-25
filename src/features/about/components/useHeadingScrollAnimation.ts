@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { useMediaQuery } from "../../../shared/hooks/useMediaQuery";
 import { type Offset, TIMELINE_START, headingFrame, startScaleFor, wrappedOffsets } from "./headingTimeline";
+import { useOnScreenAtTop } from "./useOnScreenAtTop";
 
-const ENABLED_QUERY = "(min-width: 761px) and (prefers-reduced-motion: no-preference)";
+const ANIMATION_QUERY = "(min-width: 761px) and (prefers-reduced-motion: no-preference)";
 const PIN_LENGTH = 1.2; // in viewport heights
 
 const clear = (element: HTMLElement, ...names: string[]) => {
@@ -11,12 +12,16 @@ const clear = (element: HTMLElement, ...names: string[]) => {
 
 /**
  * Pins the section heading inside the stage and plays it in step with the scroll (headingTimeline), on wide
- * screens without reduced motion. The stage styles in AboutSection.module.css apply only while `enabled`.
+ * screens without reduced motion, when the heading starts below the fold. The stage styles in
+ * AboutSection.module.css apply only while `enabled`.
  */
 export function useHeadingScrollAnimation() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const enabled = useMediaQuery(ENABLED_QUERY);
+  const animationAllowed = useMediaQuery(ANIMATION_QUERY);
+  // In a tall window the heading is on screen at the top of the page, where it would wait hidden for a scroll.
+  const onScreenAtTop = useOnScreenAtTop(stageRef, animationAllowed);
+  const enabled = animationAllowed && !onScreenAtTop;
 
   // A layout effect, so the tall stage exists before the first paint and before hash scrolls and scroll
   // restoration place the page: it moves every section below this one.
