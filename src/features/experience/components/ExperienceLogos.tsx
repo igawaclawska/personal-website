@@ -13,7 +13,6 @@ const ExperienceLogos = () => {
       <h2 id={headingId} className={styles.heading}>
         <span>Worked, studied and spoke at</span>
       </h2>
-      {/* role="list": Safari drops list semantics from a list without bullets. */}
       <ul className={styles.grid} role="list">
         {experience.map(({ organisation, role }) => (
           <ExperienceCard key={organisation} organisation={organisation} role={role} />

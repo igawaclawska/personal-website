@@ -11,7 +11,6 @@
   box-shadow: var(--shadow-glass);
 }
 
-/* The rim highlight: a gradient masked down to a 1px ring. */
 .capsule::before {
   content: "";
   position: absolute;
@@ -49,7 +48,6 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  /* Only colour animates: an animated weight would change the text width mid-transition. */
   transition: color var(--duration-color) var(--ease-standard);
 }
 
@@ -77,7 +75,6 @@
       scale var(--duration-spring) var(--ease-spring);
   }
 
-  /* [data-pressed]: usePressFeedback, for keyboard and touch. */
   .button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
     scale: var(--scale-segment-pressed);
     transition:
@@ -92,7 +89,6 @@
   }
 }
 
-/* On phones the buttons wrap onto two lines, where a full pill radius would pinch the capsule. */
 @media (max-width: 640px) {
   .capsule {
     border-radius: var(--radius-card);

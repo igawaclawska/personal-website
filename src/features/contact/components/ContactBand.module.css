@@ -1,14 +1,10 @@
-/* flow-root: the band's margin stays inside this wrapper instead of collapsing through it. */
 .wrapper {
   display: flow-root;
 }
 
-/* Inside the page container, not full bleed. Above the footer's dark background, which starts behind it.
-   Its margin-top is the whole gap above it; the section before it adds none. */
 .band {
   position: relative;
   z-index: var(--z-raised);
-  /* clip, not hidden: hidden makes a scroll container, and the decoration's view() timeline would track that. */
   overflow: clip;
   isolation: isolate;
   margin-top: var(--space-section);
@@ -50,8 +46,6 @@
   margin-top: var(--space-7);
 }
 
-/* Decoration */
-
 .decoration {
   position: absolute;
   inset: 0;
@@ -59,7 +53,6 @@
   pointer-events: none;
 }
 
-/* Each shape drifts with the cursor by its --depth (useCursorParallax); a negative depth moves against it. */
 .shape {
   position: absolute;
   --depth: 0px;
@@ -67,7 +60,6 @@
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
-/* While the cursor moves, follow it at once; the eased return is for leaving. */
 .band[data-cursor] .shape {
   transition: none;
 }
@@ -123,7 +115,6 @@
   stroke-width: 2.4;
 }
 
-/* Scroll parallax for the whole layer. translate, so it adds to the shapes' cursor transform. */
 @keyframes bandDeco {
   from {
     translate: 0 -60px;
@@ -144,7 +135,6 @@
   }
 }
 
-/* Phones: only the big circle, mostly past the left edge, and the orange dot. */
 @media (max-width: 760px) {
   .smallCircle,
   .browser,

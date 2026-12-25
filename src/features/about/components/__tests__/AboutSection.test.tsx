@@ -23,7 +23,6 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-// jsdom has no layout, so every element measures at the top of the page unless placed here.
 const placeElementsAt = (top: number) =>
   jest.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 0, 0));
 

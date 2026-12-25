@@ -32,7 +32,6 @@ describe("usePressFeedback", () => {
     await user.keyboard("{/ }{Enter>}");
     expect(link).toHaveAttribute("data-pressed", "true");
 
-    // Focus moving away while the key is still down releases the press too.
     button.focus();
     expect(link).not.toHaveAttribute("data-pressed");
   });

@@ -8,7 +8,6 @@ type Props = {
   projects: UseProjectsResult;
 };
 
-// The header's Work link and the hero's See Projects button scroll here, and focus the heading.
 const SelectedWork = ({ projects }: Props) => {
   const headingId = useId();
 

@@ -4,27 +4,19 @@ import { type Offset, TIMELINE_START, headingFrame, startScaleFor, wrappedOffset
 import { useOnScreenAtTop } from "./useOnScreenAtTop";
 
 const ANIMATION_QUERY = "(min-width: 761px) and (prefers-reduced-motion: no-preference)";
-const PIN_LENGTH = 1.2; // in viewport heights
+const PIN_LENGTH = 1.2;
 
 const clear = (element: HTMLElement, ...names: string[]) => {
   for (const name of names) element.style.removeProperty(name);
 };
 
-/**
- * Pins the section heading inside the stage and plays it in step with the scroll (headingTimeline), on wide
- * screens without reduced motion, when the heading starts below the fold. The stage styles in
- * AboutSection.module.css apply only while `enabled`.
- */
 export function useHeadingScrollAnimation() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const animationAllowed = useMediaQuery(ANIMATION_QUERY);
-  // In a tall window the heading is on screen at the top of the page, where it would wait hidden for a scroll.
   const onScreenAtTop = useOnScreenAtTop(stageRef, animationAllowed);
   const enabled = animationAllowed && !onScreenAtTop;
 
-  // A layout effect, so the tall stage exists before the first paint and before hash scrolls and scroll
-  // restoration place the page: it moves every section below this one.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
@@ -79,9 +71,6 @@ export function useHeadingScrollAnimation() {
       stage.style.setProperty("--head-height", `${height}px`);
       stage.style.setProperty("--pin-length", `${run}px`);
       stage.style.setProperty("--pin-top", `${top}px`);
-      // Anchor jumps to the section (scrollToSection, native #about) land past the pin, with the heading where a
-      // jump to the static section puts it: its stylesheet scroll margin, shifted by the pinned run. On a short
-      // screen the pin releases above that spot, so they land where it releases.
       section.style.setProperty("scroll-margin-top", `${Math.min(staticMargin, top - stageOffset) - run}px`);
       applied = Number.NaN;
       update();

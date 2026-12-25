@@ -43,7 +43,6 @@
   line-height: var(--line-height-body);
 }
 
-/* Text first on narrow screens, whichever side it takes on wide ones. */
 @media (max-width: 860px) {
   .step,
   .step[data-flipped] {

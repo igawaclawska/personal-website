@@ -1,6 +1,5 @@
 import { TIMELINE_START, headingFrame, startScaleFor, wrappedOffsets } from "../headingTimeline";
 
-// A heading on one static line: three phrases 10px apart, 35px tall.
 const oneLine = [
   { left: 0, top: 0, width: 240, height: 35 },
   { left: 250, top: 0, width: 100, height: 35 },

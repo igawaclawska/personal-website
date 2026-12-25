@@ -1,15 +1,12 @@
 import { useEffect, useRef } from "react";
 
-// An element reveals when its top crosses 94% of the viewport height.
 const REVEAL_LINE = 0.94;
 
-// One controller for the whole page: one observer, and listeners only while something is still waiting.
 const waiting = new Set<HTMLElement>();
 let observer: IntersectionObserver | null = null;
 
 const isAboveLine = (element: HTMLElement) => element.getBoundingClientRect().top < window.innerHeight * REVEAL_LINE;
 
-// "shown" has no transition or animation, so the element is at once fully visible.
 function reveal(element: HTMLElement, instant: boolean) {
   element.dataset.reveal = instant ? "shown" : "in";
   forget(element);
@@ -27,10 +24,6 @@ function onFocusIn(event: FocusEvent) {
   }
 }
 
-/**
- * Shows everything at or above the reveal line at once, including elements still fading in, so a jump such as
- * an anchor link never lands on a half-faded section.
- */
 export function revealAboveFold() {
   for (const element of [...waiting]) {
     if (isAboveLine(element)) reveal(element, true);
@@ -47,7 +40,6 @@ function start() {
         const element = entry.target;
         if (!(element instanceof HTMLElement)) continue;
         if (entry.isIntersecting) reveal(element, false);
-        // An instant scroll can carry an element past the viewport without it ever intersecting.
         else if (entry.boundingClientRect.bottom <= 0) reveal(element, true);
       }
     },
@@ -66,12 +58,6 @@ function stop() {
   document.documentElement.classList.remove("reveal-on");
 }
 
-/**
- * Fades the element up the first time it scrolls into view. Content stays visible unless JavaScript runs, motion
- * is allowed and the element starts below the reveal line; it is hidden with opacity only, so screen readers,
- * selection and find in page still reach it. The states are styled in index.css.
- * The "row" variant rises further.
- */
 export function useReveal<T extends HTMLElement>(variant?: "row") {
   const ref = useRef<T>(null);
 

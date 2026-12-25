@@ -4,7 +4,6 @@ import { GITHUB_URL, LINKEDIN_URL } from "../utils/profileLinks";
 import styles from "./Footer.module.css";
 
 type Props = {
-  /** The home page's contact band floats over the top of the footer's dark background. */
   underBand?: boolean;
 };
 
@@ -24,7 +23,6 @@ const Footer = ({ underBand = false }: Props) => {
       <div className={`container ${styles.content}`}>
         <p className={styles.copyright}>© {year} Iga Waclawska</p>
         <nav aria-label="Footer">
-          {/* role="list": Safari drops list semantics from a list without bullets. */}
           <ul className={styles.links} role="list">
             <li>
               <a className={styles.link} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">

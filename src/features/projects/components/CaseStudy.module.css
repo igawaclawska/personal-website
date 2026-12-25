@@ -1,10 +1,8 @@
-/* Each section owns only the space above it, as on the home page. */
 .section {
   padding-top: var(--space-section);
   text-align: left;
 }
 
-/* SectionHeading at the case study sizes: a gap under the kicker and a smaller, narrower title. */
 .heading > p:first-child {
   margin-bottom: var(--kicker-gap);
 }
@@ -47,7 +45,6 @@
   line-height: var(--line-height-body);
 }
 
-/* At a glance */
 .glance {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -64,7 +61,6 @@
   color: var(--color-on-accent-soft);
 }
 
-/* The starting point: heading left, text right */
 .split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -87,7 +83,6 @@
   margin-top: var(--space-3);
 }
 
-/* What I did */
 .steps {
   display: grid;
   gap: var(--space-group);
@@ -96,13 +91,11 @@
   list-style: none;
 }
 
-/* The redesign */
 .chapters {
   display: grid;
   gap: var(--space-group);
 }
 
-/* User testing */
 .results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -152,7 +145,6 @@
   color: var(--color-on-tag-after);
 }
 
-/* More work */
 .more {
   display: flex;
   align-items: center;

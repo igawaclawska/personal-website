@@ -1,4 +1,3 @@
-/* Each gap is set once: padding above and below, a top margin on each element after the pill. */
 .hero {
   padding-block: var(--hero-top) var(--hero-actions-to-next);
 }
@@ -21,8 +20,6 @@
   hyphens: none;
 }
 
-/* inline-block keeps "user-first" from breaking after its hyphen. Not white-space: nowrap,
-   because Chrome stops balancing the headline around a nowrap span. */
 .highlight {
   display: inline-block;
   color: var(--color-text-accent);
@@ -43,7 +40,6 @@
   font-weight: var(--font-weight-black);
 }
 
-/* Side by side from about 430px; on phones the secondary wraps under the primary, both at natural width. */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -52,8 +48,6 @@
   margin-top: var(--hero-intro-to-actions);
 }
 
-/* From 1001px the illustration sits beside the text, so the text aligns to the start.
-   The text stacks above the illustration, whose glow reaches into the gap but never under the text. */
 @media (min-width: 1001px) {
   .hero {
     display: grid;
@@ -84,11 +78,6 @@
   }
 }
 
-/* On landscape screens with the split hero, the hero and the logo strip fill the window below the header: the
-   hero takes the spare height with its content centred, and the strip sits at the bottom, as far above the window
-   edge as the header is below the top (--header-offset counts both gaps). The text gaps grow with the window
-   height. Portrait screens keep the natural height, where filling the window would open a large gap above the
-   strip. */
 @media (min-width: 1001px) and (orientation: landscape) {
   .firstScreen {
     display: flex;
@@ -114,8 +103,6 @@
   }
 }
 
-/* On tall landscape screens the headline and intro grow with the height, and the headline's column widens to its
-   longest line, so it keeps two lines; the illustration column gives up the width and the keycaps extend past it. */
 @media (min-width: 1201px) and (orientation: landscape) {
   .hero {
     grid-template-columns: minmax(var(--hero-text-max-width), max-content) 1fr;

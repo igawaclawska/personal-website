@@ -1,4 +1,3 @@
-/* Square and sized by CSS, so nothing moves when the poster or the canvas arrives. */
 .column {
   position: relative;
   width: 100%;
@@ -7,8 +6,6 @@
   justify-self: center;
 }
 
-/* Bleed gives the glow room to fade out without changing the text column or the hero's height.
-   The poster and the live scene both scale with this square. */
 .stage {
   position: absolute;
   inset: var(--hero-illustration-inset);
@@ -25,7 +22,6 @@
   height: 100%;
 }
 
-/* The canvas covers the poster; the poster is removed once the fade ends. */
 .stage canvas {
   opacity: 0;
   transition: opacity var(--duration-crossfade) var(--ease-standard);
@@ -41,10 +37,6 @@
   }
 }
 
-/* On tall landscape screens the artwork grows with the window height. It starts at its column and extends past
-   the content edge into the right margin, but stops a page gutter before the window edge. This relies on the
-   page placing the column last in the hero grid, ending at the content edge. 100vw counts a classic scrollbar,
-   so with one the gap to the edge is about half a scrollbar narrower. */
 @media (min-width: 1201px) and (orientation: landscape) {
   .column {
     --margin-beside-content: calc((100vw - var(--content-width)) / 2);

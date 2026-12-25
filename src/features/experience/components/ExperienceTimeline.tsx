@@ -25,11 +25,9 @@ type Props = {
   showFilters?: boolean;
 };
 
-// The header's Experience link scrolls here and focuses the heading.
 const ExperienceTimeline = ({ showFilters = true }: Props) => {
   const headingId = useId();
   const [filter, setFilter] = useState<FilterId>("all");
-  // Each filter change remounts the rows, so they fade up again; none fade on the first render.
   const [filterChanges, setFilterChanges] = useState(0);
 
   const kinds = FILTERS.find(({ id }) => id === filter)?.kinds ?? [];
@@ -56,7 +54,6 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
         )}
       </div>
 
-      {/* role="list": Safari drops list semantics from a list without bullets. */}
       <ol key={filterChanges} className={styles.timeline} role="list" data-animate={filterChanges > 0 || undefined}>
         {entries.map((entry) => (
           <li key={`${entry.title} ${entry.dates}`} className={styles.entry}>

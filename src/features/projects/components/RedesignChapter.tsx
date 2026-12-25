@@ -10,7 +10,6 @@ type Props = {
 
 const TONE_LABEL = { before: "Before", after: "After" } as const;
 
-// "3–4" for the desktop-only steps, counted from 1.
 const desktopOnlyRange = (thumbnails: readonly { desktopOnly?: boolean }[]) => {
   const numbers = thumbnails.flatMap((thumbnail, index) => (thumbnail.desktopOnly ? [index + 1] : []));
   if (numbers.length === 0) return null;
