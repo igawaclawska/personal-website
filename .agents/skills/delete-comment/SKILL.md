@@ -5,7 +5,7 @@ description: "Removes code comments from this repository: lists them, sorts each
 
 # Delete comments
 
-This repository bans code comments. ESLint's `local/no-comments` rule (in `eslint.config.js`) fails on every comment in TypeScript and JavaScript. Comments that predate the ban are grandfathered by count, per file, in `eslint-suppressions.json`. Each run of this skill removes some of them and shrinks that file. Reasons that must outlive the code go into an ADR in `docs/adr/`.
+This repository bans code comments. ESLint's `local/no-comments` rule (in `eslint.config.js`) fails on every comment in TypeScript, JavaScript and CSS. Comments that predate the ban are grandfathered by count, per file, in `eslint-suppressions.json`. Each run of this skill removes some of them and shrinks that file. Reasons that must outlive the code go into an ADR in `docs/adr/`.
 
 ## Scope
 
@@ -13,8 +13,6 @@ Default to the paths the user names; with none, use the whole repository. Leave 
 
 - Tool directives: `eslint-disable*` and `/// <reference ... />`. The scripts already skip them, and the lint rule allows them.
 - `.github/` and `pnpm-workspace.yaml`. AGENTS.md requires the version comment next to each pinned action SHA, and both need the owner's approval to change.
-
-CSS comments are in scope, but the lint rule doesn't check CSS, so nothing reports them.
 
 ## Categories
 

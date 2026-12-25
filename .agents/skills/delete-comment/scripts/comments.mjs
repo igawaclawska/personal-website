@@ -29,7 +29,9 @@ const jsxEmptyExpressions = (ast) => {
 export function findComments(file, source = readFileSync(file, "utf8")) {
   let ranges;
   if (file.endsWith(".css")) {
-    ranges = [...source.matchAll(/\/\*[\s\S]*?\*\//g)].map((match) => [match.index, match.index + match[0].length]);
+    ranges = [...source.matchAll(/\/\*[\s\S]*?\*\//g)]
+      .filter(([text]) => !DIRECTIVE.test(text))
+      .map((match) => [match.index, match.index + match[0].length]);
   } else {
     const ast = parse(source, { comment: true, range: true, jsx: /x$/.test(file) });
     const containers = jsxEmptyExpressions(ast);

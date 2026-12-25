@@ -88,7 +88,7 @@ src/
 
 ### Comments
 
-- Code has no comments; `pnpm run lint` fails on any comment except tool directives (`eslint-disable*`, `/// <reference />`). CSS isn't linted, but the same rule applies there.
+- Code has no comments; `pnpm run lint` fails on any comment in TypeScript, JavaScript or CSS except tool directives (`eslint-disable*`, `/// <reference />`).
 - Try a clearer name, an extracted function or a narrower type first.
 - Record a reason the code cannot show, such as a browser quirk, an ordering requirement or a trade-off, in the ADR for its subject in `docs/adr/` (index in `docs/adr/README.md`). Search that folder for a file name before changing the file, and update the ADR in the same change.
 - When a shortcut needs explaining, fix it or file an issue for it instead.
