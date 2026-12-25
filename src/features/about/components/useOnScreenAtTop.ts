@@ -1,9 +1,5 @@
 import { type RefObject, useLayoutEffect, useState } from "react";
 
-/**
- * Whether the element is on screen at the top of the page, before any scroll: its top sits above the window's
- * bottom edge. Measured only while `active`, and again on resize and once the web fonts load.
- */
 export function useOnScreenAtTop(ref: RefObject<HTMLElement | null>, active: boolean) {
   const [onScreenAtTop, setOnScreenAtTop] = useState(false);
 

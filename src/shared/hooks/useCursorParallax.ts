@@ -1,10 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Sets --cursor-x and --cursor-y on the element to the mouse's position over it, from -0.5 to 0.5, once per frame,
- * and data-cursor while the mouse is over it. Children turn these into offsets in CSS. On leaving, both return to 0;
- * the easing back belongs to the CSS. Touch devices and reduced motion get nothing.
- */
 export function useCursorParallax<T extends HTMLElement>() {
   const ref = useRef<T>(null);
 

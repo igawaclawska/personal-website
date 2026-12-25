@@ -13,7 +13,6 @@ import styles from "./Navbar.module.css";
 
 const MENU_ID = "site-menu";
 
-// The longest transition currently set on an element, in milliseconds; 0 with reduced motion.
 const longestTransitionMs = (element: Element) =>
   Math.max(0, ...getComputedStyle(element).transitionDuration.split(",").map((value) => parseFloat(value) * 1000 || 0));
 
@@ -22,7 +21,6 @@ const Navbar = () => {
   const { active, select } = useActiveSection(isHome);
   const { capRef, itemRef } = useSlidingCap(active);
   const [menuOpen, setMenuOpen] = useState(false);
-  // The panel leaves the accessibility tree only once its closing animation has finished.
   const [menuHidden, setMenuHidden] = useState(true);
   const hideMenuTimer = useRef(0);
 
@@ -65,7 +63,6 @@ const Navbar = () => {
     };
   }, [menuOpen, closeMenu]);
 
-  // Links to other pages, and modified clicks that open a new tab, keep their default behaviour.
   const goToSection = (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
     const fromMenu = menuOpen;
     if (fromMenu) closeMenu();
@@ -73,10 +70,8 @@ const Navbar = () => {
     if (!isHome || !element || !isPlainClick(event)) return;
 
     event.preventDefault();
-    // Replace, not push, so in-page jumps don't fill the back button history.
     window.history.replaceState(window.history.state, "", `#${id}`);
     const go = () => select(id, (onEnd) => scrollToSection(element, { onEnd }));
-    // Close the menu first and scroll on the next frame, once the layout is stable.
     if (fromMenu) requestAnimationFrame(go);
     else go();
   };

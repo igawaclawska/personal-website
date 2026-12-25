@@ -1,20 +1,16 @@
 import { revealAboveFold } from "../hooks/useReveal";
 
-/** A primary-button click without modifier keys; other clicks keep the browser's default, such as a new tab. */
 export const isPlainClick = (event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-/** Called once when a page scroll ends: `interrupted` is true when the user took over before it arrived. */
 export type ScrollEnd = (interrupted: boolean) => void;
 
-// Duration grows with distance: short hops stay snappy and long jumps never drag.
 const MIN_DURATION_MS = 450;
 const MAX_DURATION_MS = 900;
 const BASE_DURATION_MS = 300;
 const DURATION_MS_PER_PX = 0.25;
 const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
-// The same curve as the --ease-scroll token, cubic-bezier(0.65, 0, 0.35, 1).
 export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 const prefersReducedMotion = () =>
@@ -22,17 +18,10 @@ const prefersReducedMotion = () =>
 
 let stopCurrent: (() => void) | null = null;
 
-/** Stops a running page scroll where it is, without calling its onEnd. */
 export function cancelScroll() {
   stopCurrent?.();
 }
 
-/**
- * Scrolls the page to `getTarget()`, which is read again every frame so the target can move while images load.
- * One requestAnimationFrame loop rather than `behavior: "smooth"`, whose speed varies by browser and can't be tuned.
- * It jumps instead when `animate` is false or reduced motion is on. A wheel, touch, scroll key or press on the
- * scrollbar stops it at once. Starting another scroll replaces this one, and this one's onEnd then never runs.
- */
 export function scrollPage(
   getTarget: () => number,
   { onEnd, animate = true }: { onEnd?: ScrollEnd; animate?: boolean } = {}
@@ -96,10 +85,6 @@ export function scrollPage(
   stopCurrent = stop;
 }
 
-/**
- * Scrolls an in-page target to the top of the viewport and moves focus to its heading.
- * It lands where the target's scroll-margin-top (the sticky header offset) puts it, as a native jump would.
- */
 export function scrollToSection(
   element: HTMLElement,
   options?: { onEnd?: ScrollEnd; animate?: boolean }

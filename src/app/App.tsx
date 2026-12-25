@@ -6,7 +6,6 @@ import { usePressFeedback } from "../shared/hooks/usePressFeedback";
 import { useScrollRestoration } from "../shared/hooks/useScrollRestoration";
 import "./App.css";
 
-// A component, because the hook needs the router's location.
 function ScrollRestoration() {
   useScrollRestoration();
   return null;

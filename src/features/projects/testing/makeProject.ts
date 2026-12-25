@@ -15,7 +15,6 @@ const base = {
   imageAlt: "The Zeeguu home page",
 } as const;
 
-/** A case-study project for tests; pass only the fields the test is about. */
 export const makeProject = (overrides: Partial<InternalProject> = {}): InternalProject => ({
   ...base,
   id: 2,
@@ -26,7 +25,6 @@ export const makeProject = (overrides: Partial<InternalProject> = {}): InternalP
   ...overrides,
 });
 
-/** A project that links to an external site, for tests. */
 export const makeExternalProject = (overrides: Partial<ExternalProject> = {}): ExternalProject => ({
   ...base,
   id: 3,
@@ -41,7 +39,6 @@ export const makeExternalProject = (overrides: Partial<ExternalProject> = {}): E
   ...overrides,
 });
 
-/** The Zeeguu case study under a slug, for tests; pass only the fields the test is about. */
 export const makeProjectDetail = (overrides: Partial<ProjectDetail> = {}): ProjectDetail => ({
   slug: "zeeguu",
   ...zeeguuCaseStudy,

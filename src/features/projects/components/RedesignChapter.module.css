@@ -29,7 +29,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Before, arrow, after. The arrow sits at the start of the second item, so a single image takes the full width. */
 .pair {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -123,7 +122,6 @@
   cursor: pointer;
 }
 
-/* Problems and changes */
 .table {
   width: 100%;
   margin-top: var(--space-5);
@@ -142,7 +140,6 @@
   text-transform: uppercase;
 }
 
-/* The icon is absolutely placed, so wrapped text lines up under the first line, not under the icon. */
 .table td {
   position: relative;
   width: 50%;
@@ -192,7 +189,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* All steps, as thumbnails */
 .strip {
   display: grid;
   gap: var(--space-3);
@@ -267,7 +263,6 @@
   outline-offset: 2px;
 }
 
-/* Clicks on the number reach the thumbnail's button underneath. */
 .thumbNumber {
   pointer-events: none;
   position: absolute;

@@ -2,7 +2,6 @@ import type { ProjectRepository } from "./types";
 import { projects } from "../data/projects";
 import { projectDetails } from "../data/projectDetails";
 
-/** Reads the project data bundled with the site at build time. */
 export const staticProjectRepository: ProjectRepository = {
   async getAll() {
     return projects;

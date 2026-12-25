@@ -5,17 +5,13 @@ import { type Project, productUrl } from "../types";
 import ProjectMedia from "./ProjectMedia";
 import styles from "./ProjectRow.module.css";
 
-// The data lists technologies by relevance; more than this crowds the card.
 const MAX_TAGS = 5;
 
 type Props = {
   project: Project;
-  /** Image on the right and card on the left, for the zig-zag on wide screens. */
   flipped: boolean;
 };
 
-// The card comes before the image in the markup, so keyboard users reach the details and the link before the
-// video button. The grid still shows the image first on phones.
 const ProjectRow = ({ project, flipped }: Props) => {
   const rowRef = useReveal<HTMLElement>("row");
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -66,7 +62,6 @@ const ProjectRow = ({ project, flipped }: Props) => {
           </div>
         )}
 
-        {/* role="list": Safari drops list semantics from a list without bullets. */}
         <ul className={styles.tags} role="list" aria-label="Technologies">
           {project.technologies.slice(0, MAX_TAGS).map((technology) => (
             <li key={technology}>{technology}</li>

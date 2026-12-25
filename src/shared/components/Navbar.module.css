@@ -16,13 +16,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* :where keeps this below Button's own focus ring. */
 :where(.nav a, .nav button):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
-
-/* Brand */
 
 .brand {
   display: inline-flex;
@@ -54,8 +51,6 @@
   object-fit: cover;
 }
 
-/* Section links with the sliding active pill */
-
 .sections {
   position: relative;
   display: flex;
@@ -80,7 +75,6 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-  /* Only colour animates: an animated weight would change the text width mid-transition. */
   transition: color var(--duration-color) var(--ease-standard);
 }
 
@@ -90,7 +84,6 @@
   }
 }
 
-/* A tab press springs back on release; usePressFeedback covers keyboard and touch. */
 @media (prefers-reduced-motion: no-preference) {
   .sectionLink {
     backface-visibility: hidden;
@@ -118,8 +111,6 @@
     outline-offset: -2px;
   }
 }
-
-/* Actions */
 
 .actions {
   display: flex;
@@ -189,7 +180,6 @@
   }
 }
 
-/* The three lines turn into an ✕: the outer two meet in the middle and rotate, the middle one fades. */
 .menuIcon path {
   transform-origin: 10px 10px;
   transition:
@@ -213,8 +203,6 @@
   transform: rotate(-45deg) translateY(-5px);
 }
 
-/* Compact menu panel */
-
 .menu {
   position: absolute;
   top: 66px;
@@ -226,7 +214,6 @@
   background-color: var(--color-surface);
   box-shadow: var(--shadow-md);
   text-align: left;
-  /* Closing: fades and lifts away towards the menu button. Navbar.tsx sets hidden once this ends. */
   transform-origin: top right;
   opacity: 0;
   transform: translateY(-8px);
@@ -241,7 +228,6 @@
   transition-duration: var(--duration-menu);
 }
 
-/* Opening starts from the closed look, because the panel was display: none until now. */
 @starting-style {
   .menu[data-open="true"] {
     opacity: 0;
@@ -294,10 +280,7 @@
   }
 }
 
-/* Small phones: the brand, "Let's connect" and the menu button don't fit in one row;
-   Contact stays reachable from the menu. */
 @media (max-width: 479px) {
-  /* .actions raises it above the Button's own display. */
   .actions .connect {
     display: none;
   }

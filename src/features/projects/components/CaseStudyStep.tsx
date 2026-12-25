@@ -5,9 +5,7 @@ import styles from "./CaseStudyStep.module.css";
 
 type Props = {
   step: Step;
-  /** "01", "02"… */
   number: string;
-  /** Visual on the left and text on the right on wide screens. */
   flipped: boolean;
   redesignId: string;
 };

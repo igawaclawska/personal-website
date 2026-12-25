@@ -5,7 +5,6 @@ import styles from "./StepVisual.module.css";
 
 type Props = {
   visual: StepVisualData;
-  /** The id of the section the jump card scrolls to. */
   redesignId: string;
 };
 

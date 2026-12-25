@@ -1,6 +1,5 @@
 import type { TimelineEntry } from "../types";
 
-// Newest first, with current roles on top; the page shows them in this order.
 export const timeline: readonly TimelineEntry[] = [
   {
     title: "Frontend Development Teacher",

@@ -1,4 +1,3 @@
-/* Phones first: heading, filters, then the timeline with the dot on the left and the text stacked. */
 .section {
   padding-block: var(--space-section) 0;
   text-align: left;
@@ -12,7 +11,6 @@
   margin-bottom: var(--section-heading-gap);
 }
 
-/* The filters sit close under the heading, not a full section gap away. */
 .intro .heading {
   margin-bottom: 0;
 }
@@ -27,7 +25,6 @@
   list-style: none;
 }
 
-/* The line through the dots, which sit above it. */
 .timeline::before {
   content: "";
   position: absolute;
@@ -91,7 +88,6 @@
   line-height: var(--line-height-compact);
 }
 
-/* A label, not a control. */
 .kind {
   justify-self: end;
   padding: var(--space-tag-padding);
@@ -104,7 +100,6 @@
   white-space: nowrap;
 }
 
-/* After a filter change the remaining rows fade up together, without a stagger. Not on scroll. */
 @media (prefers-reduced-motion: no-preference) {
   .timeline[data-animate] .entry {
     animation: entryIn var(--reveal-swap-duration) var(--reveal-ease) backwards;
@@ -120,7 +115,6 @@
 
 @media (max-width: 640px) {
   .timeline {
-    /* The 11px dot sits at the left edge. */
     --dot-centre: 5.5px;
   }
 
@@ -147,7 +141,6 @@
   }
 }
 
-/* Tablets: heading and filters share a row above a full-width timeline. */
 @media (min-width: 641px) and (max-width: 1000px) {
   .intro {
     flex-direction: row;
@@ -162,7 +155,6 @@
   }
 }
 
-/* Desktop: heading and filters stay in view on the left while the timeline scrolls past on the right. */
 @media (min-width: 1001px) {
   .section {
     display: grid;
@@ -178,7 +170,6 @@
   }
 }
 
-/* At large text sizes or on short screens the sticky block could be taller than the viewport. */
 @media (min-width: 1001px) and (max-height: 700px) {
   .intro {
     position: static;
@@ -195,7 +186,6 @@
   }
 }
 
-/* The section's own top padding is the gap above it; a navbar jump should land on the heading, not that gap. */
 .section {
   scroll-margin-top: calc(var(--header-offset) - var(--space-section));
 }

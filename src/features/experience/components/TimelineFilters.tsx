@@ -9,14 +9,12 @@ type Props<T extends string> = {
   onChange: (id: T) => void;
 };
 
-// Toggle buttons in a glass capsule, with the navbar's sliding pill behind the pressed one.
 const TimelineFilters = <T extends string>({ options, value, onChange }: Props<T>) => {
   const { capRef, itemRef } = useSlidingCap(value);
 
   return (
     <div className={styles.capsule}>
       <SlidingCap ref={capRef} />
-      {/* role="list": Safari drops list semantics from a list without bullets. */}
       <ul className={styles.list} role="list" aria-label="Show">
         {options.map(({ id, label }) => (
           <li key={id}>

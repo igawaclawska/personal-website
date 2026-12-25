@@ -9,11 +9,9 @@
     var(--shadow-pill-active);
   pointer-events: none;
   opacity: 0;
-  /* Hidden, the cap only fades: it never slides in from or out to its last position. */
   transition: opacity var(--duration-pill-fade) linear;
 }
 
-/* Only transform and width animate. --ease-pill overshoots slightly and settles. */
 .cap[data-visible="true"] {
   opacity: 1;
   transition:

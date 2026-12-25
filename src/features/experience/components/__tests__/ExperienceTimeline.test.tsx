@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ExperienceTimeline from "../ExperienceTimeline";
 
-// The timeline is the section's last list; the filters come first.
 const timelineItems = () => {
   const lists = within(screen.getByRole("region", { name: "Where I've worked" })).getAllByRole("list");
   return within(lists[lists.length - 1]).getAllByRole("listitem");

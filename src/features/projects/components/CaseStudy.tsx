@@ -15,7 +15,6 @@ type Props = {
   caseStudy: CaseStudyData;
 };
 
-// The jump card in "What I did" links here.
 const REDESIGN_ID = "redesign";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");

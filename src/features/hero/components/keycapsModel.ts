@@ -16,7 +16,6 @@ import {
 type Legend = "command" | "brace" | "enter";
 type Key = { x: number; y: number; width: number; height: number; legend: Legend; peach: boolean };
 
-// Local units: 1 is about 230px on screen at 1440px. Two square keys on top, a wide Enter below and to the right.
 const KEYS: Key[] = [
   { x: -0.37, y: 0.4, width: 0.64, height: 0.64, legend: "command", peach: false },
   { x: 0.37, y: 0.4, width: 0.64, height: 0.64, legend: "brace", peach: false },
@@ -30,7 +29,6 @@ const LEGEND_SIZE = 512;
 const LEGEND_INK = "#6F5F50";
 const LEGEND_INK_ON_PEACH = "#FFFFFF";
 
-// A rounded rectangle with quadratic corners, centred on the origin.
 function roundedRect(width: number, height: number, radius: number) {
   const x = -width / 2;
   const y = -height / 2;
@@ -47,8 +45,6 @@ function roundedRect(width: number, height: number, radius: number) {
   return shape;
 }
 
-// The bevel grows the shape outwards, so the shape is inset by it: the outer size stays width × height,
-// and the keys keep their gaps. Centred on z.
 function slab(width: number, height: number, radius: number, depth: number, bevel: number) {
   const shape = roundedRect(width - 2 * bevel, height - 2 * bevel, Math.max(radius - bevel, 0.001));
   const geometry = new ExtrudeGeometry(shape, {
@@ -81,10 +77,9 @@ const glass = (overrides: MeshPhysicalMaterialParameters) =>
     ...overrides,
   });
 
-// Inter has no ⌘ or ↵ in the Google Fonts subsets the site loads, so those two are paths in a matching weight.
 function drawCommand(context: CanvasRenderingContext2D, centre: number) {
-  const inner = 36; // half the inner square
-  const loop = 26; // corner loop radius
+  const inner = 36;
+  const loop = 26;
   context.lineWidth = 24;
   context.beginPath();
   for (const y of [-inner, inner]) {
@@ -96,7 +91,6 @@ function drawCommand(context: CanvasRenderingContext2D, centre: number) {
     context.lineTo(centre + x, centre + inner + loop);
   }
   context.stroke();
-  // Each loop is three quarters of a circle; the quarter facing the middle is left open.
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const cx = centre + sx * (inner + loop);
@@ -140,15 +134,10 @@ function drawLegend(canvas: HTMLCanvasElement, legend: Legend, colour: string) {
     context.font = '600 275px "Inter", system-ui, sans-serif';
     context.textAlign = "center";
     context.textBaseline = "middle";
-    // Slightly below centre, so the brace looks centred.
     context.fillText("{", centre, 270);
   }
 }
 
-/**
- * Three frosted-glass keycaps. `setPress(index, press)` sinks a key from up (0) to fully down (1).
- * `onRedraw` runs when the legends are redrawn in Inter after it loads.
- */
 export function createKeycapsModel(onRedraw: () => void) {
   const cap = glass({ color: "#FBF4EF", attenuationColor: "#E9D3C4", attenuationDistance: 0.7, roughness: 0.34 });
   const capTop = glass({ roughness: 0.5, transmission: 0.7, thickness: 0.1, envMapIntensity: 0.6 });
@@ -166,7 +155,7 @@ export function createKeycapsModel(onRedraw: () => void) {
   const group = new Group();
   group.rotation.set(0.04, -0.3, -0.04);
   const keyboard = new Group();
-  keyboard.rotation.x = -0.62; // tilted back, so the tops and front faces both show
+  keyboard.rotation.x = -0.62;
   group.add(keyboard);
 
   const keyIndex = new Map<Object3D, number>();
@@ -212,11 +201,10 @@ export function createKeycapsModel(onRedraw: () => void) {
       onRedraw();
     })
     .catch(() => {
-      // Inter failed to load: the legends keep the fallback font.
     });
 
   const setPress = (index: number, press: number) => {
-    keyGroups[index].position.z = -press * PRESS_DEPTH; // along the key's own axis, since the keyboard is tilted
+    keyGroups[index].position.z = -press * PRESS_DEPTH;
   };
 
   const dispose = () => {

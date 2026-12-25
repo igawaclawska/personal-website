@@ -4,7 +4,6 @@ import { useCursorParallax } from "../../../shared/hooks/useCursorParallax";
 import { GITHUB_URL, LINKEDIN_URL } from "../../../shared/utils/profileLinks";
 import styles from "./ContactBand.module.css";
 
-// Line drawings behind the text, each drifting with the cursor by its own --depth.
 const Decoration = () => (
   <div className={styles.decoration} aria-hidden="true">
     <span className={`${styles.shape} ${styles.bigCircle}`} />
@@ -24,7 +23,6 @@ const Decoration = () => (
   </div>
 );
 
-// The header's Contact and Let's connect links scroll here and focus the heading.
 const ContactBand = () => {
   const bandRef = useCursorParallax<HTMLElement>();
   const headingId = useId();

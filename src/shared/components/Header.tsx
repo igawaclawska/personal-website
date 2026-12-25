@@ -5,19 +5,14 @@ type Props = {
   children: ReactNode | ReactNode[];
 };
 
-// The capsule turns white past 8px and only goes back to transparent at 2px or less,
-// so a trackpad wobbling around the threshold can't make it flicker.
 const SCROLLED_AFTER_PX = 8;
 const TOP_AT_PX = 2;
 
-// "glass" (on) makes the scrolled capsule translucent and blurred, except over sections
-// marked data-header-theme="dark", with reduced transparency, or where backdrop-filter isn't supported. "solid" is plain white, as in the original design.
 const SURFACE: "solid" | "glass" = "glass";
 
 const Header = ({ children }: Props) => {
   const headerRef = useRef<HTMLElement>(null);
 
-  // Data attributes instead of React state, so scrolling never re-renders the page.
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -41,7 +36,6 @@ const Header = ({ children }: Props) => {
     };
   }, []);
 
-  // Marks when a dark section is under the capsule: a 1px line at the header's vertical centre.
   useEffect(() => {
     const header = headerRef.current;
     const darkSections = document.querySelectorAll('[data-header-theme="dark"]');

@@ -12,7 +12,6 @@ type Props = {
   children: ReactNode;
 };
 
-// On the home page a hash link; elsewhere the router navigates to "/#id".
 const SectionLink = ({ id, isHome, className, ariaCurrent, onClick, ref, children }: Props) =>
   isHome ? (
     <a ref={ref} href={`#${id}`} className={className} aria-current={ariaCurrent} onClick={onClick}>
