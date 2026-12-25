@@ -83,3 +83,54 @@
     justify-content: flex-start;
   }
 }
+
+/* On landscape screens with the split hero, the hero and the logo strip fill the window below the header: the
+   hero takes the spare height with its content centred, and the strip sits at the bottom, as far above the window
+   edge as the header is below the top (--header-offset counts both gaps). The text gaps grow with the window
+   height. Portrait screens keep the natural height, where filling the window would open a large gap above the
+   strip. */
+@media (min-width: 1001px) and (orientation: landscape) {
+  .firstScreen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-offset));
+  }
+
+  .hero {
+    flex: 1;
+    align-content: center;
+  }
+
+  .title {
+    margin-top: var(--hero-pill-to-title-tall);
+  }
+
+  .intro {
+    margin-top: var(--hero-title-to-intro-tall);
+  }
+
+  .actions {
+    margin-top: var(--hero-intro-to-actions-tall);
+  }
+}
+
+/* On tall landscape screens the headline and intro grow with the height, and the headline's column widens to its
+   longest line, so it keeps two lines; the illustration column gives up the width and the keycaps extend past it. */
+@media (min-width: 1201px) and (orientation: landscape) {
+  .hero {
+    grid-template-columns: minmax(var(--hero-text-max-width), max-content) 1fr;
+  }
+
+  .heroText {
+    align-self: center;
+    translate: 0 calc(-1 * var(--hero-text-lift));
+  }
+
+  .title {
+    font-size: var(--font-size-display-tall);
+  }
+
+  .intro {
+    font-size: var(--font-size-hero-intro-tall);
+  }
+}

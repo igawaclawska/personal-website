@@ -5,6 +5,7 @@
   Breakpoints can't be custom properties, because var() doesn't work in media
   queries. The ones in use: 400px, 480px, 520px, 576px, 640px, 760px, 768px, 860px, 992px, 1000px, 1024px, 1200px.
   Compact navbar (menu button) below 1024px. Mobile layout below 768px.
+  The full-height hero also needs orientation: landscape, so tall portrait windows keep the hero's natural height.
 */
 :root {
   /* Colour */
@@ -131,7 +132,9 @@
   --font-size-5xl: 3.2rem;
   --font-size-display: clamp(2.5rem, 6.2vw, 4.5rem);  /* hero headline, 40px to 72px */
   --font-size-display-split: clamp(2.75rem, 4.9vw, 4.25rem);  /* hero headline beside the illustration, 44px to 68px */
+  --font-size-display-tall: max(var(--font-size-display-split), min(6svh, 5.5rem));  /* the same on tall landscape screens, up to 88px */
   --font-size-hero-intro: clamp(1.0625rem, 1.6vw, 1.1875rem);  /* 17px to 19px */
+  --font-size-hero-intro-tall: max(var(--font-size-hero-intro), min(1.39svh, 1.25rem));  /* tall landscape screens, up to 20px; 21px wraps to three lines */
   --font-size-card-title: 1.1875rem;
   --font-size-section-title: clamp(2rem, 4vw, 2.875rem);   /* 32px to 46px */
   --font-size-kicker: 1.0625rem;    /* label above a section title */
@@ -183,6 +186,12 @@
   --hero-intro-to-actions: clamp(32px, 3.6vw, 48px);
   --hero-actions-to-next: clamp(56px, 7.5vw, 96px);  /* button row to the block after the hero */
   --hero-actions-gap: 12px;                          /* between the hero buttons, both directions */
+  /* The hero's text gaps on tall landscape screens: the gaps above, growing with the window height from about
+     1080px tall. */
+  --hero-pill-to-title-tall: max(var(--hero-pill-to-title), min(2.2svh, 40px));
+  --hero-title-to-intro-tall: max(var(--hero-title-to-intro), min(3svh, 56px));
+  --hero-intro-to-actions-tall: max(var(--hero-intro-to-actions), min(4.4svh, 80px));
+  --hero-text-lift: 1.5rem;                          /* hero text above the keycaps' centre, 1201px and up in landscape */
   --hero-split-gap: clamp(32px, 5vw, 80px);          /* text column to illustration, 1001px and up */
   --space-tag-padding: 3px 10px;          /* small status tags: Before, After, Old version */
   --space-tile-gap: 0.75rem;                /* between small cards */
@@ -325,6 +334,7 @@
   --hero-text-max-width: 37.5rem;                  /* 600px: hero text column beside the illustration */
   --hero-intro-max-width-split: 34rem;             /* 544px */
   --hero-illustration-max-width: 35rem;            /* 560px */
+  --hero-illustration-size-tall: min(44svh, 42.5rem);  /* keycaps on tall landscape screens, up to 680px; may pass the content edge */
   --hero-illustration-inset: -20%;                 /* room around the square for the glow */
   --hero-illustration-inset-compact: -5.75rem;      /* larger artwork in the narrow desktop column */
   --section-heading-gap: clamp(40px, 6.5vw, 88px); /* section heading block to its content */
