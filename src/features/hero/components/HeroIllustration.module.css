@@ -40,3 +40,19 @@
     inset: var(--hero-illustration-inset-compact);
   }
 }
+
+/* On tall landscape screens the artwork grows with the window height. It starts at its column and extends past
+   the content edge into the right margin, but stops a page gutter before the window edge. This relies on the
+   page placing the column last in the hero grid, ending at the content edge. 100vw counts a classic scrollbar,
+   so with one the gap to the edge is about half a scrollbar narrower. */
+@media (min-width: 1201px) and (orientation: landscape) {
+  .column {
+    --margin-beside-content: calc((100vw - var(--content-width)) / 2);
+    width: max(
+      100%,
+      min(var(--hero-illustration-size-tall), 100% + var(--margin-beside-content) - var(--page-gutter))
+    );
+    max-width: none;
+    justify-self: start;
+  }
+}

@@ -73,33 +73,35 @@ const LandingPage = () => {
         <Navbar />
       </Header>
       <Main>
-        <section className={`container ${styles.hero}`}>
-          <div className={styles.heroText}>
-            <AvailabilityPill
-              text="Open to software engineering roles · Greater Copenhagen"
-              shortText="Open to engineering roles · Copenhagen"
-            />
-            <h1 className={styles.title} tabIndex={-1}>
-              I&nbsp;build <span className={styles.highlight}>intuitive</span>{" "}
-              <br />
-              web &amp; mobile apps
-            </h1>
-            <p className={styles.intro}>
-              <span className={styles.highlightedText}>Software engineer</span> with a&nbsp;background in UX/UI
-              design. I&nbsp;work with TypeScript, React, React Native, and more.
-            </p>
-            <div className={styles.actions}>
-              <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
-                Let's connect
-              </Button>
-              <Button variant="secondary" href="#work" arrow="↓" onClick={(event) => goToSection(event, "work")}>
-                See Projects
-              </Button>
+        <div className={styles.firstScreen}>
+          <section className={`container ${styles.hero}`}>
+            <div className={styles.heroText}>
+              <AvailabilityPill
+                text="Open to software engineering roles · Greater Copenhagen"
+                shortText="Open to engineering roles · Copenhagen"
+              />
+              <h1 className={styles.title} tabIndex={-1}>
+                I&nbsp;build <span className={styles.highlight}>intuitive</span>{" "}
+                <br />
+                web &amp; mobile apps
+              </h1>
+              <p className={styles.intro}>
+                <span className={styles.highlightedText}>Software engineer</span> with a&nbsp;background in UX/UI
+                design. I&nbsp;work with TypeScript, React, React Native, and more.
+              </p>
+              <div className={styles.actions}>
+                <Button variant="primary" href="#contact" arrow="→" onClick={(event) => goToSection(event, "contact")}>
+                  Let's connect
+                </Button>
+                <Button variant="secondary" href="#work" arrow="↓" onClick={(event) => goToSection(event, "work")}>
+                  See Projects
+                </Button>
+              </div>
             </div>
-          </div>
-          <HeroIllustration />
-        </section>
-        <ExperienceLogos />
+            <HeroIllustration />
+          </section>
+          <ExperienceLogos />
+        </div>
         <AboutSection />
         <SelectedWork projects={projectsResult} />
         <ExperienceTimeline />
