@@ -19,7 +19,7 @@ Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a cl
 - `pnpm install --frozen-lockfile`: install exactly what the lockfile says
 - `pnpm dev`: dev server
 - `pnpm test`: Jest
-- `pnpm run lint`: ESLint, including the import-direction rule
+- `pnpm run lint`: ESLint, including the import-direction rule and the comment ban
 - `pnpm run build`: type check and production build; `pnpm run build --mode staging` builds staging, which sets `noindex` in the robots meta tag
 - `pnpm audit --audit-level high`: CI fails on high-severity advisories. Two moderate advisories in Jest's dependencies are known and have no fix.
 
@@ -63,14 +63,14 @@ src/
 
 ## Code style
 
-- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The disable comment in `useAsync.ts` is a known exception.
+- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The `eslint-disable` directive in `useAsync.ts` is a known exception.
 - Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
 - Style with a CSS Module next to the component. Use the tokens in `src/shared/styles/tokens.css` for colours, font sizes and weights, line heights, spacing, radii, shadows, border widths, durations, z-index and the content width, instead of raw values.
-- Pick a colour token by the job its comment in `tokens.css` names: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
+- Pick a colour token by the job `docs/adr/0002-design-tokens.md` names for it: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
 - Use the duration tokens for transitions; `tokens.css` sets them to 0 when the user prefers reduced motion.
 - When a design needs a value that has no token, add the token first. Name it by its role (`--color-surface-alt`), not by its value (`--grey-96`).
 - Put every section's content in the global `.container` class from `src/index.css` (max 1200px including the `--page-gutter` padding, so content is at most 1120px). Don't give sections their own max-width or side padding; backgrounds and glows may go full bleed. One exception: the case study hero image is wider than the content, up to `--case-wide-max-width` (1360px), with the same `--page-gutter`. The navbar capsule (`--nav-max-width`, `--nav-inset`) sits 20px outside that content edge.
-- Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed at the top of `tokens.css`.
+- Breakpoints can't be tokens, because `var()` doesn't work in media queries. Reuse the breakpoints listed in `docs/adr/0002-design-tokens.md`.
 
 ### Naming
 
@@ -88,11 +88,11 @@ src/
 
 ### Comments
 
-- Before writing a comment, try a clearer name, an extracted function or a narrower type.
-- Comment only what the code cannot say: a library or browser quirk (with a link when possible), a constraint that looks wrong but is intentional, or an ordering requirement a refactor could break.
-- Explain why, not what. Do not restate the next line, a type or a prop name.
-- Leave history out of comments, such as "used to" or "changed because"; Git records it.
-- When you change code, update or delete the comments next to it in the same edit.
+- Code has no comments; `pnpm run lint` fails on any comment except tool directives (`eslint-disable*`, `/// <reference />`). CSS isn't linted, but the same rule applies there.
+- Try a clearer name, an extracted function or a narrower type first.
+- Record a reason the code cannot show, such as a browser quirk, an ordering requirement or a trade-off, in the ADR for its subject in `docs/adr/` (index in `docs/adr/README.md`). Search that folder for a file name before changing the file, and update the ADR in the same change.
+- When a shortcut needs explaining, fix it or file an issue for it instead.
+- `eslint-suppressions.json` grandfathers older comments by count per file. When you delete one, run `pnpm exec eslint . --prune-suppressions`. Never add to it with `--suppress-all` or `--suppress-rule`. The `delete-comment` skill in `.agents/skills/` runs a full cleanup.
 
 ## Accessibility
 
