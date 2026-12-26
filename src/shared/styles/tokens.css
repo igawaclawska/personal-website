@@ -55,7 +55,7 @@
   --color-on-desktop-only: #2F4C8F;
   --color-surface-card: rgba(255, 255, 255, 0.9);
 
-  --color-band: #141414;
+  --color-band: var(--color-primary);
   --color-on-band: #FFFFFF;
   --color-band-text: #D9D7D3;
   --color-band-line: #2E2E2E;
@@ -296,6 +296,7 @@
   --case-wide-max-width: 85rem;
   --stage-max-width: 90rem;
   --work-bleed-max: 160px;
+  --work-bleed-edge-min: 24px;
   --work-card-overlap: 110px;
   --work-media-inset: 12%;
   --work-parallax: 64px;

@@ -18,6 +18,7 @@
 .timeline {
   --date-column: 120px;
   --dot-column: 48px;
+  --dot-size: 11px;
   --dot-centre: calc(var(--date-column) + var(--dot-column) / 2);
   position: relative;
   margin: 0;
@@ -59,8 +60,8 @@
   z-index: var(--z-raised);
   justify-self: center;
   box-sizing: border-box;
-  width: 11px;
-  height: 11px;
+  width: var(--dot-size);
+  height: var(--dot-size);
   border: var(--rule-width) solid var(--color-timeline-dot);
   border-radius: var(--radius-full);
   background-color: var(--color-surface);
@@ -115,7 +116,7 @@
 
 @media (max-width: 640px) {
   .timeline {
-    --dot-centre: 5.5px;
+    --dot-centre: calc(var(--dot-size) / 2);
   }
 
   .entry {
