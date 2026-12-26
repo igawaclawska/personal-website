@@ -104,6 +104,10 @@
 }
 
 @media (min-width: 1201px) and (orientation: landscape) {
+  .firstScreen {
+    container-type: inline-size;
+  }
+
   .hero {
     grid-template-columns: minmax(var(--hero-text-max-width), max-content) 1fr;
   }
