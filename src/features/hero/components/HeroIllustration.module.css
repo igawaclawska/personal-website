@@ -39,7 +39,7 @@
 
 @media (min-width: 1201px) and (orientation: landscape) {
   .column {
-    --margin-beside-content: calc((100vw - var(--content-width)) / 2);
+    --margin-beside-content: calc((100cqi - var(--content-width)) / 2);
     width: max(
       100%,
       min(var(--hero-illustration-size-tall), 100% + var(--margin-beside-content) - var(--page-gutter))
