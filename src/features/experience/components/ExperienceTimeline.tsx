@@ -1,5 +1,5 @@
-import { useId, useState } from "react";
-import SectionHeading from "../../../shared/components/SectionHeading";
+import { useState } from "react";
+import AsideSection from "../../../shared/components/AsideSection";
 import { timeline } from "../data/timeline";
 import type { TimelineKind } from "../types";
 import TimelineFilters from "./TimelineFilters";
@@ -26,7 +26,6 @@ type Props = {
 };
 
 const ExperienceTimeline = ({ showFilters = true }: Props) => {
-  const headingId = useId();
   const [filter, setFilter] = useState<FilterId>("all");
   const [filterChanges, setFilterChanges] = useState(0);
 
@@ -41,19 +40,22 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
   };
 
   return (
-    <section id="experience" className={`container ${styles.section}`} aria-labelledby={headingId}>
-      <div className={styles.intro}>
-        <SectionHeading id={headingId} kicker="Experience" title="Where I've worked" className={styles.heading} />
-        {showFilters && (
+    <AsideSection
+      id="experience"
+      kicker="Experience"
+      title="Where I've worked"
+      introClassName={styles.intro}
+      afterHeading={
+        showFilters && (
           <>
             <TimelineFilters options={FILTERS} value={filter} onChange={changeFilter} />
             <p className="sr-only" role="status" aria-live="polite">
               {status}
             </p>
           </>
-        )}
-      </div>
-
+        )
+      }
+    >
       <ol key={filterChanges} className={styles.timeline} role="list" data-animate={filterChanges > 0 || undefined}>
         {entries.map((entry) => (
           <li key={`${entry.title} ${entry.dates}`} className={styles.entry}>
@@ -72,7 +74,7 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
           </li>
         ))}
       </ol>
-    </section>
+    </AsideSection>
   );
 };
 

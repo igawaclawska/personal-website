@@ -50,7 +50,7 @@ src/
     contact/
       components/     ContactBand (the band above the footer)
   shared/
-    components/   Button (every pill button and text link with an arrow), Heading, SectionHeading, AvailabilityPill, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
+    components/   Button (every pill button and text link with an arrow), Heading, SectionHeading, AsideSection (the sticky-heading layout of Experience and Skills), AvailabilityPill, SlidingCap, PillLabel, Section, Navbar, Footer, Header, Main, icons
     hooks/        useAsync, useScrollRestoration (back/forward for BrowserRouter), usePressFeedback (keyboard and touch press state), useReveal, useDemoVideo, useSlidingCap, useCursorParallax, useMediaQuery
     styles/       tokens.css (design tokens)
     utils/        getAssetUrl, scrollToSection, profileLinks (GitHub and LinkedIn URLs)
