@@ -1,11 +1,9 @@
 import type { SkillGroup } from "../types";
 
-const named = (...names: string[]) => names.map((name) => ({ name }));
-
 export const skillGroups: readonly SkillGroup[] = [
   {
     name: "Frontend",
-    skills: named(
+    skills: [
       "React",
       "TypeScript",
       "JavaScript",
@@ -19,20 +17,20 @@ export const skillGroups: readonly SkillGroup[] = [
       "Styled Components",
       "Responsive UI",
       "WCAG",
-    ),
+    ],
   },
-  { name: "Mobile", skills: named("Flutter", "Dart", "React Native", "Expo") },
+  { name: "Mobile", skills: ["Flutter", "Dart", "React Native", "Expo"] },
   {
     name: "Backend and data",
-    skills: named("Node.js", "Express.js", "REST APIs", "Supabase", "PostgreSQL", "Docker"),
+    skills: ["Node.js", "Express.js", "REST APIs", "Supabase", "PostgreSQL", "Docker"],
   },
   {
     name: "AI-assisted development",
-    skills: named("Claude Code", "GitHub Copilot", "ChatGPT", "Agentic coding workflows"),
+    skills: ["Claude Code", "GitHub Copilot", "ChatGPT", "Agentic coding workflows"],
   },
   {
     name: "Tooling",
-    skills: named(
+    skills: [
       "Git",
       "GitHub",
       "GitHub Actions",
@@ -42,11 +40,11 @@ export const skillGroups: readonly SkillGroup[] = [
       "GA4",
       "Contentful",
       "BrowserStack",
-    ),
+    ],
   },
   {
     name: "Practices",
-    skills: named(
+    skills: [
       "Code review",
       "Clean Code",
       "Clean Architecture",
@@ -54,8 +52,8 @@ export const skillGroups: readonly SkillGroup[] = [
       "Unit and widget testing",
       "i18n",
       "Agile",
-    ),
+    ],
   },
-  { name: "Design", skills: named("Figma", "UX/UI design", "Design systems", "User research") },
-  { name: "Learning now", skills: named("Python", "FastAPI", "LLM API integration", "Storybook", "Playwright") },
+  { name: "Design", skills: ["Figma", "UX/UI design", "Design systems", "User research"] },
+  { name: "Learning now", skills: ["Python", "FastAPI", "LLM API integration", "Storybook", "Playwright"] },
 ];
