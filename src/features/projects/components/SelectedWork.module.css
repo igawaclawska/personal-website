@@ -3,7 +3,7 @@
   overflow-x: clip;
   padding-top: var(--space-section);
   text-align: left;
-  --work-bleed: clamp(0px, calc((100cqi - var(--content-width)) / 2 - 24px), var(--work-bleed-max));
+  --work-bleed: clamp(0px, calc((100cqi - var(--content-width)) / 2 - var(--work-bleed-edge-min)), var(--work-bleed-max));
 }
 
 .rows {

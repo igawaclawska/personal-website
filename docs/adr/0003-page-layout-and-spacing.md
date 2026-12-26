@@ -33,6 +33,7 @@ Every landing page and case study section shares one content width and one verti
 ### `src/features/skills/components/SkillsSection.module.css`
 
 - SkillsSection has no bottom margin or padding because the contact band's margin-top: var(--space-section) is the whole gap between the last skills row and the band; each vertical gap on the landing page has one owner.
+- From 641px up, .groupName's padding-top is the tag's block padding plus its border (`--tag-padding-block` + `--border-width`), so the group name lines up with the text in the first row of tags.
 
 ### `src/index.css`
 
