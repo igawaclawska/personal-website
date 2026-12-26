@@ -63,7 +63,7 @@ src/
 
 ## Code style
 
-- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The `eslint-disable` directive in `useAsync.ts` is a known exception.
+- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask.
 - Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
 - Style with a CSS Module next to the component. Use the tokens in `src/shared/styles/tokens.css` for colours, font sizes and weights, line heights, spacing, radii, shadows, border widths, durations, z-index and the content width, instead of raw values.
 - Pick a colour token by the job `docs/adr/0002-design-tokens.md` names for it: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.
