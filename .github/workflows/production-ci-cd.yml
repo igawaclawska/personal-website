@@ -98,4 +98,4 @@ jobs:
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
       - name: Deploy to Firebase Production
-        run: npx --yes firebase-tools@15.37.0 deploy --project prod --only hosting --non-interactive
+        run: npx --yes firebase-tools@16.0.1 deploy --project prod --only hosting --non-interactive
