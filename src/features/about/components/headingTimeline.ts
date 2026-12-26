@@ -1,4 +1,4 @@
-import { easeInOutCubic } from "../../../shared/utils/scrollToSection";
+import { easeInOutCubic } from "../../../shared/utils/easeInOutCubic";
 
 const MAX_SCALE = 1.75;
 const PHRASE_RISE_PX = 18;
