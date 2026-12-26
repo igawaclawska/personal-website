@@ -4,7 +4,7 @@ import { type Offset, TIMELINE_START, headingFrame, startScaleFor, wrappedOffset
 import { useOnScreenAtTop } from "./useOnScreenAtTop";
 
 const ANIMATION_QUERY = "(min-width: 761px) and (prefers-reduced-motion: no-preference)";
-const PIN_LENGTH = 1.2;
+const PIN_LENGTH_VIEWPORTS = 1.2;
 
 const clear = (element: HTMLElement, ...names: string[]) => {
   for (const name of names) element.style.removeProperty(name);
@@ -66,7 +66,7 @@ export function useHeadingScrollAnimation() {
       startScale = startScaleFor(stage.clientWidth, boxes);
       offsets = wrappedOffsets(boxes, parseFloat(getComputedStyle(title).fontSize), stage.clientWidth / startScale);
 
-      run = Math.max(1, Math.round(viewport * PIN_LENGTH));
+      run = Math.max(1, Math.round(viewport * PIN_LENGTH_VIEWPORTS));
       top = Math.max(headerOffset, Math.round((viewport - height) / 2));
       stage.style.setProperty("--head-height", `${height}px`);
       stage.style.setProperty("--pin-length", `${run}px`);
