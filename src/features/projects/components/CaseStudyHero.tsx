@@ -31,7 +31,6 @@ const CaseStudyHero = ({ hero }: Props) => {
             </div>
           ))}
         </dl>
-        {/* role="list": Safari drops list semantics from a list without bullets. */}
         <ul className={styles.tags} role="list" aria-label="Technologies and methods">
           {hero.tags.map((tag) => (
             <li key={tag}>{tag}</li>

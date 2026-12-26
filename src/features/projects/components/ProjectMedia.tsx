@@ -5,7 +5,6 @@ import styles from "./ProjectMedia.module.css";
 
 type Props = {
   project: Project;
-  /** The image sits on the right, so the badge and video bar move to its right edge. */
   flipped: boolean;
   className?: string;
 };

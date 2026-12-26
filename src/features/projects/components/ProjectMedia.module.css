@@ -1,6 +1,6 @@
 .media {
   position: relative;
-  isolation: isolate; /* keeps the badge and bar below the text card that overlaps this */
+  isolation: isolate;
   aspect-ratio: 16 / 11;
   overflow: hidden;
   border: var(--border-width) solid var(--color-border);
@@ -15,7 +15,6 @@
   object-fit: cover;
 }
 
-/* Contained artwork must remain visible in full. */
 .media[data-fit="contain"] {
   background-color: var(--color-surface);
 }
@@ -59,7 +58,6 @@
   line-height: var(--line-height-compact);
 }
 
-/* The same green as the hero's availability dot. */
 .liveDot {
   width: 6px;
   height: 6px;
@@ -67,7 +65,6 @@
   background-color: var(--color-success);
 }
 
-/* Video bar: its own light frosted glass. */
 .videoBar {
   position: absolute;
   bottom: 12px;
@@ -120,7 +117,6 @@
   }
 }
 
-/* After hover, so a press wins. usePressFeedback covers keyboard and touch. */
 .playButton:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
   background-color: var(--color-primary);
   transition:
@@ -144,7 +140,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Scroll parallax: the image drifts against the page while its card stays put, which reads as depth. */
 @keyframes workMediaParallax {
   from {
     translate: 0 var(--parallax-distance);
@@ -178,7 +173,6 @@
   }
 }
 
-/* When the image sits on the right of its card, the badge and the video bar move to its outer edge. */
 @media (min-width: 861px) {
   .media[data-flipped] .badges {
     right: 14px;
@@ -191,7 +185,6 @@
   }
 }
 
-/* Phones: lift the video bar clear of the text card, which covers the image's bottom edge. */
 @media (max-width: 860px) {
   .badges {
     top: 12px;

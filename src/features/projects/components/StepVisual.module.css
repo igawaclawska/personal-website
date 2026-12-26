@@ -1,4 +1,3 @@
-/* Diagram: Context API → hooks → screens, as rows of nodes joined by arrows. */
 .diagram {
   display: flex;
   flex-direction: column;
@@ -57,7 +56,6 @@
   list-style: none;
 }
 
-/* A 2px line with a small head pointing down. */
 .arrow {
   position: relative;
   width: var(--rule-width);
@@ -85,7 +83,6 @@
   font-size: var(--font-size-2xs);
 }
 
-/* Settings page, before and after */
 .flow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -154,7 +151,6 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Jump card down to the redesign */
 .jump {
   display: block;
   padding: 18px 22px;

@@ -1,4 +1,3 @@
-/* Each gap is set once: padding above and below, a top margin on each element after the pill. */
 .hero {
   padding-block: var(--hero-top) var(--hero-actions-to-next);
 }
@@ -21,8 +20,6 @@
   hyphens: none;
 }
 
-/* inline-block keeps "user-first" from breaking after its hyphen. Not white-space: nowrap,
-   because Chrome stops balancing the headline around a nowrap span. */
 .highlight {
   display: inline-block;
   color: var(--color-text-accent);
@@ -43,7 +40,6 @@
   font-weight: var(--font-weight-black);
 }
 
-/* Side by side from about 430px; on phones the secondary wraps under the primary, both at natural width. */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -52,8 +48,6 @@
   margin-top: var(--hero-intro-to-actions);
 }
 
-/* From 1001px the illustration sits beside the text, so the text aligns to the start.
-   The text stacks above the illustration, whose glow reaches into the gap but never under the text. */
 @media (min-width: 1001px) {
   .hero {
     display: grid;
@@ -81,5 +75,49 @@
 
   .actions {
     justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1001px) and (orientation: landscape) {
+  .firstScreen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-offset));
+  }
+
+  .hero {
+    flex: 1;
+    align-content: center;
+  }
+
+  .title {
+    margin-top: var(--hero-pill-to-title-tall);
+  }
+
+  .intro {
+    margin-top: var(--hero-title-to-intro-tall);
+  }
+
+  .actions {
+    margin-top: var(--hero-intro-to-actions-tall);
+  }
+}
+
+@media (min-width: 1201px) and (orientation: landscape) {
+  .hero {
+    grid-template-columns: minmax(var(--hero-text-max-width), max-content) 1fr;
+  }
+
+  .heroText {
+    align-self: center;
+    translate: 0 calc(-1 * var(--hero-text-lift));
+  }
+
+  .title {
+    font-size: var(--font-size-display-tall);
+  }
+
+  .intro {
+    font-size: var(--font-size-hero-intro-tall);
   }
 }

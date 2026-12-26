@@ -20,7 +20,11 @@ beforeEach(() => {
 
 afterEach(() => {
   window.matchMedia = originalMatchMedia;
+  jest.restoreAllMocks();
 });
+
+const placeElementsAt = (top: number) =>
+  jest.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 0, 0));
 
 const renderSection = () => {
   render(<AboutSection />);
@@ -32,6 +36,7 @@ const styledElements = (section: HTMLElement) =>
 
 describe("AboutSection", () => {
   it("while animated, moves the #about anchor past the pinned heading, and leaves no styles once the animation turns off", () => {
+    placeElementsAt(window.innerHeight + 200);
     const section = renderSection();
     expect(parseFloat(section.style.getPropertyValue("scroll-margin-top"))).toBeLessThan(0);
 
@@ -39,6 +44,12 @@ describe("AboutSection", () => {
       animationQuery.matches = false;
       animationQuery.dispatchEvent(new Event("change"));
     });
+    expect(styledElements(section)).toEqual([]);
+  });
+
+  it("stays static when the heading is already on screen at the top of the page", () => {
+    placeElementsAt(window.innerHeight - 200);
+    const section = renderSection();
     expect(styledElements(section)).toEqual([]);
   });
 

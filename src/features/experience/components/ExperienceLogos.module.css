@@ -1,13 +1,11 @@
-/* Width and gutters come from the global .container; the glow spills past it. */
 .section {
   position: relative;
-  z-index: var(--z-raised); /* above the next band, so the glow fades over its edge instead of being cut off */
-  isolation: isolate; /* keeps the glow behind the cards, not behind the page */
-  margin-block: 0; /* the hero's bottom padding is the gap above, the next section's padding the gap below */
+  z-index: var(--z-raised);
+  isolation: isolate;
+  margin-block: 0;
   cursor: default;
 }
 
-/* Heading between two white lines that fade towards the sides. */
 .heading {
   display: flex;
   align-items: center;
@@ -31,7 +29,6 @@
   border-radius: var(--radius-xs);
 }
 
-/* The lines are white, so they only show against the glow. Change their colour if the glow goes. */
 .heading::before {
   background: linear-gradient(90deg, transparent, var(--color-card-rim));
 }
@@ -50,7 +47,6 @@
   list-style: none;
 }
 
-/* Glow: centred on the left sixth and right sixth, so the outer cards sit on colour too. */
 .peach,
 .mint,
 .sun {
@@ -87,11 +83,9 @@
   }
 }
 
-/* Phones: one gradient layer placed for the narrower grid instead of the three blobs. */
 @media (max-width: 768px) {
   .glow {
     inset: -40px -16px -56px;
-    /* The gradients run past the box; fade its edges so they don't end in a straight line. */
     mask-image:
       linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent),
       linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);

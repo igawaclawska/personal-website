@@ -34,7 +34,6 @@ describe("SkillsSection", () => {
       "WCAG",
     ]);
 
-    // Not interactive yet: nothing in the section is a control or reachable with Tab.
     expect(within(section).queryAllByRole("button")).toHaveLength(0);
     expect(within(section).queryAllByRole("link")).toHaveLength(0);
     expect(section.querySelectorAll("[tabindex]:not([tabindex='-1'])")).toHaveLength(0);

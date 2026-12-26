@@ -27,7 +27,6 @@ export function useAsync<T>(
     return () => {
       cancelled = true;
     };
-    // deps is intentionally variable — callers control the dependency array
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 

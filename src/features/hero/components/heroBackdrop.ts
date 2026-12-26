@@ -12,18 +12,15 @@ import {
   SRGBColorSpace,
 } from "three";
 
-// Offsets from the illustration's centre in CSS px at 1440px; heroScene scales them with the column.
 const GLOWS = [
   { rgb: "246,164,128", alpha: 0.2, radius: 400, x: -90, y: 40 },
   { rgb: "248,186,156", alpha: 0.14, radius: 300, x: 60, y: 150 },
   { rgb: "150,212,183", alpha: 0.15, radius: 280, x: 160, y: -60 },
   { rgb: "243,210,140", alpha: 0.12, radius: 240, x: 10, y: 190 },
 ];
-// An eased falloff: alpha at 0, 25, 50, 75 and 100% of the radius.
 const FALLOFF = [1, 0.8, 0.48, 0.18, 0];
 const SHADOW_FALLOFF = [0.3, 0.22, 0.1, 0.03, 0];
 
-/** Fills the canvas white, then multiplies the glows around (centreX, centreY), with offsets and radii times `scale`. */
 export function drawBackdrop(canvas: HTMLCanvasElement, centreX: number, centreY: number, scale: number) {
   const context = canvas.getContext("2d");
   if (!context) return;
@@ -56,7 +53,6 @@ export function createBackdrop() {
   return { canvas, texture, mesh, dispose };
 }
 
-/** A soft elliptical contact shadow: a radial gradient on a plane, no shadow maps. */
 export function createShadow() {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -80,7 +76,6 @@ export function createShadow() {
   return { mesh, dispose };
 }
 
-/** A small studio for the glass to reflect: a white-to-warm-grey dome with white, peach and mint panels. */
 export function createEnvironmentScene() {
   const scene = new Scene();
   const dome = new SphereGeometry(10, 32, 16);

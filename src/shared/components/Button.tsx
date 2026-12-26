@@ -5,9 +5,7 @@ import styles from "./Button.module.css";
 type Arrow = "→" | "↓" | "↗";
 
 type OwnProps = {
-  // "navbar" is secondary at the top of the page and a small primary once Header.tsx marks the page scrolled.
   variant: "primary" | "secondary" | "navbar" | "text";
-  // On the contact band and the dark project cards.
   onDark?: boolean;
   arrow?: Arrow;
   disabled?: boolean;
@@ -28,10 +26,8 @@ const ARROW_CLASS: Record<Arrow, string> = {
   "↗": styles.arrowUpRight,
 };
 
-// Disabled controls stay focusable, so the click is cancelled instead of using the disabled attribute.
 const cancel = (event: MouseEvent) => event.preventDefault();
 
-// <a> with href, a router link with to, otherwise <button type="button">.
 const Button = ({ variant, onDark = false, arrow, disabled = false, className, children, ...element }: Props) => {
   const classes = [styles.button, styles[variant], onDark && styles.onDark, className].filter(Boolean).join(" ");
   const content = (

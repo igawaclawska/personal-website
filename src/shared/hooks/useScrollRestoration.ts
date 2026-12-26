@@ -3,12 +3,8 @@ import { type NavigationType, useLocation, useNavigationType } from "react-route
 
 const STORAGE_KEY = "scroll-positions";
 const USER_SCROLL_EVENTS = ["wheel", "touchmove", "keydown"] as const;
-// Content that renders after the route, such as the project list and its images, can leave the page too short
-// at first, so a restore is re-applied for this long, unless the user scrolls.
 const RESTORE_WINDOW_MS = 1000;
 
-// Anything other than an object of numbers is ignored: the stored value is outside the app's control,
-// and a bad one must not break every page load in the tab.
 const readPositions = (): Map<string, number> => {
   try {
     const stored: unknown = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}");
@@ -21,10 +17,8 @@ const readPositions = (): Map<string, number> => {
   }
 };
 
-// Scroll positions by history entry (the router's location key). Kept for reloads in sessionStorage.
 const positions = readPositions();
 
-// Back/forward fire popstate. Before the first one, a POP location is the page the document loaded with.
 let hasTraversedHistory = false;
 window.addEventListener("popstate", () => {
   hasTraversedHistory = true;
@@ -35,20 +29,11 @@ const documentWasRestored = () =>
     (entry) => "type" in entry && (entry.type === "reload" || entry.type === "back_forward")
   );
 
-/**
- * Whether this navigation puts the reader back where they were (back/forward, or a reload),
- * so the page must not place the scroll itself.
- */
 export function isRestoringScroll(key: string, navigationType: NavigationType): boolean {
   if (navigationType !== "POP") return false;
   return hasTraversedHistory || (positions.has(key) && documentWasRestored());
 }
 
-/**
- * Scroll restoration for BrowserRouter, which has no <ScrollRestoration>: back/forward and reloads return to the
- * saved position, and a new page without a hash starts at the top. Pages handle "/#id" arrivals themselves.
- * The browser's own restoration is off because, going back to a URL such as "/#work", Chrome jumps to the section.
- */
 export function useScrollRestoration() {
   const { key, hash } = useLocation();
   const navigationType = useNavigationType();
@@ -62,9 +47,7 @@ export function useScrollRestoration() {
     const persist = () => {
       try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(positions)));
-      } catch {
-        // Storage full or blocked: the next visit starts at the top, as without restoration.
-      }
+      } catch {}
     };
     window.addEventListener("scroll", save, { passive: true });
     window.addEventListener("pagehide", persist);

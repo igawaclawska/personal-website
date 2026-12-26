@@ -1,6 +1,3 @@
-/* Each variant sets the --button-* colours; the rules below apply them per state.
-   Outlines are inset shadows, not borders, so no state changes the layout.
-   usePressFeedback sets [data-pressed] for touch and keyboard (capped at 150ms). */
 .button {
   --button-state-duration: var(--duration-hover);
   display: inline-flex;
@@ -36,8 +33,6 @@
   backface-visibility: hidden;
 }
 
-/* Variants */
-
 .primary {
   --button-bg: var(--color-primary);
   --button-fg: var(--color-on-primary);
@@ -63,7 +58,6 @@
   font-size: var(--btn-font-size-sm);
 }
 
-/* Header.tsx sets data-scrolled; the outlined button turns into a small primary without the drop shadow. */
 :global([data-scrolled="true"]) .navbar {
   --button-bg: var(--color-primary);
   --button-fg: var(--color-on-primary);
@@ -91,13 +85,10 @@
   --button-shadow-pressed: var(--button-shadow-hover);
 }
 
-/* The page's dark focus colour would vanish on the band. */
 .onDark {
   --button-focus: var(--color-on-band);
 }
 
-/* Text link: the underline is a line under the whole link, so it runs on under the arrow while the arrow nudges.
-   It sits at the bottom of the text's line box, about 4px under the baseline. */
 .text {
   --button-bg: transparent;
   --button-fg: var(--color-link);
@@ -127,7 +118,6 @@
   --button-focus: var(--color-link-on-dark);
 }
 
-/* Arrows nudge on hover and keyboard focus, and return on press. */
 .arrow {
   display: inline-block;
   transition: translate var(--duration-hover) var(--ease-standard);
@@ -145,9 +135,7 @@
   --nudge: var(--nudge-arrow-diagonal) calc(-1 * var(--nudge-arrow-diagonal));
 }
 
-/* States. Hover only on devices that really hover, or a tap leaves it stuck on phones. */
 @media (hover: hover) {
-  /* The navbar variant's longer --duration-state is only for its scroll switch. */
   .button:not([aria-disabled="true"]):hover {
     --button-state-duration: var(--duration-hover);
     background-color: var(--button-bg-hover, var(--button-bg));
@@ -164,7 +152,6 @@
     translate: var(--nudge);
   }
 
-  /* Native keyboard :active can last beyond the 150ms cap; the marker owns keyboard feedback. */
   .button:not(.text):not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
     --button-scale-duration: var(--duration-squish);
     --button-scale-ease: var(--ease-squish);
@@ -178,7 +165,6 @@
   }
 }
 
-/* After hover, so a press wins. It comes in over --duration-press and fades out over --duration-hover. */
 .button:not([aria-disabled="true"]):is(:active:not(:focus-visible), [data-pressed]) {
   --button-state-duration: var(--duration-press);
   background-color: var(--button-bg-pressed, var(--button-bg));
@@ -204,7 +190,6 @@
   cursor: not-allowed;
 }
 
-/* Shadows disappear in forced colours, so pill buttons get a real border there. */
 @media (forced-colors: active) {
   .button:not(.text) {
     border: var(--border-width) solid ButtonText;

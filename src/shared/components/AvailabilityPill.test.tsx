@@ -9,7 +9,6 @@ describe("AvailabilityPill", () => {
     const { container } = render(<AvailabilityPill text={LONG} shortText={SHORT} />);
     expect(screen.getByText(LONG)).not.toHaveAttribute("aria-hidden");
     expect(screen.getByText(SHORT)).toHaveAttribute("aria-hidden", "true");
-    // Everything except the long text, the dot included, is hidden from assistive technology.
     const exposed = [...container.querySelectorAll("p > *")].filter((child) => !child.hasAttribute("aria-hidden"));
     expect(exposed.map((child) => child.textContent)).toEqual([LONG]);
   });

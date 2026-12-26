@@ -7,8 +7,6 @@
   margin-inline: var(--nav-inset);
   border-radius: var(--radius-pill);
   background-color: transparent;
-  /* Only colour, shadow and blur change between the states, so the capsule never moves or resizes.
-     The blur fades with the colour; switching it in one frame looks like a jump. */
   transition:
     background-color var(--duration-surface) var(--ease-standard),
     box-shadow var(--duration-surface) var(--ease-standard),
@@ -21,15 +19,12 @@
   box-shadow: var(--shadow-capsule);
 }
 
-/* Glass (opt in with SURFACE in Header.tsx). Only the capsule blurs: nested backdrop filters are slow
-   and render badly in Safari. */
 .header[data-surface="glass"][data-scrolled="true"] {
   background-color: var(--color-surface-translucent);
   -webkit-backdrop-filter: var(--backdrop-glass);
   backdrop-filter: var(--backdrop-glass);
 }
 
-/* The rim highlight: a gradient masked down to a 1px ring. */
 .header[data-surface="glass"]::before {
   content: "";
   position: absolute;
@@ -50,7 +45,6 @@
   opacity: 1;
 }
 
-/* Guardrails: glass turns solid white wherever its text could lose contrast or the blur can't render. */
 .header[data-surface="glass"][data-scrolled="true"][data-over-dark="true"] {
   background-color: var(--color-surface);
   -webkit-backdrop-filter: none;
@@ -83,8 +77,6 @@
   }
 }
 
-/* Shadows disappear in forced colours, so the scrolled capsule gets an outline. An outline rather than a
-   border, so the capsule keeps its size. */
 @media (forced-colors: active) {
   .header[data-scrolled="true"],
   .header[data-surface="glass"][data-scrolled="true"] {

@@ -10,10 +10,6 @@
   color: var(--color-text-accent);
 }
 
-/* .headingLevel3 {
-  font-size: 24px;
-} */
-
 .headingLevel1 {
   font-size: var(--font-size-4xl);
 }
@@ -21,10 +17,6 @@
 .headingLevel2 {
   font-size: var(--font-size-3xl);
 }
-
-/* .headingLevel3 {
-  font-size: 1.75rem;
-} */
 
 .headingLevel3 {
   font-size: var(--font-size-2xl);

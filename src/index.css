@@ -4,7 +4,6 @@
   font-weight: var(--font-weight-regular);
   width: 100%;
 
-  /* color-scheme: light dark; */
   color: var(--color-text);
   background-color: var(--color-background);
 
@@ -37,7 +36,6 @@ h6 {
   scroll-margin-top: var(--header-offset);
 }
 
-/* Hidden visually, still read by screen readers. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -47,8 +45,6 @@ h6 {
   white-space: nowrap;
 }
 
-/* The one page width. Every section's content sits in it; backgrounds and glows may go full bleed.
-   border-box makes the 1200px include the gutters, so content is at most 1120px. */
 .container {
   box-sizing: border-box;
   width: 100%;
@@ -57,8 +53,6 @@ h6 {
   padding-inline: var(--page-gutter);
 }
 
-/* In-page links move focus to these headings so screen readers and the next Tab start there. They aren't
-   controls, so they show no outline: Safari matches :focus-visible here even after a mouse click. */
 :is(h1, h2)[tabindex="-1"]:focus {
   outline: none;
 }
@@ -68,30 +62,21 @@ h1 {
   line-height: var(--line-height-heading);
 }
 
-/*
-  Josh's Custom CSS Reset
-  https://www.joshwcomeau.com/css/custom-css-reset/
-*/
-/* 1. Use a more-intuitive box-sizing model */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* 2. Remove default margin */
 * {
   margin: 0;
 }
 
 body {
-  /* 3. Add accessible line-height */
   line-height: var(--line-height-body);
-  /* 4. Improve text rendering */
   -webkit-font-smoothing: antialiased;
 }
 
-/* 5. Improve media defaults */
 img,
 picture,
 video,
@@ -101,7 +86,6 @@ svg {
   max-width: 100%;
 }
 
-/* 6. Inherit fonts for form controls */
 input,
 button,
 textarea,
@@ -109,7 +93,6 @@ select {
   font: inherit;
 }
 
-/* 7. Avoid text overflows */
 p,
 h1,
 h2,
@@ -120,7 +103,6 @@ h6 {
   overflow-wrap: break-word;
 }
 
-/* 8. Improve line wrapping */
 p {
   text-wrap: pretty;
 }
@@ -133,9 +115,6 @@ h6 {
   text-wrap: balance;
 }
 
-/*
-  9. Create a root stacking context
-*/
 #root,
 #__next {
   isolation: isolate;
@@ -147,10 +126,6 @@ h6 {
   border-radius: var(--radius-sm);
 }
 
-/* Fade-in on scroll (useReveal). Content is hidden only while html has .reveal-on, which useReveal adds once
-   JavaScript runs, motion is allowed and something below the fold is waiting. Opacity and translate only, so
-   nothing shifts and screen readers, selection and find in page still reach it. The transition sits on "in",
-   not under .reveal-on, so the last element still fades after the class is removed. */
 html.reveal-on [data-reveal="waiting"] {
   opacity: 0;
   translate: 0 var(--reveal-distance);

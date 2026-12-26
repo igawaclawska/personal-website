@@ -54,7 +54,6 @@ describe("Button", () => {
     expect(screen.queryByText("Case study")).not.toBeInTheDocument();
     expect(onClick).not.toHaveBeenCalled();
 
-    // aria-disabled rather than the disabled attribute, so keyboard users can still reach it.
     expect(button).not.toBeDisabled();
   });
 });

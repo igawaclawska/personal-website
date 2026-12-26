@@ -2,8 +2,6 @@ import { useEffect } from "react";
 
 const PRESS_LIMIT_MS = 150;
 
-// Cap keyboard feedback so a held key cannot leave a control squished after activation.
-// Touch needs an explicit marker because browsers vary in when they apply :active.
 export function usePressFeedback() {
   useEffect(() => {
     let pressed: HTMLElement | null = null;
@@ -55,7 +53,6 @@ export function usePressFeedback() {
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointerup", onPointerEnd);
     document.addEventListener("pointercancel", onPointerEnd);
-    // A document touch listener also enables native :active feedback on iOS Safari.
     document.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("blur", release);
     return () => {

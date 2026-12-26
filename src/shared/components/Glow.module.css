@@ -5,10 +5,6 @@
   pointer-events: none;
 }
 
-/* Drawn as gradients rather than filter: blur(), which Safari has been seen to paint briefly as a
-   square around the section. The stops approximate a blob blurred by blur(70px), measured inwards from
-   the gradient's end, three fall-off lengths past the blob's edge; exact horizontally, a little
-   shorter vertically on wide blobs. */
 .blob {
   --falloff: 70px;
 

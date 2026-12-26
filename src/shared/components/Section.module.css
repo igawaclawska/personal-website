@@ -5,7 +5,6 @@
   padding-block: var(--space-8);
 }
 
-/* Count only Sections, so other bands between them don't flip the alternation. */
 .section:nth-child(odd of .section) {
   background-color: var(--color-background);
 }
@@ -14,7 +13,6 @@
   background-color: var(--color-surface-alt);
 }
 
-/* Width and gutters come from the global .container. */
 .content {
   display: flex;
   flex-direction: column;

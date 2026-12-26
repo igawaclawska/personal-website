@@ -3,12 +3,10 @@
   text-align: left;
 }
 
-/* No gap below until the cards exist: the next section's own padding is the gap. */
 .section .heading {
   margin-bottom: 0;
 }
 
-/* The heading breaks only between phrases; balance would move those breaks. */
 .heading h2 {
   text-wrap: wrap;
 }
@@ -17,8 +15,6 @@
   white-space: nowrap;
 }
 
-/* The scroll animation (useHeadingScrollAnimation) sets these variables. Without .enabled the stage and sticky
-   wrappers do nothing. Transform and opacity only, so scrolling never triggers layout. */
 .stage.enabled {
   height: calc(var(--head-height) + var(--pin-length));
 }
@@ -28,14 +24,12 @@
   top: var(--pin-top);
 }
 
-/* position: relative makes the h2 its phrases' offsetParent, so the hook measures them from the h2. */
 .stage.enabled h2 {
   position: relative;
   transform-origin: 0 0;
   transform: scale(var(--title-scale, 1));
 }
 
-/* inline-block, so the phrases can move; it keeps the spaces between them. */
 .stage.enabled .phrase {
   display: inline-block;
   opacity: var(--phrase-opacity, 1);
@@ -47,7 +41,6 @@
   transform: translateY(var(--text-rise, 0px));
 }
 
-/* The animation replaces the generic fade-up (useReveal), which would otherwise hide the heading a second time. */
 .stage.enabled header[data-reveal] {
   opacity: 1;
   translate: none;

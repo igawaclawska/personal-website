@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   text-align: left;
-  isolation: isolate; /* keeps the glow behind the hero, not behind the page */
+  isolation: isolate;
   padding-top: var(--hero-top);
 }
 
@@ -90,7 +90,6 @@
   font-size: var(--font-size-xs);
 }
 
-/* Wider than the content box, with the same gutter. */
 .wide {
   max-width: var(--case-wide-max-width);
   margin: var(--case-hero-to-image) auto 0;
@@ -109,8 +108,6 @@
   box-shadow: var(--shadow-case-hero);
 }
 
-/* Glow behind the hero text, in the same centred box as the image, so the blobs stay near the content
-   on very wide screens instead of following the window edges. */
 .glow {
   max-width: var(--case-wide-max-width);
   margin-inline: auto;
