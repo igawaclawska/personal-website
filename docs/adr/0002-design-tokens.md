@@ -37,6 +37,7 @@ The site styles everything through custom properties in `src/shared/styles/token
 - `--color-problem`: the ✕ problem icon and the slow step background.
 - `--color-on-problem`: the ✕ icon glyph on --color-problem.
 - `--color-on-desktop-only`: the desktop-only chip text and the dashed outline on desktop-only thumbnails.
+- `--color-band`: the contact band background; it aliases --color-primary, and the white primary button on the band uses it as its text colour.
 - `--color-band-line`: decorative line art (circles) on the contact band; it is too low-contrast for anything meaningful.
 - `--color-band-line-strong`: the browser drawing on the contact band.
 - `--color-band-edge`: the 1px ring around the contact band.
@@ -116,6 +117,7 @@ The site styles everything through custom properties in `src/shared/styles/token
 - `--z-media-control`: the video bar over a project image.
 - `--z-project-card`: the project card over the image it overlaps.
 - `--work-bleed-max`: the furthest project images may reach past the content edge on desktop.
+- `--work-bleed-edge-min`: the smallest gap left between bleeding project images and the edge of the page.
 - `--work-card-overlap`: how far a project card covers its image on desktop.
 - `--work-card-overlap-compact`: how far the project card covers the bottom of its image at 860px and below (32px, 28px at 640px and below); ProjectRow's negative card margin and the video bar's lift above the card (plus --space-3) both read it, so they cannot drift apart.
 - `--work-media-inset`: the space around project artwork shown in full (data-fit="contain"): 12%, 8% at 860px and below, --space-8 from 1001px.

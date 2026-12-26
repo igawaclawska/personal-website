@@ -6,15 +6,15 @@ import styles from "./CaseStudyStep.module.css";
 type Props = {
   step: Step;
   number: string;
-  flipped: boolean;
+  visualSide: "left" | "right";
   redesignId: string;
 };
 
-const CaseStudyStep = ({ step, number, flipped, redesignId }: Props) => {
+const CaseStudyStep = ({ step, number, visualSide, redesignId }: Props) => {
   const textRef = useReveal<HTMLDivElement>();
 
   return (
-    <li className={styles.step} data-flipped={flipped || undefined}>
+    <li className={styles.step} data-visual-side={visualSide}>
       <div ref={textRef} className={styles.text}>
         <p className={styles.number}>{number}</p>
         <h3 className={styles.title}>{step.title}</h3>

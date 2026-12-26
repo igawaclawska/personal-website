@@ -57,13 +57,13 @@ src/
 ## Content
 
 - Project cards live in `src/features/projects/data/projects.ts`, typed as `Project[]` so TypeScript checks every entry. The home page shows `name`, `role · organisation`, the one-sentence `summary`, the first five `technologies` and, behind "Show details", the `details` bullets (leave `details` empty to hide the button). `description` and `title` belong to the case-study page. An optional `video` replaces the image with a muted demo clip.
-- The Experience timeline lives in `src/features/experience/data/timeline.ts`, newest first with current roles on top; the page shows it in that order. Mark a role Iga still holds with `current: true`.
+- The Experience timeline lives in `src/features/experience/data/timeline.ts`, in any order: `newestFirst` sorts it with current roles on top, then by `datetime`, newest first. A year-only `datetime` goes above year-and-month ones from the same year. Mark a role Iga still holds with `current: true`.
 - Case studies live in typed TypeScript files such as `data/zeeguuCaseStudy.ts`, typed as `CaseStudy`, and are registered by slug in `data/projectDetails.ts`. An internal project needs both, or its page shows "Project not found".
 - Card images live in `src/assets/` and are referenced by file name through `getAssetUrl`. Case-study images live in `public/` and are referenced by path.
 
 ## Code style
 
-- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask. The `eslint-disable` directive in `useAsync.ts` is a known exception.
+- Do not use `any`, `as`, `@ts-ignore` or `eslint-disable` to silence an error; fix the type, or ask.
 - Use `type` over `interface`, and plain functions and objects over classes. React error boundaries are the exception, because React requires a class.
 - Style with a CSS Module next to the component. Use the tokens in `src/shared/styles/tokens.css` for colours, font sizes and weights, line heights, spacing, radii, shadows, border widths, durations, z-index and the content width, instead of raw values.
 - Pick a colour token by the job `docs/adr/0002-design-tokens.md` names for it: `--color-link` for link text (it meets AA contrast), `--color-text-accent` for accent text that isn't a link, `--color-accent` only for decoration, large text and icons, `--color-primary` for the main button, `--color-heading` and `--color-text-muted` for text.

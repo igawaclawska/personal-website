@@ -54,7 +54,13 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
         )}
       </div>
 
-      <ol key={filterChanges} className={styles.timeline} role="list" data-animate={filterChanges > 0 || undefined}>
+      <ol
+        key={filterChanges}
+        className={styles.timeline}
+        role="list"
+        aria-labelledby={headingId}
+        data-animate={filterChanges > 0 || undefined}
+      >
         {entries.map((entry) => (
           <li key={`${entry.title} ${entry.dates}`} className={styles.entry}>
             <time className={styles.date} dateTime={entry.datetime}>

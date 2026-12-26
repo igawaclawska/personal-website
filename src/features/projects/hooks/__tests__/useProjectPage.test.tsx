@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { useProjectPage } from "../useProjectPage";
 import { makeProject, makeProjectDetail } from "../../testing/makeProject";
 
@@ -49,5 +49,31 @@ describe("useProjectPage", () => {
     mockGetBySlug.mockRejectedValueOnce(new Error("fetch failed"));
     const { result } = renderHook(() => useProjectPage("zeeguu"));
     await waitFor(() => expect(result.current.status).toBe("error"));
+  });
+
+  it("fetches again when the slug changes", async () => {
+    const { result, rerender } = renderHook(({ slug }) => useProjectPage(slug), {
+      initialProps: { slug: "unknown-slug" },
+    });
+    await waitFor(() => expect(result.current.status).toBe("not-found"));
+
+    rerender({ slug: "zeeguu" });
+    await waitFor(() => expect(result.current.status).toBe("success"));
+  });
+
+  it("ignores a response for an earlier slug that arrives after the newer one", async () => {
+    let resolveEarlier: (project: typeof mockProject) => void = () => {};
+    mockGetBySlug.mockImplementationOnce(
+      () => new Promise((resolve) => { resolveEarlier = resolve; })
+    );
+    const { result, rerender } = renderHook(({ slug }) => useProjectPage(slug), {
+      initialProps: { slug: "zeeguu" },
+    });
+
+    rerender({ slug: "unknown-slug" });
+    await waitFor(() => expect(result.current.status).toBe("not-found"));
+
+    await act(async () => resolveEarlier(mockProject));
+    expect(result.current.status).toBe("not-found");
   });
 });
