@@ -5,14 +5,14 @@ import styles from "./ProjectMedia.module.css";
 
 type Props = {
   project: Project;
-  flipped: boolean;
+  imageSide: "left" | "right";
   className?: string;
 };
 
 const formatDuration = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
 
-const ProjectMedia = ({ project, flipped, className = "" }: Props) => {
+const ProjectMedia = ({ project, imageSide, className = "" }: Props) => {
   const { video } = project;
   const { videoRef, playing, play, pause, hoverStart, hoverEnd } = useDemoVideo(video?.src);
 
@@ -25,7 +25,7 @@ const ProjectMedia = ({ project, flipped, className = "" }: Props) => {
       className={`${styles.media} ${className}`}
       data-backdrop={project.backdrop}
       data-fit={project.imageFit}
-      data-flipped={flipped || undefined}
+      data-image-side={imageSide}
       onPointerEnter={(event) => event.pointerType !== "touch" && hoverStart()}
       onPointerLeave={hoverEnd}
     >

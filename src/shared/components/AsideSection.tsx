@@ -4,6 +4,7 @@ import styles from "./AsideSection.module.css";
 
 type Props = {
   id: string;
+  headingId?: string;
   kicker: string;
   title: ReactNode;
   afterHeading?: ReactNode;
@@ -11,8 +12,9 @@ type Props = {
   children: ReactNode;
 };
 
-const AsideSection = ({ id, kicker, title, afterHeading, introClassName = "", children }: Props) => {
-  const headingId = useId();
+const AsideSection = ({ id, headingId: givenHeadingId, kicker, title, afterHeading, introClassName = "", children }: Props) => {
+  const generatedHeadingId = useId();
+  const headingId = givenHeadingId ?? generatedHeadingId;
 
   return (
     <section id={id} className={`container ${styles.section}`} aria-labelledby={headingId}>

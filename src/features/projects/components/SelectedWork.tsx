@@ -20,7 +20,7 @@ const SelectedWork = ({ projects }: Props) => {
         {projects.status === "success" && (
           <div className={styles.rows}>
             {projects.data.map((project, index) => (
-              <ProjectRow key={project.id} project={project} flipped={index % 2 === 1} />
+              <ProjectRow key={project.id} project={project} imageSide={index % 2 === 1 ? "right" : "left"} />
             ))}
           </div>
         )}

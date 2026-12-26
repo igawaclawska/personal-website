@@ -1,6 +1,7 @@
 import type { TimelineEntry } from "../types";
+import { newestFirst } from "./newestFirst";
 
-export const timeline: readonly TimelineEntry[] = [
+const entries: TimelineEntry[] = [
   {
     title: "Frontend Development Teacher",
     organisation: "ReDI School of Digital Integration",
@@ -48,3 +49,5 @@ export const timeline: readonly TimelineEntry[] = [
     kind: "education",
   },
 ];
+
+export const timeline: readonly TimelineEntry[] = entries.sort(newestFirst);

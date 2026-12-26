@@ -26,6 +26,10 @@ Every landing page and case study section shares one content width and one verti
 
 - SelectedWork.module.css sets `scroll-margin-top: calc(var(--header-offset) - var(--space-section))` because the section's top padding is the gap above it; a navbar jump to #work should land on the heading, not on that gap.
 
+### `src/features/skills/components/SkillsSection.module.css`
+
+- From 641px up, .groupName's padding-top is the tag's block padding plus its border (`--tag-padding-block` + `--border-width`), so the group name lines up with the text in the first row of tags.
+
 ### `src/index.css`
 
 - .container is the single page width for every section's content (backgrounds and glows may go full bleed); it uses box-sizing: border-box so its max-width of --content-max-width (1200px) includes the --page-gutter padding, leaving at most 1120px of content.

@@ -7,6 +7,8 @@ export type UseProjectsResult =
   | { status: "success"; data: readonly Project[] }
   | { status: "error"; error: Error };
 
+const getAllProjects = () => projectRepository.getAll();
+
 export function useProjects(): UseProjectsResult {
-  return useAsync(() => projectRepository.getAll(), []);
+  return useAsync(getAllProjects);
 }

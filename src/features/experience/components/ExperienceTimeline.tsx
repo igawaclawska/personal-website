@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import AsideSection from "../../../shared/components/AsideSection";
 import { timeline } from "../data/timeline";
 import type { TimelineKind } from "../types";
@@ -26,6 +26,7 @@ type Props = {
 };
 
 const ExperienceTimeline = ({ showFilters = true }: Props) => {
+  const headingId = useId();
   const [filter, setFilter] = useState<FilterId>("all");
   const [filterChanges, setFilterChanges] = useState(0);
 
@@ -42,6 +43,7 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
   return (
     <AsideSection
       id="experience"
+      headingId={headingId}
       kicker="Experience"
       title="Where I've worked"
       introClassName={styles.intro}
@@ -56,7 +58,13 @@ const ExperienceTimeline = ({ showFilters = true }: Props) => {
         )
       }
     >
-      <ol key={filterChanges} className={styles.timeline} role="list" data-animate={filterChanges > 0 || undefined}>
+      <ol
+        key={filterChanges}
+        className={styles.timeline}
+        role="list"
+        aria-labelledby={headingId}
+        data-animate={filterChanges > 0 || undefined}
+      >
         {entries.map((entry) => (
           <li key={`${entry.title} ${entry.dates}`} className={styles.entry}>
             <time className={styles.date} dateTime={entry.datetime}>

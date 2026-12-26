@@ -9,10 +9,10 @@ const MAX_TAGS = 5;
 
 type Props = {
   project: Project;
-  flipped: boolean;
+  imageSide: "left" | "right";
 };
 
-const ProjectRow = ({ project, flipped }: Props) => {
+const ProjectRow = ({ project, imageSide }: Props) => {
   const rowRef = useReveal<HTMLElement>("row");
   const [detailsOpen, setDetailsOpen] = useState(false);
   const id = useId();
@@ -24,7 +24,7 @@ const ProjectRow = ({ project, flipped }: Props) => {
     <article
       ref={rowRef}
       className={styles.row}
-      data-flipped={flipped || undefined}
+      data-image-side={imageSide}
       aria-labelledby={headingId}
     >
       <div className={styles.card}>
@@ -82,7 +82,7 @@ const ProjectRow = ({ project, flipped }: Props) => {
         </div>
       </div>
 
-      <ProjectMedia project={project} flipped={flipped} className={styles.media} />
+      <ProjectMedia project={project} imageSide={imageSide} className={styles.media} />
     </article>
   );
 };

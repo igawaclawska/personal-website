@@ -174,12 +174,12 @@
 }
 
 @media (min-width: 861px) {
-  .media[data-flipped] .badges {
+  .media[data-image-side="right"] .badges {
     right: 14px;
     left: auto;
   }
 
-  .media[data-flipped] .videoBar {
+  .media[data-image-side="right"] .videoBar {
     right: 12px;
     left: auto;
   }
