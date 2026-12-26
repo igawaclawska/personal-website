@@ -13,6 +13,10 @@ Project cards on the home page and the case study pages share media, tags and a 
 
 - CaseStudyHero.module.css places the hero glow in the same centred `--case-wide-max-width` box as the hero image, so on very wide screens the blobs stay near the content instead of following the window edges.
 
+### `src/features/projects/components/CaseStudy.tsx`
+
+- Case study section headings use SectionHeading's `size="case"` (a gap under the kicker and a smaller title narrowed to 22ch), defined in SectionHeading.module.css, rather than CaseStudy.module.css restyling SectionHeading's paragraph and h2 from outside.
+
 ### `src/features/projects/components/ProjectRow.tsx`
 
 - ProjectRow.tsx shows at most `MAX_TAGS = 5` technologies per card, because more crowds the card; this relies on each project's `technologies` in data/projects.ts being ordered by relevance.

@@ -43,6 +43,10 @@ Every landing page and case study section shares one content width and one verti
 
 - In LandingPage.module.css each hero gap is set exactly once: the hero's padding-block gives the gaps above and below (--hero-top and --hero-actions-to-next), and each element after the availability pill has only a top margin from its own --hero-*-to-* token; no element sets a bottom margin.
 
+### `src/shared/components/SectionHeading.module.css`
+
+- SectionHeading's gap below it (`--section-heading-gap`) is space before the content that follows, so `.sectionHeading:last-child` drops it: a section that has only a heading, such as What I bring, adds nothing before the next section's padding, and adding content after the heading needs no CSS change. A caller that changes the heading's bottom margin needs a selector stronger than one class, such as `.split > .splitHeading` in CaseStudy.module.css.
+
 ### `src/shared/styles/tokens.css`
 
 - Each section owns only the space above it (padding-top or margin-top with --space-section, never bottom spacing), so gaps between sections never add up.

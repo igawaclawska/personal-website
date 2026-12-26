@@ -4,6 +4,10 @@
   text-align: left;
 }
 
+.sectionHeading:last-child {
+  margin-bottom: 0;
+}
+
 .kicker {
   margin: 0;
   color: var(--color-text);
@@ -23,6 +27,17 @@
   letter-spacing: var(--letter-spacing-section-title);
   text-wrap: balance;
   hyphens: none;
+}
+
+.case .kicker {
+  margin-bottom: var(--kicker-gap);
+}
+
+.case .title {
+  max-width: 22ch;
+  font-size: var(--font-size-case-title);
+  line-height: var(--line-height-case-title);
+  letter-spacing: var(--letter-spacing-subtitle);
 }
 
 .intro {
