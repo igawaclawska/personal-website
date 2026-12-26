@@ -33,7 +33,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
           check-latest: true
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
@@ -88,7 +88,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
           check-latest: true
 
       - name: Authenticate to Google Cloud
@@ -98,4 +98,4 @@ jobs:
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
 
       - name: Deploy to Firebase Production
-        run: npx --yes firebase-tools@15.37.0 deploy --project prod --only hosting --non-interactive
+        run: npx --yes firebase-tools@16.0.1 deploy --project prod --only hosting --non-interactive
