@@ -17,17 +17,9 @@ The site is a single-page app with in-page sections, links from other pages to t
 
 - Header links to Contact and Let's connect scroll to the ContactBand and move focus to its heading, so the heading keeps its id and tabIndex={-1}.
 
-### `src/features/experience/components/ExperienceTimeline.module.css`
-
-- Sections whose top padding is the gap above them (ExperienceTimeline and SkillsSection) set scroll-margin-top: calc(var(--header-offset) - var(--space-section)), so a navbar jump scrolls the heading, not the empty padding, to just below the sticky header.
-
 ### `src/features/experience/components/ExperienceTimeline.tsx`
 
-- Landing page sections such as ExperienceTimeline (<section id="experience">) carry ids that must match the navbar's SECTIONS in useActiveSection; scrollToSection scrolls to the section and focuses its h2, which SectionHeading renders with tabIndex={-1}.
-
-### `src/features/skills/components/SkillsSection.module.css`
-
-- SkillsSection sets scroll-margin-top: calc(var(--header-offset) - var(--space-section)) because its top padding is the gap above it, so a navbar jump puts the heading, not the padding, just below the sticky header.
+- Landing page sections such as ExperienceTimeline (<section id="experience">, rendered by AsideSection with the id ExperienceTimeline passes) carry ids that must match the navbar's SECTIONS in useActiveSection; scrollToSection scrolls to the section and focuses its h2, which SectionHeading renders with tabIndex={-1}.
 
 ### `src/index.css`
 
@@ -41,6 +33,10 @@ The site is a single-page app with in-page sections, links from other pages to t
 - When LandingPage owns a hash arrival it scrolls to the section after the first paint and again on document.fonts.ready, on each pending image load and when the projects status changes, because those shift the layout; it stops re-scrolling as soon as the user scrolls, presses a key or clicks.
 - LandingPage's hash re-scroll loop ends at the first user scroll, key press or click (USER_SCROLL_EVENTS), so it never fights the user.
 - In-page links on the landing page (goToSection) prevent the default jump, replace rather than push the URL hash with history.replaceState so section jumps don't add history entries, and call scrollToSection, which smooth-scrolls and focuses the section heading.
+
+### `src/shared/components/AsideSection.module.css`
+
+- AsideSection (Experience and Skills) sets scroll-margin-top: calc(var(--header-offset) - var(--space-section)) because its top padding is the gap above it, so a navbar jump scrolls the heading, not the empty padding, to just below the sticky header.
 
 ### `src/shared/components/Navbar.tsx`
 

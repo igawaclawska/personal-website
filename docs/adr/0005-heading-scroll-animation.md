@@ -16,6 +16,10 @@ The What I bring heading pins and plays a scroll-linked animation on screens 761
 - In AboutSection.module.css the animated h2 gets `position: relative` so it is the offsetParent of its phrase spans; useHeadingScrollAnimation reads the phrases' offsetLeft/offsetTop and headingTimeline's PhraseBox therefore measures from the h2's top-left corner.
 - The heading phrases in AboutSection.module.css become `display: inline-block` while animated because CSS transforms do not apply to inline boxes; inline-block (not block or flex) keeps the `{" "}` text spaces between the phrase spans in AboutSection.tsx.
 
+### `src/features/about/components/AboutSection.tsx`
+
+- AboutSection passes `reveal={!enabled}` to SectionHeading, so the generic scroll reveal (useReveal) is off while the scroll animation runs: the animation fades the heading's phrases and intro itself, and the reveal would hide the heading a second time.
+
 ### `src/features/about/components/headingTimeline.ts`
 
 - The constants in headingTimeline.ts (TIMELINE_START, PHRASE_STAGGER, SHRINK_START, TEXT_START…) are positions in pin progress, where 0 is when the heading pins and 1 when it releases; LINE_SWAP and LINE_SWAP_FADE are instead fractions of the shrink.

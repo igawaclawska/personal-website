@@ -124,7 +124,7 @@ The site styles everything through custom properties in `src/shared/styles/token
 - `--work-parallax`: how far project images drift while scrolling, each way.
 - `--work-parallax-mobile`: project image parallax on phones; it stays small because the card overlaps the image by only --work-card-overlap-compact there.
 - `--section-heading-gap`: the gap between a section heading block and its content.
-- `--aside-width`: the sticky heading column of Experience and Skills; 408px is chosen so the timeline filters fit on one line.
+- `--aside-width`: AsideSection's sticky heading column, used by Experience and Skills; 408px is chosen so the timeline filters fit on one line.
 
 ## Consequences
 

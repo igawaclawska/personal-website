@@ -33,7 +33,7 @@ const CaseStudy = ({ caseStudy }: Props) => {
 
       <section className={styles.section} aria-labelledby={`${id}-glance`}>
         <div className="container">
-          <SectionHeading id={`${id}-glance`} kicker={glance.kicker} title={glance.title} className={styles.heading} />
+          <SectionHeading id={`${id}-glance`} kicker={glance.kicker} title={glance.title} size="case" />
           <div ref={glanceRef} className={styles.glance}>
             {glance.cards.map((card, index) => (
               <div key={card.title} className={styles.card} data-highlighted={card.highlighted || undefined}>
@@ -52,7 +52,8 @@ const CaseStudy = ({ caseStudy }: Props) => {
             id={`${id}-start`}
             kicker={startingPoint.kicker}
             title={startingPoint.title}
-            className={`${styles.heading} ${styles.splitHeading}`}
+            size="case"
+            className={styles.splitHeading}
           />
           <div className={styles.prose}>
             {startingPoint.paragraphs.map((paragraph) => (
@@ -64,7 +65,7 @@ const CaseStudy = ({ caseStudy }: Props) => {
 
       <section className={styles.section} aria-labelledby={`${id}-approach`}>
         <div className="container">
-          <SectionHeading id={`${id}-approach`} kicker={approach.kicker} title={approach.title} className={styles.heading} />
+          <SectionHeading id={`${id}-approach`} kicker={approach.kicker} title={approach.title} size="case" />
           <ol className={styles.steps}>
             {approach.steps.map((step, index) => (
               <CaseStudyStep
@@ -86,7 +87,7 @@ const CaseStudy = ({ caseStudy }: Props) => {
             kicker={redesign.kicker}
             title={redesign.title}
             intro={redesign.intro}
-            className={styles.heading}
+            size="case"
           />
           <div className={styles.chapters}>
             {redesign.chapters.map((chapter) => (
@@ -103,7 +104,7 @@ const CaseStudy = ({ caseStudy }: Props) => {
             kicker={testing.kicker}
             title={testing.title}
             intro={testing.intro}
-            className={styles.heading}
+            size="case"
           />
           <div ref={testingRef} className={styles.results}>
             {testing.results.map((result) => (

@@ -23,6 +23,7 @@ const AboutSection = () => {
                 </>
               }
               intro="I care about how the whole product works and own my code end to end. I plan before I build, then review and test every change, whether I wrote it or an AI agent helped. I'm currently going deeper into the backend with Python and FastAPI."
+              reveal={!enabled}
               className={styles.heading}
             />
           </div>
