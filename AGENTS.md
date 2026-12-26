@@ -8,10 +8,10 @@ Iga Waclawska's personal portfolio, live at https://igawaclawska.com. It is a cl
 
 ## Stack
 
-- React 19, TypeScript (strict), React Router 7, Vite 6
+- React 19, TypeScript (strict), React Router 7, Vite 8
 - CSS Modules (`*.module.css`); design tokens in `src/shared/styles/tokens.css`; global styles in `src/index.css`
 - Jest with Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), run through babel-jest
-- pnpm 12, pinned by `packageManager` in `package.json`; Node 24 in CI
+- pnpm 12, pinned by `packageManager` in `package.json`; Node 26 in CI
 - `yet-another-react-lightbox` for image zoom on project pages
 
 ## Commands
