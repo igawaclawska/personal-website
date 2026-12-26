@@ -199,9 +199,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     keys[index].pressUntil = now + TAP_MS;
     invalidate();
   };
-  const onClick = (event: MouseEvent) => {
-    if (inColumn(event.target) && keyAt(event.clientX, event.clientY) >= 0) event.stopPropagation();
-  };
   const onVisibilityChange = () => invalidate();
 
   const intersection = new IntersectionObserver(([entry]) => {
@@ -222,7 +219,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
 
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
-  column.addEventListener("click", onClick);
   document.addEventListener("visibilitychange", onVisibilityChange);
 
   const dispose = () => {
@@ -231,7 +227,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     resizeObserver.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerdown", onPointerDown);
-    column.removeEventListener("click", onClick);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     model.dispose();
     shadow.dispose();
