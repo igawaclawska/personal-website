@@ -2,10 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ExperienceTimeline from "../ExperienceTimeline";
 
-const timelineItems = () => {
-  const lists = within(screen.getByRole("region", { name: "Where I've worked" })).getAllByRole("list");
-  return within(lists[lists.length - 1]).getAllByRole("listitem");
-};
+const timelineItems = () => within(screen.getByRole("list", { name: "Where I've worked" })).getAllByRole("listitem");
 
 describe("ExperienceTimeline", () => {
   it("lists every entry newest first, with the current role marked for screen readers", () => {
