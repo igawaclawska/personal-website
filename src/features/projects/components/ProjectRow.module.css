@@ -18,7 +18,7 @@
   grid-area: card;
   position: relative;
   z-index: var(--z-project-card);
-  margin: -32px var(--space-3) 0;
+  margin: calc(-1 * var(--work-card-overlap-compact)) var(--space-3) 0;
   padding: var(--space-4);
   border-radius: var(--radius-card-compact);
   background-color: var(--color-card-dark-compact);
@@ -176,7 +176,7 @@
 
 @media (max-width: 640px) {
   .card {
-    margin: -28px 12px 0;
+    margin-inline: 12px;
     padding: 20px;
   }
 }
@@ -231,10 +231,6 @@
     margin-left: calc(-1 * (var(--work-card-overlap) + var(--column-gap)));
     padding: 36px 36px var(--space-5);
     background-color: var(--color-card-dark);
-  }
-
-  .row .media[data-fit="contain"] > img {
-    --work-media-inset: var(--space-8);
   }
 
   .row[data-flipped] .card {

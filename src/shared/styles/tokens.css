@@ -297,6 +297,7 @@
   --stage-max-width: 90rem;
   --work-bleed-max: 160px;
   --work-card-overlap: 110px;
+  --work-card-overlap-compact: 32px;
   --work-media-inset: 12%;
   --work-parallax: 64px;
   --work-parallax-tablet: 40px;
@@ -317,6 +318,18 @@
 @media (max-width: 860px) {
   :root {
     --work-media-inset: 8%;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --work-card-overlap-compact: 28px;
+  }
+}
+
+@media (min-width: 1001px) {
+  :root {
+    --work-media-inset: var(--space-8);
   }
 }
 

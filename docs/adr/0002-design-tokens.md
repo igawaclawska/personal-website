@@ -117,9 +117,10 @@ The site styles everything through custom properties in `src/shared/styles/token
 - `--z-project-card`: the project card over the image it overlaps.
 - `--work-bleed-max`: the furthest project images may reach past the content edge on desktop.
 - `--work-card-overlap`: how far a project card covers its image on desktop.
-- `--work-media-inset`: the space around project artwork shown in full (data-fit="contain").
+- `--work-card-overlap-compact`: how far the project card covers the bottom of its image at 860px and below (32px, 28px at 640px and below); ProjectRow's negative card margin and the video bar's lift above the card (plus --space-3) both read it, so they cannot drift apart.
+- `--work-media-inset`: the space around project artwork shown in full (data-fit="contain"): 12%, 8% at 860px and below, --space-8 from 1001px.
 - `--work-parallax`: how far project images drift while scrolling, each way.
-- `--work-parallax-mobile`: project image parallax on phones; it stays small because the card overlaps the image by only 28-32px there.
+- `--work-parallax-mobile`: project image parallax on phones; it stays small because the card overlaps the image by only --work-card-overlap-compact there.
 - `--section-heading-gap`: the gap between a section heading block and its content.
 - `--aside-width`: the sticky heading column of Experience and Skills; 408px is chosen so the timeline filters fit on one line.
 
