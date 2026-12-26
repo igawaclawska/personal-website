@@ -9,10 +9,6 @@ The site is a single-page app with in-page sections, links from other pages to t
 
 ## Decisions
 
-### `src/app/App.tsx`
-
-- useScrollRestoration is called from a small ScrollRestoration component rendered inside BrowserRouter rather than from App itself, because the hook reads the router's location and App sits outside the router.
-
 ### `src/features/contact/components/ContactBand.tsx`
 
 - Header links to Contact and Let's connect scroll to the ContactBand and move focus to its heading, so the heading keeps its id and tabIndex={-1}.
@@ -63,6 +59,9 @@ The site is a single-page app with in-page sections, links from other pages to t
 - useScrollRestoration tracks whether any popstate has fired, because before the first one React Router's POP navigation type only means the page the document loaded with, not a back/forward traversal; restoring then depends on the Navigation Timing type (reload or back_forward).
 - useScrollRestoration implements scroll restoration for BrowserRouter, which has no <ScrollRestoration>, and sets history.scrollRestoration = "manual" because Chrome's native restoration jumps to the section when going back to a URL such as "/#work"; pages handle "/#id" arrivals themselves.
 - useScrollRestoration ignores sessionStorage write failures (storage full or blocked); the only effect is that the next visit starts at the top, as without restoration.
+- Every page calls useScrollRestoration with `ready`, which turns true once its data has loaded (LandingPage: the project list; ProjectPage: the case study). The hook reads the saved position when the route changes and scrolls to it once, when the page is ready, because a page that is still loading is too short to reach the position and the browser would cap it. Images and videos reserve their space with width and height or `aspect-ratio`, so loading them doesn't move the page afterwards. A new page must pass its own `ready` or its back/forward position isn't restored.
+- On a reload, useScrollRestoration waits for `document.fonts.ready` when web fonts are still loading, because swapping in Inter rewraps text and changes the page height. In-app back and forward never wait, since the fonts are already loaded.
+- A wheel, touch or key scroll before the page is ready cancels the pending restore, so a slow load never pulls the user back.
 
 ### `src/shared/utils/scrollToSection.ts`
 
