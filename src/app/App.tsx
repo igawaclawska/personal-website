@@ -3,20 +3,13 @@ import LandingPage from "../pages/LandingPage";
 import ProjectPage from "../pages/ProjectPage";
 import ErrorBoundary from "./ErrorBoundary";
 import { usePressFeedback } from "../shared/hooks/usePressFeedback";
-import { useScrollRestoration } from "../shared/hooks/useScrollRestoration";
 import "./App.css";
-
-function ScrollRestoration() {
-  useScrollRestoration();
-  return null;
-}
 
 function App() {
   usePressFeedback();
 
   return (
     <Router>
-      <ScrollRestoration />
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<LandingPage />} />

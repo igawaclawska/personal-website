@@ -2,7 +2,7 @@ import { type MouseEvent, useEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { useProjects } from "../features/projects/hooks/useProjects";
 import { isPlainClick, scrollToSection } from "../shared/utils/scrollToSection";
-import { isRestoringScroll } from "../shared/hooks/useScrollRestoration";
+import { isRestoringScroll, useScrollRestoration } from "../shared/hooks/useScrollRestoration";
 import Header from "../shared/components/Header";
 import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
@@ -24,6 +24,7 @@ const LandingPage = () => {
   const projectsResult = useProjects();
   const { hash, key } = useLocation();
   const navigationType = useNavigationType();
+  useScrollRestoration(projectsResult.status !== "loading");
 
   const ownsScroll = Boolean(hash) && !isRestoringScroll(key, navigationType);
   const projectsStatus = projectsResult.status;

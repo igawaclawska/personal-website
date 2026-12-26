@@ -7,10 +7,12 @@ import Navbar from "../shared/components/Navbar";
 import Main from "../shared/components/Main";
 import Section from "../shared/components/Section";
 import Footer from "../shared/components/Footer";
+import { useScrollRestoration } from "../shared/hooks/useScrollRestoration";
 
 const ProjectPage = () => {
   const { slug = "" } = useParams<{ slug: string }>();
   const pageResult = useProjectPage(slug);
+  useScrollRestoration(pageResult.status !== "loading");
 
   if (pageResult.status === "loading") {
     return null;
