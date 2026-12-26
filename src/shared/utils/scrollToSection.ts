@@ -1,4 +1,5 @@
 import { revealAboveFold } from "../hooks/useReveal";
+import { easeInOutCubic } from "./easeInOutCubic";
 
 export const isPlainClick = (event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -10,8 +11,6 @@ const MAX_DURATION_MS = 900;
 const BASE_DURATION_MS = 300;
 const DURATION_MS_PER_PX = 0.25;
 const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
-
-export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;

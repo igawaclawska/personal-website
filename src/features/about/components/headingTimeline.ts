@@ -1,4 +1,4 @@
-import { easeInOutCubic } from "../../../shared/utils/scrollToSection";
+import { easeInOutCubic } from "../../../shared/utils/easeInOutCubic";
 
 const MAX_SCALE = 1.75;
 const PHRASE_RISE_PX = 18;
@@ -13,6 +13,7 @@ const TEXT_START = 0.64;
 const TEXT_END = 0.88;
 const LINE_SWAP = 0.6;
 const LINE_SWAP_FADE = 0.3;
+const FALLBACK_WORD_SPACE_EM = 0.25;
 
 export type PhraseBox = { left: number; top: number; width: number; height: number };
 
@@ -33,7 +34,7 @@ export const startScaleFor = (containerWidth: number, phrases: PhraseBox[]) =>
 
 export function wrappedOffsets(phrases: PhraseBox[], fontSize: number, width: number): Offset[] {
   const [first, second] = phrases;
-  const space = second && second.top === first.top ? second.left - first.left - first.width : fontSize / 4;
+  const space = second && second.top === first.top ? second.left - first.left - first.width : fontSize * FALLBACK_WORD_SPACE_EM;
 
   let x = 0;
   let line = 0;

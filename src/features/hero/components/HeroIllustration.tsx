@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import poster from "../../../assets/hero-illustration.webp";
 import { useMediaQuery } from "../../../shared/hooks/useMediaQuery";
+import { savesData } from "../../../shared/utils/savesData";
 import type { HeroScene } from "./heroScene";
 import styles from "./HeroIllustration.module.css";
-
-const savesData = () => {
-  const connection: unknown = Reflect.get(navigator, "connection");
-  return typeof connection === "object" && connection !== null && "saveData" in connection && connection.saveData === true;
-};
 
 const hasWebGL2 = () => {
   const context = document.createElement("canvas").getContext("webgl2");

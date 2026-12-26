@@ -278,7 +278,6 @@
   --reveal-row-duration: 800ms;
   --reveal-swap-distance: 10px;
   --reveal-swap-duration: 500ms;
-  --ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);
 
   --z-raised: 1;
   --z-media-badge: 2;

@@ -26,6 +26,7 @@ const BODY_BEVEL = 0.06;
 const BODY_TOP_Z = BODY_DEPTH / 2 + BODY_BEVEL;
 const PRESS_DEPTH = 0.2;
 const LEGEND_SIZE = 512;
+const BRACE_OPTICAL_DROP = 14;
 const LEGEND_INK = "#6F5F50";
 const LEGEND_INK_ON_PEACH = "#FFFFFF";
 
@@ -78,28 +79,27 @@ const glass = (overrides: MeshPhysicalMaterialParameters) =>
   });
 
 function drawCommand(context: CanvasRenderingContext2D, centre: number) {
-  const inner = 36;
-  const loop = 26;
+  const halfSquare = 36;
+  const loopRadius = 26;
+  const reach = halfSquare + loopRadius;
   context.lineWidth = 24;
   context.beginPath();
-  for (const y of [-inner, inner]) {
-    context.moveTo(centre - inner - loop, centre + y);
-    context.lineTo(centre + inner + loop, centre + y);
+  for (const y of [-halfSquare, halfSquare]) {
+    context.moveTo(centre - reach, centre + y);
+    context.lineTo(centre + reach, centre + y);
   }
-  for (const x of [-inner, inner]) {
-    context.moveTo(centre + x, centre - inner - loop);
-    context.lineTo(centre + x, centre + inner + loop);
+  for (const x of [-halfSquare, halfSquare]) {
+    context.moveTo(centre + x, centre - reach);
+    context.lineTo(centre + x, centre + reach);
   }
   context.stroke();
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
-      const cx = centre + sx * (inner + loop);
-      const cy = centre + sy * (inner + loop);
-      const from = Math.atan2(0, -sx);
-      const to = Math.atan2(-sy, 0);
-      const clockwiseSweep = (((to - from) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const startFacingMiddle = sx < 0 ? 0 : Math.PI;
+      const endFacingMiddle = sy < 0 ? Math.PI / 2 : -Math.PI / 2;
+      const openQuarterIsClockwise = sx === sy;
       context.beginPath();
-      context.arc(cx, cy, loop, from, to, Math.abs(clockwiseSweep - Math.PI / 2) < 0.01);
+      context.arc(centre + sx * reach, centre + sy * reach, loopRadius, startFacingMiddle, endFacingMiddle, openQuarterIsClockwise);
       context.stroke();
     }
   }
@@ -134,7 +134,7 @@ function drawLegend(canvas: HTMLCanvasElement, legend: Legend, colour: string) {
     context.font = '600 275px "Inter", system-ui, sans-serif';
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText("{", centre, 270);
+    context.fillText("{", centre, centre + BRACE_OPTICAL_DROP);
   }
 }
 

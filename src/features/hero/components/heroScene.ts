@@ -22,7 +22,9 @@ const SPRING_STIFFNESS = 0.16;
 const SPRING_DAMPING = 0.72;
 const BACKDROP_Z = -3;
 const BACKDROP_OVERSIZE = 1.25;
-const REFERENCE_STAGE = 448 * 1.4;
+const REFERENCE_COLUMN_PX = 448;
+const STAGE_BLEED = 0.2;
+const REFERENCE_STAGE_PX = REFERENCE_COLUMN_PX * (1 + 2 * STAGE_BLEED);
 const PX_PER_UNIT = 230;
 const SETTLED = 1e-3;
 const HOVER_PRESS = 0.45;
@@ -86,7 +88,7 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     camera.updateProjectionMatrix();
 
     const worldPerPx = viewHeightAt(CAMERA_Z) / height;
-    const pxScale = width / REFERENCE_STAGE;
+    const pxScale = width / REFERENCE_STAGE_PX;
     anchor.scale.setScalar(PX_PER_UNIT * pxScale * worldPerPx);
 
     const backdropHeight = viewHeightAt(CAMERA_Z - BACKDROP_Z) * BACKDROP_OVERSIZE;
@@ -197,9 +199,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     keys[index].pressUntil = now + TAP_MS;
     invalidate();
   };
-  const onClick = (event: MouseEvent) => {
-    if (inColumn(event.target) && keyAt(event.clientX, event.clientY) >= 0) event.stopPropagation();
-  };
   const onVisibilityChange = () => invalidate();
 
   const intersection = new IntersectionObserver(([entry]) => {
@@ -220,7 +219,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
 
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
-  column.addEventListener("click", onClick);
   document.addEventListener("visibilitychange", onVisibilityChange);
 
   const dispose = () => {
@@ -229,7 +227,6 @@ export function createHeroScene({ stage, column, onFirstFrame }: Options): HeroS
     resizeObserver.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerdown", onPointerDown);
-    column.removeEventListener("click", onClick);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     model.dispose();
     shadow.dispose();

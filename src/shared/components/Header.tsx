@@ -8,8 +8,6 @@ type Props = {
 const SCROLLED_AFTER_PX = 8;
 const TOP_AT_PX = 2;
 
-const SURFACE: "solid" | "glass" = "glass";
-
 const Header = ({ children }: Props) => {
   const headerRef = useRef<HTMLElement>(null);
 
@@ -70,7 +68,7 @@ const Header = ({ children }: Props) => {
   }, []);
 
   return (
-    <header ref={headerRef} className={styles.header} data-surface={SURFACE}>
+    <header ref={headerRef} className={styles.header}>
       <a className={styles.skipLink} href="#main">
         Skip to content
       </a>
