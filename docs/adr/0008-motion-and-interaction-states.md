@@ -69,6 +69,7 @@ Controls respond to hover, press and focus, content fades up on scroll, and demo
 - useReveal ends in one of two states: "in", which index.css animates, and "shown", which has no transition or animation, so focus and jumps reveal an element fully at once.
 - revealAboveFold in useReveal.ts immediately shows everything at or above the reveal line, including elements still fading in, and runs after every programmatic scroll and hashchange so a jump never lands on a half-faded section.
 - useReveal's observer also reveals an element (instantly) when it reports not intersecting with its bottom above the viewport, because an instant scroll can carry an element past the viewport without it ever intersecting.
+- useReveal takes an `enabled` argument instead of being called conditionally, because hooks must run on every render; with `enabled` false it marks nothing and observes nothing, and turning it off removes a pending "waiting" state. SectionHeading passes its `reveal` prop through it.
 - useReveal keeps content visible unless JavaScript runs, motion is allowed and the element starts below the reveal line, and hides only with opacity, so screen readers, selection and find in page still reach unrevealed content.
 
 ## Consequences

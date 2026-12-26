@@ -58,11 +58,12 @@ function stop() {
   document.documentElement.classList.remove("reveal-on");
 }
 
-export function useReveal<T extends HTMLElement>(variant?: "row") {
+export function useReveal<T extends HTMLElement>(variant?: "row", enabled = true) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
     const element = ref.current;
+    if (!enabled) return;
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (!element || reducedMotion || typeof IntersectionObserver === "undefined" || isAboveLine(element)) return;
 
@@ -76,7 +77,7 @@ export function useReveal<T extends HTMLElement>(variant?: "row") {
       if (element.dataset.reveal === "waiting") delete element.dataset.reveal;
       forget(element);
     };
-  }, [variant]);
+  }, [variant, enabled]);
 
   return ref;
 }

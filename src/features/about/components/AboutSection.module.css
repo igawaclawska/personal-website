@@ -3,10 +3,6 @@
   text-align: left;
 }
 
-.section .heading {
-  margin-bottom: 0;
-}
-
 .heading h2 {
   text-wrap: wrap;
 }
@@ -39,10 +35,4 @@
 .stage.enabled header > p {
   opacity: var(--text-opacity, 1);
   transform: translateY(var(--text-rise, 0px));
-}
-
-.stage.enabled header[data-reveal] {
-  opacity: 1;
-  translate: none;
-  transition: none;
 }

@@ -3,7 +3,6 @@ import { type NavigationType, useLocation, useNavigationType } from "react-route
 
 const STORAGE_KEY = "scroll-positions";
 const USER_SCROLL_EVENTS = ["wheel", "touchmove", "keydown"] as const;
-const RESTORE_WINDOW_MS = 1000;
 
 const readPositions = (): Map<string, number> => {
   try {
@@ -34,10 +33,11 @@ export function isRestoringScroll(key: string, navigationType: NavigationType): 
   return hasTraversedHistory || (positions.has(key) && documentWasRestored());
 }
 
-export function useScrollRestoration() {
+export function useScrollRestoration(ready: boolean) {
   const { key, hash } = useLocation();
   const navigationType = useNavigationType();
   const keyRef = useRef(key);
+  const targetRef = useRef<number | null>(null);
 
   useEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -60,24 +60,35 @@ export function useScrollRestoration() {
   useLayoutEffect(() => {
     keyRef.current = key;
     if (!isRestoringScroll(key, navigationType)) {
+      targetRef.current = null;
       if (navigationType !== "POP" && !hash) window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
 
-    const target = positions.get(key) ?? 0;
-    const started = performance.now();
-    let frame = 0;
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      for (const type of USER_SCROLL_EVENTS) window.removeEventListener(type, stop);
+    targetRef.current = positions.get(key) ?? 0;
+    const cancel = () => {
+      targetRef.current = null;
     };
-    const restore = () => {
-      if (Math.abs(window.scrollY - target) >= 1) window.scrollTo({ top: target, behavior: "instant" });
-      if (performance.now() - started < RESTORE_WINDOW_MS) frame = requestAnimationFrame(restore);
-      else stop();
+    for (const type of USER_SCROLL_EVENTS) window.addEventListener(type, cancel, { passive: true });
+    return () => {
+      for (const type of USER_SCROLL_EVENTS) window.removeEventListener(type, cancel);
     };
-    for (const type of USER_SCROLL_EVENTS) window.addEventListener(type, stop, { passive: true });
-    restore();
-    return stop;
   }, [key, hash, navigationType]);
+
+  useLayoutEffect(() => {
+    if (!ready) return;
+    let current = true;
+    const restore = () => {
+      const target = targetRef.current;
+      if (!current || target === null) return;
+      targetRef.current = null;
+      window.scrollTo({ top: target, behavior: "instant" });
+    };
+
+    if (document.fonts?.status === "loading") document.fonts.ready.then(restore);
+    else restore();
+    return () => {
+      current = false;
+    };
+  }, [ready, key]);
 }

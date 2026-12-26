@@ -55,7 +55,7 @@
   --color-on-desktop-only: #2F4C8F;
   --color-surface-card: rgba(255, 255, 255, 0.9);
 
-  --color-band: #141414;
+  --color-band: var(--color-primary);
   --color-on-band: #FFFFFF;
   --color-band-text: #D9D7D3;
   --color-band-line: #2E2E2E;
@@ -278,7 +278,6 @@
   --reveal-row-duration: 800ms;
   --reveal-swap-distance: 10px;
   --reveal-swap-duration: 500ms;
-  --ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);
 
   --z-raised: 1;
   --z-media-badge: 2;
@@ -297,7 +296,9 @@
   --case-wide-max-width: 85rem;
   --stage-max-width: 90rem;
   --work-bleed-max: 160px;
+  --work-bleed-edge-min: 24px;
   --work-card-overlap: 110px;
+  --work-card-overlap-compact: 32px;
   --work-media-inset: 12%;
   --work-parallax: 64px;
   --work-parallax-tablet: 40px;
@@ -318,6 +319,18 @@
 @media (max-width: 860px) {
   :root {
     --work-media-inset: 8%;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --work-card-overlap-compact: 28px;
+  }
+}
+
+@media (min-width: 1001px) {
+  :root {
+    --work-media-inset: var(--space-8);
   }
 }
 

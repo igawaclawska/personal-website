@@ -15,17 +15,13 @@
 }
 
 .header[data-scrolled="true"] {
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-capsule);
-}
-
-.header[data-surface="glass"][data-scrolled="true"] {
   background-color: var(--color-surface-translucent);
+  box-shadow: var(--shadow-capsule);
   -webkit-backdrop-filter: var(--backdrop-glass);
   backdrop-filter: var(--backdrop-glass);
 }
 
-.header[data-surface="glass"]::before {
+.header::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -41,45 +37,44 @@
   transition: opacity var(--duration-surface) var(--ease-standard);
 }
 
-.header[data-surface="glass"][data-scrolled="true"]::before {
+.header[data-scrolled="true"]::before {
   opacity: 1;
 }
 
-.header[data-surface="glass"][data-scrolled="true"][data-over-dark="true"] {
+.header[data-scrolled="true"][data-over-dark="true"] {
   background-color: var(--color-surface);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.header[data-surface="glass"][data-over-dark="true"]::before {
+.header[data-over-dark="true"]::before {
   opacity: 0;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header[data-surface="glass"][data-scrolled="true"] {
+  .header[data-scrolled="true"] {
     background-color: var(--color-surface);
   }
 
-  .header[data-surface="glass"]::before {
+  .header::before {
     display: none;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .header[data-surface="glass"][data-scrolled="true"] {
+  .header[data-scrolled="true"] {
     background-color: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
-  .header[data-surface="glass"]::before {
+  .header::before {
     display: none;
   }
 }
 
 @media (forced-colors: active) {
-  .header[data-scrolled="true"],
-  .header[data-surface="glass"][data-scrolled="true"] {
+  .header[data-scrolled="true"] {
     background-color: Canvas;
     color: CanvasText;
     outline: var(--border-width) solid CanvasText;

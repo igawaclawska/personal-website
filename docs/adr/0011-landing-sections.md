@@ -39,6 +39,14 @@ The landing page sections share decoration and layering: soft glows behind the l
 
 - TimelineKind keeps 'teaching' separate from 'work' so each row's label reads 'Teaching', while the ExperienceTimeline FILTERS group both under 'Work and teaching'.
 
+### `src/features/skills/components/SkillsSection.tsx`
+
+- Skill tags are plain labels: they don't link or filter, and nothing in the list is focusable. A skill is therefore a plain string in `SkillGroup.skills`; give it an object type only when a second field, such as related projects, comes with a feature that uses it.
+
+### `src/shared/components/AsideSection.tsx`
+
+- Experience and Skills both render through AsideSection, which owns the section element, its aria-labelledby heading and the two-column desktop layout, so their heading columns and content columns line up by construction; each feature passes the section id the navbar targets, ExperienceTimeline adds its filters after the heading (`afterHeading`) and lays out its intro with `introClassName`.
+
 ### `src/shared/components/AvailabilityPill.module.css`
 
 - AvailabilityPill.module.css makes .availability a block-level flex box with width: max-content, so no inline line box adds space under it, and leaves its placement (centred or at the start) and outer spacing to the layout that contains it.

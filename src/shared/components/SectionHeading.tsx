@@ -7,14 +7,18 @@ type Props = {
   kicker: string;
   title: ReactNode;
   intro?: string;
+  size?: "section" | "case";
+  reveal?: boolean;
   className?: string;
 };
 
-const SectionHeading = ({ id, kicker, title, intro, className = "" }: Props) => {
-  const ref = useReveal<HTMLElement>();
+const SectionHeading = ({ id, kicker, title, intro, size = "section", reveal = true, className = "" }: Props) => {
+  const ref = useReveal<HTMLElement>(undefined, reveal);
+
+  const sizeClass = size === "case" ? styles.case : "";
 
   return (
-    <header ref={ref} className={`${styles.sectionHeading} ${className}`}>
+    <header ref={ref} className={`${styles.sectionHeading} ${sizeClass} ${className}`}>
       <p className={styles.kicker}>{kicker}</p>
       <h2 id={id} className={styles.title} tabIndex={-1}>
         {title}
