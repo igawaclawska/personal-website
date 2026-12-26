@@ -5,10 +5,7 @@ export type AsyncResult<T> =
   | { status: "success"; data: T }
   | { status: "error"; error: Error };
 
-export function useAsync<T>(
-  fetchFn: () => Promise<T>,
-  deps: readonly unknown[]
-): AsyncResult<T> {
+export function useAsync<T>(fetchFn: () => Promise<T>): AsyncResult<T> {
   const [result, setResult] = useState<AsyncResult<T>>({ status: "loading" });
 
   useEffect(() => {
@@ -27,8 +24,7 @@ export function useAsync<T>(
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [fetchFn]);
 
   return result;
 }
