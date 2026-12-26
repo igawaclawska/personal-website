@@ -12,8 +12,8 @@ const SkillsSection = () => {
             <dd className={styles.tagsCell}>
               <ul className={styles.tags} role="list">
                 {group.skills.map((skill) => (
-                  <li key={skill.name} className={styles.tag}>
-                    {skill.name}
+                  <li key={skill} className={styles.tag}>
+                    {skill}
                   </li>
                 ))}
               </ul>
