@@ -71,7 +71,7 @@ const CaseStudy = ({ caseStudy }: Props) => {
                 key={step.title}
                 step={step}
                 number={number(index)}
-                flipped={index % 2 === 1}
+                visualSide={index % 2 === 1 ? "left" : "right"}
                 redesignId={REDESIGN_ID}
               />
             ))}

@@ -6,7 +6,7 @@
   gap: var(--case-step-gap);
 }
 
-.step[data-flipped] {
+.step[data-visual-side="left"] {
   grid-template-columns: 1.15fr 0.85fr;
   grid-template-areas: "visual text";
 }
@@ -45,7 +45,7 @@
 
 @media (max-width: 860px) {
   .step,
-  .step[data-flipped] {
+  .step[data-visual-side="left"] {
     grid-template-columns: 1fr;
     grid-template-areas: "text" "visual";
   }
