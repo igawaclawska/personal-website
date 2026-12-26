@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { savesData } from "../utils/savesData";
 
 const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-
-const savesData = () => {
-  const connection: { saveData?: boolean } | undefined = Reflect.get(navigator, "connection");
-  return connection?.saveData ?? false;
-};
 
 export function useDemoVideo(src: string | undefined) {
   const videoRef = useRef<HTMLVideoElement>(null);
