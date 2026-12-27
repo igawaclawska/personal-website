@@ -19,7 +19,7 @@ export const skillGroups: readonly SkillGroup[] = [
       "WCAG",
     ],
   },
-  { name: "Mobile", skills: ["Flutter", "Dart", "React Native", "Expo"] },
+  { name: "Mobile", skills: ["Flutter", "Dart", "React Native", "Expo", "Android", "Kotlin", "Java"] },
   {
     name: "Backend and data",
     skills: ["Node.js", "Express.js", "REST APIs", "Supabase", "PostgreSQL", "Docker"],
@@ -55,5 +55,5 @@ export const skillGroups: readonly SkillGroup[] = [
     ],
   },
   { name: "Design", skills: ["Figma", "UX/UI design", "Design systems", "User research"] },
-  { name: "Learning now", skills: ["Python", "FastAPI", "LLM API integration", "Storybook", "Playwright"] },
+  { name: "Learning now", skills: ["Python", "FastAPI", "Spring Boot", "LLM API integration", "Storybook", "Playwright"] },
 ];
